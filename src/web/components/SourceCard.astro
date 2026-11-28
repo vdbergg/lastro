@@ -1,0 +1,41 @@
+---
+import { documentKey, formatDate, translator, type Locale } from '../i18n';
+import type { Located, Period } from '../../domain/validity';
+
+interface Props {
+  locale: Locale;
+  located: Located;
+  period: Period;
+  nextChange: string | null;
+  anchor: string;
+}
+
+const { locale, located, period, nextChange, anchor } = Astro.props;
+const t = translator(locale);
+const date = (value: string) => formatDate(locale, value);
+const dateLink = (day: string) => `?${new URLSearchParams(locale === 'pt-BR' ? { date: day } : { date: day, lang: locale })}`;
+const citation = t('card.citation', { document: t(documentKey(located.version.document)), version: located.version.version, item: located.item.number });
+const validity = period.until
+  ? t('card.valid_between', { from: date(period.from!), until: date(period.until) })
+  : t('card.valid_since', { from: date(period.from!) });
+---
+
+<article class="card" aria-label={t('card.label')}>
+  <section aria-labelledby="card-source">
+    <h3 id="card-source" class="small-caps">{t('card.source')}</h3>
+    <blockquote lang="pt-BR">{located.item.text}</blockquote>
+    <p class="citation">{citation} · <a href={`#${anchor}`}>{t('card.see_in_document')}</a></p>
+  </section>
+  <section aria-labelledby="card-validity">
+    <h3 id="card-validity" class="small-caps">{t('card.validity')}</h3>
+    <p class="validity">{validity}</p>
+    {
+      nextChange && (
+        <p class="next-change">
+          {t('card.next_change', { date: date(nextChange) })} <a href={dateLink(nextChange)}>{t('card.see_next')}</a>
+        </p>
+      )
+    }
+  </section>
+  <p class="card-disclaimer">{t('app.disclaimer')}</p>
+</article>

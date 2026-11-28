@@ -5,4 +5,5 @@ export default defineConfig({
   srcDir: './src/web',
   output: 'server',
   adapter: cloudflare(),
+  devToolbar: { enabled: false },
 });

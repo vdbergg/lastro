@@ -1,21 +1,64 @@
 ---
-import { otherLocale, resolveLocale, translator } from '../i18n';
+import Layout from '../views/Layout.astro';
+import SourceCard from '../components/SourceCard.astro';
+import DocumentPanel from '../components/DocumentPanel.astro';
+import { resolveLocale, translator } from '../i18n';
+import { corpus } from '../corpus';
+import { isIsoDate, nextDay, previousDay } from '../../domain/dates';
+import { at, stablePeriod } from '../../domain/validity';
+
+const EXAMPLE = { document: 'regulamento', item: '7.2' };
 
 const locale = resolveLocale(Astro.url.searchParams.get('lang'));
 const t = translator(locale);
-const switchTo = otherLocale(locale);
+const requested = Astro.url.searchParams.get('date') ?? '';
+const date = isIsoDate(requested) ? requested : new Date().toISOString().slice(0, 10);
+
+const located = at(corpus, date)(EXAMPLE);
+const period = stablePeriod(corpus, [EXAMPLE], date);
+const before = located && at(corpus, previousDay(located.version.validFrom!))(EXAMPLE);
+const previous = before && before.item.text !== located.item.text ? before : null;
+const nextChange = period.until && at(corpus, nextDay(period.until))(EXAMPLE) ? nextDay(period.until) : null;
+const anchorPrefix = `item-${EXAMPLE.document}`;
 ---
 
-<html lang={locale}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t('app.name')}</title>
-  </head>
-  <body>
-    <p>{t('app.fictional')}</p>
-    <h1>{t('app.name')}</h1>
-    <a href={`?lang=${switchTo}`} hreflang={switchTo}>{t('lang.switch')}</a>
-    <footer>{t('app.disclaimer')}</footer>
-  </body>
-</html>
+<Layout locale={locale} current="ask">
+  <p class="tagline">{t('app.tagline')}</p>
+  <div id="ruler-slot"></div>
+  <div class="ask-layout">
+    <div>
+      <h1 class="ask-title">{t('ask.title')}</h1>
+      <span class="small-caps">{t('ask.example_label')}</span>
+      <p class="example-question">{t('ask.example_question')}</p>
+      {
+        located ? (
+          <SourceCard locale={locale} located={located} period={period} nextChange={nextChange} anchor={`${anchorPrefix}-${located.item.number}`} />
+        ) : (
+          <p role="status">{t('ask.no_version')}</p>
+        )
+      }
+    </div>
+    {located && <DocumentPanel locale={locale} located={located} previous={previous} anchorPrefix={anchorPrefix} />}
+  </div>
+</Layout>
+
+<script>
+  const panel = document.querySelector<HTMLElement>('.document-panel');
+  const wide = matchMedia('(min-width: 64rem)');
+  const reveal = (item: HTMLElement) => {
+    panel!.scrollTop = item.offsetTop - (panel!.querySelector('header')?.offsetHeight ?? 0) - 16;
+  };
+  const cited = document.querySelector<HTMLElement>('.document-item.cited');
+  if (panel && cited && wide.matches) reveal(cited);
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="#item-"]')) {
+    link.addEventListener('click', (event) => {
+      const item = document.getElementById(link.hash.slice(1));
+      if (!panel || !item || !wide.matches) return;
+      event.preventDefault();
+      panel.scrollIntoView({ block: 'start' });
+      reveal(item);
+      history.replaceState(null, '', link.hash);
+      item.focus({ preventScroll: true });
+    });
+  }
+</script>

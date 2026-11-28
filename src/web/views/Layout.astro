@@ -1,0 +1,41 @@
+---
+import '../styles/registro.css';
+import { otherLocale, translator, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  current: 'ask';
+}
+
+const { locale, current } = Astro.props;
+const t = translator(locale);
+const switchTo = otherLocale(locale);
+const switchParams = new URLSearchParams(Astro.url.searchParams);
+switchParams.set('lang', switchTo);
+const withLocale = (path: string) => (locale === 'pt-BR' ? path : `${path}?lang=${locale}`);
+---
+
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t('app.name')}</title>
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <p class="fictional-band" role="note">{t('app.fictional')}</p>
+    <header class="masthead">
+      <a class="brand" href={withLocale('/')}>{t('app.name')}</a>
+      <nav aria-label={t('nav.label')}>
+        <ul>
+          <li><a href={withLocale('/')} aria-current={current === 'ask' ? 'page' : undefined}>{t('nav.ask')}</a></li>
+        </ul>
+      </nav>
+      <a class="language" href={`?${switchParams}`} hreflang={switchTo} lang={switchTo}>{t('lang.switch')}</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="disclaimer">{t('app.disclaimer')}</footer>
+  </body>
+</html>

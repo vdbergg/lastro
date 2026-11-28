@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 
 test('home shows the fictional notice and switches language', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText('FICTÍCIO')).toBeVisible();
+  await expect(page.getByRole('note')).toContainText('FICTÍCIO');
   await page.getByRole('link', { name: 'English' }).click();
-  await expect(page.getByText('FICTIONAL')).toBeVisible();
+  await expect(page.getByRole('note')).toContainText('FICTIONAL');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 

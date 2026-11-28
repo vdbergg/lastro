@@ -1,0 +1,52 @@
+---
+import { documentKey, formatDate, translator, type Locale } from '../i18n';
+import type { Located } from '../../domain/validity';
+
+interface Props {
+  locale: Locale;
+  located: Located;
+  previous: Located | null;
+  anchorPrefix: string;
+}
+
+const { locale, located, previous, anchorPrefix } = Astro.props;
+const t = translator(locale);
+const date = (value: string) => formatDate(locale, value);
+const { version } = located;
+const validity = version.validUntil
+  ? t('doc.valid_between', { from: date(version.validFrom!), until: date(version.validUntil) })
+  : t('doc.valid_since', { from: date(version.validFrom!) });
+const languageNote = t('doc.language_note');
+---
+
+<aside class="document-panel" aria-labelledby="document-title">
+  <header>
+    <span class="small-caps">{t('doc.label')}</span>
+    <h2 id="document-title">{t('doc.header', { document: t(documentKey(version.document)), version: version.version })}</h2>
+    <p>{validity}</p>
+    {languageNote && <p class="language-note">{languageNote}</p>}
+  </header>
+  <div class="items" lang="pt-BR">
+    {
+      version.items.map((item) => {
+        const cited = item.number === located.item.number;
+        return [
+          <section id={`${anchorPrefix}-${item.number}`} class:list={['document-item', { cited }]} aria-current={cited ? 'true' : undefined} tabindex="-1">
+            {cited && <span class="small-caps cited-label" lang={locale}>{t('doc.cited')}</span>}
+            <h3>
+              {item.number} {item.title}
+            </h3>
+            <p>{cited ? <mark>{item.text}</mark> : item.text}</p>
+          </section>,
+          cited && previous && (
+            <div class="old-rule" lang={locale}>
+              <span class="small-caps">{t('doc.old_rule')}</span>
+              <del lang="pt-BR">{previous.item.text}</del>
+              <p class="superseded">{t('doc.superseded', { date: date(version.validFrom!) })}</p>
+            </div>
+          ),
+        ];
+      })
+    }
+  </div>
+</aside>
