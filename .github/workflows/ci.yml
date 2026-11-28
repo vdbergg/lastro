@@ -21,6 +21,7 @@ jobs:
       - run: npm run types
       - run: npm run lint
       - run: npm test
+      - run: npm run validate-corpus
       - run: npm run build
       - run: npm run db:migrate:local
       - run: npx playwright install --with-deps chromium

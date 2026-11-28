@@ -1,4 +1,4 @@
-.PHONY: setup dev build lint test e2e eval eval-replay deploy
+.PHONY: setup dev build lint test e2e validate-corpus eval eval-replay deploy
 
 setup:
 	npm ci
@@ -17,6 +17,9 @@ lint:
 
 test:
 	npm test
+
+validate-corpus:
+	npm run validate-corpus
 
 e2e:
 	npm run e2e

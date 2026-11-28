@@ -22,13 +22,15 @@ TypeScript, Astro with server rendering, Cloudflare Workers and D1. Node version
 | `make lint` | ESLint and `astro check` |
 | `make test` | Unit and integration tests, no network |
 | `make e2e` | Browser tests against a local dev server |
+| `make validate-corpus` | Validate the official base and each test copy |
 | `make build` | Production build |
 
 ## Layout
 
 ```
 corpus/documents/    fictional documents, one file per version
-corpus/adversarial/  labelled copy used only for indirect injection tests
+corpus/adversarial/  labelled test copy used only for indirect injection tests
+corpus/conflict/     labelled test copy with contradictions, used only for conflict tests
 eval/gold/           development question set and the hash of the held-out set
 eval/runs/           recorded outputs of each run
 eval/reports/        reports per category
