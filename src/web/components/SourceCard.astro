@@ -22,12 +22,12 @@ const validity = period.until
 
 <article class="card" aria-label={t('card.label')}>
   <section aria-labelledby="card-source">
-    <h3 id="card-source" class="small-caps">{t('card.source')}</h3>
-    <blockquote lang="pt-BR">{located.item.text}</blockquote>
+    <h3 id="card-source" class="kicker">{t('card.source')}</h3>
+    <blockquote lang="pt-BR"><mark>{located.item.text}</mark></blockquote>
     <p class="citation">{citation} · <a href={`#${anchor}`}>{t('card.see_in_document')}</a></p>
   </section>
   <section aria-labelledby="card-validity">
-    <h3 id="card-validity" class="small-caps">{t('card.validity')}</h3>
+    <h3 id="card-validity" class="kicker">{t('card.validity')}</h3>
     <p class="validity">{validity}</p>
     {
       nextChange && (

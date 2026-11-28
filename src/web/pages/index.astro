@@ -2,7 +2,7 @@
 import Layout from '../views/Layout.astro';
 import SourceCard from '../components/SourceCard.astro';
 import DocumentPanel from '../components/DocumentPanel.astro';
-import TimeRuler from '../components/TimeRuler.astro';
+import TimeRail from '../components/TimeRail.astro';
 import { resolveLocale, translator } from '../i18n';
 import { corpus } from '../corpus';
 import { isIsoDate, nextDay, previousDay } from '../../domain/dates';
@@ -28,12 +28,12 @@ const anchorPrefix = `item-${EXAMPLE.document}`;
 
 <Layout locale={locale} current="ask">
   <p class="tagline">{t('app.tagline')}</p>
-  <TimeRuler locale={locale} scale={scale} date={date} today={today} />
   <div class="ask-layout">
-    <div>
-      <h1 class="ask-title">{t('ask.title')}</h1>
-      <span class="small-caps">{t('ask.example_label')}</span>
-      <p class="example-question">{t('ask.example_question')}</p>
+    <TimeRail locale={locale} scale={scale} date={date} today={today} />
+    <div class="ask-main">
+      <h1 class="visually-hidden">{t('ask.title')}</h1>
+      <span class="kicker">{t('ask.example_label')}</span>
+      <p class="question">{t('ask.example_question')}</p>
       {
         located ? (
           <SourceCard locale={locale} located={located} period={period} nextChange={nextChange} anchor={`${anchorPrefix}-${located.item.number}`} />

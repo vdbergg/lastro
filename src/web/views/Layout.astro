@@ -1,5 +1,5 @@
 ---
-import '../styles/registro.css';
+import '../styles/app.css';
 import { otherLocale, translator, type Locale } from '../i18n';
 
 interface Props {
@@ -23,7 +23,7 @@ const withLocale = (path: string) => (locale === 'pt-BR' ? path : `${path}?lang=
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <p class="fictional-band" role="note">{t('app.fictional')}</p>
+    <p class="fictional-band" role="note"><b>{t('band.tag')}</b> {t('app.fictional')}</p>
     <header class="masthead">
       <a class="brand" href={withLocale('/')}>{t('app.name')}</a>
       <nav aria-label={t('nav.label')}>

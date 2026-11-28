@@ -1,6 +1,6 @@
 {
   "app.name": "Lastro",
-  "app.fictional": "FICTÍCIO: empresa, pessoas, documentos e regras foram inventados.",
+  "app.fictional": "Empresa, pessoas, documentos e regras foram inventados.",
   "app.disclaimer": "Explicamos as regras de documentos fictícios. Isto não é recomendação de investimento.",
   "app.tagline": "Lastro responde dúvidas sobre as regras de uma estrutura de investimento fictícia. Cada resposta mostra o trecho do documento que a sustenta e a data em que a regra vale.",
   "lang.switch": "English",
@@ -18,11 +18,11 @@
   "card.valid_since": "Vale desde {from}, até a regra mudar.",
   "card.valid_between": "Vale de {from} a {until}.",
   "card.next_change": "Nesta base, outra versão passa a valer em {date}.",
-  "doc.label": "Documento",
+  "doc.label": "A prova",
   "doc.header": "{document} · versão {version} · FICTÍCIO",
   "doc.valid_since": "Vale desde {from}",
   "doc.valid_between": "Vale de {from} a {until}",
-  "doc.cited": "Trecho citado",
+  "doc.cited": "Citado na resposta",
   "doc.old_rule": "Regra antiga",
   "doc.superseded": "Substituído em {date}",
   "doc.language_note": "",
@@ -32,7 +32,7 @@
   "document.faq": "Perguntas frequentes",
   "ask.no_version": "Nenhuma versão deste documento vale nesta data.",
   "card.see_next": "Ver essa versão",
-  "ruler.hint": "Arraste o marcador para ver a regra em outra data. No teclado, as setas andam um mês e PageUp e PageDown trocam de versão.",
+  "ruler.hint": "Arraste o marcador na linha do tempo. No teclado, ↑ e ↓ andam um mês, e PageUp e PageDown trocam de versão.",
   "ruler.relation.before": "Valia antes",
   "ruler.relation.current": "Vale nesta data",
   "ruler.relation.after": "Passa a valer depois",
@@ -43,5 +43,7 @@
   "ruler.band_open": "desde {from}",
   "ruler.versions": "Versões do regulamento",
   "ruler.date_field": "Escolher data",
-  "ruler.submit": "Ver"
+  "ruler.submit": "Ver",
+  "ruler.version": "Versão {version}",
+  "band.tag": "FICTÍCIO"
 }

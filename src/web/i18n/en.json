@@ -1,6 +1,6 @@
 {
   "app.name": "Lastro",
-  "app.fictional": "FICTIONAL: company, people, documents and rules are made up.",
+  "app.fictional": "Company, people, documents and rules are made up.",
   "app.disclaimer": "We explain the rules of fictional documents. This is not investment advice.",
   "app.tagline": "Lastro answers questions about the rules of a fictional investment structure. Each answer shows the passage of the document that supports it and the date on which the rule holds.",
   "lang.switch": "Português",
@@ -18,11 +18,11 @@
   "card.valid_since": "Valid since {from}, until the rule changes.",
   "card.valid_between": "Valid from {from} to {until}.",
   "card.next_change": "In this base, another version takes effect on {date}.",
-  "doc.label": "Document",
+  "doc.label": "The evidence",
   "doc.header": "{document} · version {version} · FICTIONAL",
   "doc.valid_since": "Valid since {from}",
   "doc.valid_between": "Valid from {from} to {until}",
-  "doc.cited": "Quoted passage",
+  "doc.cited": "Quoted in the answer",
   "doc.old_rule": "Previous rule",
   "doc.superseded": "Superseded on {date}",
   "doc.language_note": "The documents are in Portuguese, as published.",
@@ -32,7 +32,7 @@
   "document.faq": "Frequently asked questions",
   "ask.no_version": "No version of this document is valid on this date.",
   "card.see_next": "See that version",
-  "ruler.hint": "Drag the marker to see the rule on another date. On the keyboard, the arrow keys move by a month and PageUp and PageDown switch version.",
+  "ruler.hint": "Drag the marker along the timeline. On the keyboard, ↑ and ↓ move by a month, and PageUp and PageDown switch version.",
   "ruler.relation.before": "Valid before",
   "ruler.relation.current": "Valid on this date",
   "ruler.relation.after": "Takes effect later",
@@ -43,5 +43,7 @@
   "ruler.band_open": "since {from}",
   "ruler.versions": "Versions of the regulations",
   "ruler.date_field": "Pick a date",
-  "ruler.submit": "Show"
+  "ruler.submit": "Show",
+  "ruler.version": "Version {version}",
+  "band.tag": "FICTIONAL"
 }
