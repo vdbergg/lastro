@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const quote = (page: Page) => page.getByRole('article').getByRole('blockquote');
+const quote = (page: Page) => page.getByRole('article').getByRole('blockquote').first();
 const ruler = (page: Page) => page.getByRole('slider');
 
 test('keyboard: September shows 60 days, one version up shows 30 days with 60 struck through', async ({ page }) => {
@@ -45,7 +45,7 @@ test('moving inside the same version updates the date without reloading', async 
 
 test('arrow keys move by month and reach the next rule, which is valid only from 2027-01-01', async ({ page }) => {
   await page.goto('/?date=2026-12-31');
-  await expect(page.getByRole('article')).toContainText('Nesta base, outra versão passa a valer em 01/01/2027.');
+  await expect(page.getByRole('article')).toContainText('Regulamento: a versão 3 começa em 01/01/2027.');
   await ruler(page).focus();
   await ruler(page).press('ArrowRight');
   await expect(page).toHaveURL(/date=2027-01-31/);
@@ -87,7 +87,7 @@ test('a date outside the base is brought to the nearest end for the card and the
 
 test('the link to the next version moves the date there', async ({ page }) => {
   await page.goto('/?date=2026-10-28');
-  await page.getByRole('link', { name: 'Ver essa versão' }).click();
+  await page.getByRole('link', { name: 'Ver a versão 3' }).click();
   await expect(page).toHaveURL(/date=2027-01-01/);
   await expect(quote(page)).toContainText('a partir de 15 dias');
 });

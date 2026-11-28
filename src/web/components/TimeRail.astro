@@ -33,6 +33,7 @@ const strings = { valuetext: t('ruler.valuetext') };
     <output for="ruler-range">{formatDate(locale, date)}</output>
     <span class="rail-today" hidden={date !== today}>{t('ruler.today')}</span>
   </p>
+  {Object.keys(outcomes).length > 0 && <p class="rail-caption kicker">{t('ruler.outcomes')}</p>}
   <div class="rail-track">
     <input
       id="ruler-range"
@@ -46,7 +47,7 @@ const strings = { valuetext: t('ruler.valuetext') };
       aria-valuetext={t('ruler.valuetext', { date: formatDate(locale, date), version: band.version })}
       hidden
     />
-    <ol class="rail-versions" aria-label={t('ruler.versions')}>
+    <ol class="rail-versions" aria-label={t('ruler.outcomes')}>
       {
         scale.bands.map((item) => (
           <li class:list={['rail-version', relation(item, date)]} style={`flex-grow: ${days(item)}`}>
@@ -69,6 +70,7 @@ const strings = { valuetext: t('ruler.valuetext') };
           <li>
             <a href={link(item.from)} aria-current={item.version === band.version ? 'true' : undefined}>
               {t('ruler.chip', { version: item.version, relation: relations[relation(item, date)] })}
+              {outcomes[item.version] && <span class="chip-outcome"> · {outcomes[item.version]}</span>}
             </a>
           </li>
         ))

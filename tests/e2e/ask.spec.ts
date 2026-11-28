@@ -6,14 +6,14 @@ test('cites the rule in force and shows it beside the card with the previous rul
   await expect(card.getByRole('blockquote')).toContainText('a partir de 30 dias corridos');
   await expect(card).toContainText('Regulamento, versão 2, item 7.2');
   await expect(card).toContainText('Vale de 01/10/2026 a 31/12/2026.');
-  await expect(card).toContainText('Nesta base, outra versão passa a valer em 01/01/2027.');
+  await expect(card).toContainText('Regulamento: a versão 3 começa em 01/01/2027.');
 
   const panel = page.getByRole('complementary');
   await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Regulamento · versão 2 · FICTÍCIO');
   await expect(panel).toContainText('Vale de 01/10/2026 a 31/12/2026');
   const cited = panel.locator('[aria-current="true"]');
   await expect(cited).toHaveId('item-regulamento-7.2');
-  await expect(cited.locator('mark')).toContainText('30 dias');
+  await expect(cited.locator('mark').first()).toContainText('30 dias');
   const oldRule = panel.locator('.old-rule');
   await expect(oldRule.locator('del')).toContainText('60 dias');
   await expect(oldRule).toContainText('Substituído em 01/10/2026');
@@ -36,7 +36,8 @@ const clearOfStickyHeaders = async (page: Page) => {
   const clear = async () => {
     const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
     const [target, band, header] = [await heading.boundingBox(), await box('.fictional-band'), await box('.document-panel header')];
-    const headerInView = header.y + header.height > 0;
+    const sticky = await page.locator('.document-panel header').evaluate((element) => getComputedStyle(element).position === 'sticky');
+    const headerInView = sticky && header.y + header.height > 0;
     return target!.y >= band.y + band.height && (!headerInView || (header.y >= band.y + band.height && target!.y >= header.y + header.height));
   };
   const settled = async () => {
@@ -68,6 +69,6 @@ test('keeps the date when switching language', async ({ page }) => {
   await page.goto('/?date=2026-09-15');
   await page.getByRole('link', { name: 'English' }).click();
   await expect(page).toHaveURL(/date=2026-09-15/);
-  await expect(page.getByRole('complementary').getByRole('heading', { level: 2 })).toHaveText('Regulations · version 1 · FICTIONAL');
+  await expect(page.getByRole('complementary').getByRole('heading', { level: 2 })).toHaveText('Rules · version 1 · FICTIONAL');
   await expect(page.getByRole('complementary')).toContainText('The documents are in Portuguese, as published.');
 });

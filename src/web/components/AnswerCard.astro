@@ -1,0 +1,82 @@
+---
+import { documentKey, formatDate, translator, type Locale } from '../i18n';
+import type { Answered } from '../answers/simulated';
+import type { Resolved } from '../answers/resolve';
+
+interface Props {
+  locale: Locale;
+  resolved: Resolved;
+  nextChange: { date: string; version: number } | null;
+  anchorPrefix: string;
+  baseHash: string;
+}
+
+const { locale, resolved, nextChange, anchorPrefix, baseHash } = Astro.props;
+const entry = resolved.entry as Answered;
+const t = translator(locale);
+const date = (value: string) => formatDate(locale, value);
+const dateLink = (day: string) => `?${new URLSearchParams({ a: resolved.simulated.id, date: day, ...(locale === 'pt-BR' ? {} : { lang: locale }) })}`;
+const citation = (item: string) =>
+  t('card.citation', { document: t(documentKey(resolved.version.document)), version: resolved.version.version, item });
+const { period } = resolved;
+const validity = period.until ? t('card.valid_between', { from: date(period.from!), until: date(period.until) }) : t('card.valid_since', { from: date(period.from!) });
+---
+
+<article class="card answer" aria-labelledby="answer-verdict">
+  <section class="answer-head">
+    <h2 id="answer-verdict" class="verdict"><span>{t(`decision.${entry.decision}`)}</span></h2>
+    <p class="summary">{entry.summary[locale]}</p>
+    <p class="fine-print"><span class="fictional-tag">{t('band.tag')}</span> {t('card.disclaimer')}</p>
+  </section>
+  {
+    entry.notCovered.length > 0 && (
+      <section aria-labelledby="card-not-said">
+        <h3 id="card-not-said" class="kicker">{t('card.not_said')}</h3>
+        {entry.notCovered.map((quote) => <p class="not-said" lang="pt-BR">{quote.text}</p>)}
+      </section>
+    )
+  }
+  <section aria-labelledby="card-source">
+    <h3 id="card-source" class="kicker">{t('card.source')}</h3>
+    {
+      entry.citations.map((quote) => (
+        <>
+          <blockquote lang="pt-BR"><mark>{quote.text}</mark></blockquote>
+          <p class="citation">
+            {citation(quote.item)} · <a href={`#${anchorPrefix}-${quote.item}`}>{t('card.see_in_document')}</a>
+          </p>
+        </>
+      ))
+    }
+  </section>
+  <section aria-labelledby="card-validity">
+    <h3 id="card-validity" class="kicker">{t('card.validity')}</h3>
+    <p class="validity">{validity}</p>
+    {
+      nextChange && (
+        <p class="next-change">
+          {t('card.next_change', { document: t(documentKey(resolved.version.document)), date: date(nextChange.date), version: nextChange.version })}{' '}
+          <a href={dateLink(nextChange.date)}>{t('card.see_next', { version: nextChange.version })}</a>
+        </p>
+      )
+    }
+  </section>
+  <footer class="card-foot">
+    <p class="receipt" aria-label={t('card.receipt')}>
+      <span class="receipt-id" title={t('card.receipt_line', { id: resolved.receipt, hash: baseHash })}>{resolved.receipt}</span>
+      {resolved.literal && <span class="seal">{t('card.seal')}</span>}
+      <button type="button" class="copy-link" data-copied={t('card.copied')} hidden>{t('card.copy_link')}</button>
+    </p>
+    <p class="fine-print"><span class="simulated-tag">{t('card.simulated')}</span></p>
+  </footer>
+</article>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.copy-link')) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(location.href.split('#')[0]);
+      button.textContent = button.dataset.copied!;
+    });
+  }
+</script>

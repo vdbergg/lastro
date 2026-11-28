@@ -1,0 +1,48 @@
+---
+import { documentKey, translator, type Locale } from '../i18n';
+import type { Unanswered } from '../answers/simulated';
+import type { Resolved } from '../answers/resolve';
+
+interface Props {
+  locale: Locale;
+  resolved: Resolved;
+  anchorPrefix: string;
+}
+
+const { locale, resolved, anchorPrefix } = Astro.props;
+const entry = resolved.entry as Unanswered;
+const t = translator(locale);
+---
+
+<article class="card gap" aria-labelledby="gap-title">
+  <p class="gap-band">{t('gap.label')}</p>
+  <section class="answer-head">
+    <h2 id="gap-title" class="gap-title">{t('gap.title')}</h2>
+    <p class="fine-print"><span class="fictional-tag">{t('band.tag')}</span> {t('card.disclaimer')}</p>
+  </section>
+  <section aria-labelledby="gap-next">
+    <h3 id="gap-next" class="kicker">{t('gap.next')}</h3>
+    <p>{t('gap.body', { id: entry.request })}</p>
+  </section>
+  <section aria-labelledby="gap-closest">
+    <h3 id="gap-closest" class="kicker">{t('gap.closest')}</h3>
+    {
+      entry.closest ? (
+        <>
+          <blockquote lang="pt-BR">{entry.closest.text}</blockquote>
+          <p class="citation">
+            {t('card.citation', { document: t(documentKey(entry.closest.document)), version: resolved.version.version, item: entry.closest.item })} ·{' '}
+            <a href={`#${anchorPrefix}-${entry.closest.item}`}>{t('card.see_in_document')}</a>
+          </p>
+          {entry.whyNot && <p class="why-not">{t('gap.why_not', { reason: entry.whyNot[locale] })}</p>}
+        </>
+      ) : (
+        <p>{t('gap.none')}</p>
+      )
+    }
+  </section>
+  <footer class="card-foot">
+    <p class="receipt"><span class="receipt-id">{t('gap.request', { id: entry.request })}</span></p>
+    <p class="fine-print"><span class="simulated-tag">{t('card.simulated')}</span></p>
+  </footer>
+</article>

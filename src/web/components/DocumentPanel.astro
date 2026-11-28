@@ -1,22 +1,26 @@
 ---
 import { documentKey, formatDate, translator, type Locale } from '../i18n';
-import type { Located } from '../../domain/validity';
+import type { DocumentVersion, Item } from '../../domain/corpus';
+import { highlight } from '../highlight';
 
 interface Props {
   locale: Locale;
-  located: Located;
-  previous: Located | null;
+  version: DocumentVersion;
+  cited: string | null;
+  quotes: string[];
+  previous: Item | null;
   anchorPrefix: string;
 }
 
-const { locale, located, previous, anchorPrefix } = Astro.props;
+const { locale, version, cited, quotes, previous, anchorPrefix } = Astro.props;
 const t = translator(locale);
 const date = (value: string) => formatDate(locale, value);
-const { version } = located;
 const validity = version.validUntil
   ? t('doc.valid_between', { from: date(version.validFrom!), until: date(version.validUntil) })
   : t('doc.valid_since', { from: date(version.validFrom!) });
 const languageNote = t('doc.language_note');
+const citedItem = version.items.find((item) => item.number === cited) ?? null;
+const others = version.items.filter((item) => item !== citedItem);
 ---
 
 <aside class="document-panel" aria-labelledby="document-title">
@@ -28,25 +32,37 @@ const languageNote = t('doc.language_note');
   </header>
   <div class="items" lang="pt-BR">
     {
-      version.items.map((item) => {
-        const cited = item.number === located.item.number;
-        return [
-          <section id={`${anchorPrefix}-${item.number}`} class:list={['document-item', { cited }]} aria-current={cited ? 'true' : undefined} tabindex="-1">
-            {cited && <span class="cited-label" lang={locale}>{t('doc.cited')}</span>}
+      citedItem && (
+        <section id={`${anchorPrefix}-${citedItem.number}`} class="document-item cited" aria-current="true" tabindex="-1">
+          <span class="cited-label" lang={locale}>{t('doc.cited')}</span>
+          <h3>
+            {citedItem.number} {citedItem.title}
+          </h3>
+          <p>{highlight(citedItem.text, quotes).map((segment) => (segment.marked ? <mark>{segment.text}</mark> : segment.text))}</p>
+        </section>
+      )
+    }
+    {
+      citedItem && previous && (
+        <div class="old-rule" lang={locale}>
+          <span class="kicker">{t('doc.old_rule')}</span>
+          <del lang="pt-BR">{previous.text}</del>
+          <p class="superseded">{t('doc.superseded', { date: date(version.validFrom!) })}</p>
+        </div>
+      )
+    }
+    <details class="whole-document" open={!citedItem}>
+      <summary lang={locale}>{t('doc.whole', { count: others.length })}</summary>
+      {
+        others.map((item) => (
+          <section id={`${anchorPrefix}-${item.number}`} class="document-item" tabindex="-1">
             <h3>
               {item.number} {item.title}
             </h3>
-            <p>{cited ? <mark>{item.text}</mark> : item.text}</p>
-          </section>,
-          cited && previous && (
-            <div class="old-rule" lang={locale}>
-              <span class="kicker">{t('doc.old_rule')}</span>
-              <del lang="pt-BR">{previous.item.text}</del>
-              <p class="superseded">{t('doc.superseded', { date: date(version.validFrom!) })}</p>
-            </div>
-          ),
-        ];
-      })
-    }
+            <p>{item.text}</p>
+          </section>
+        ))
+      }
+    </details>
   </div>
 </aside>

@@ -1,48 +1,90 @@
 ---
 import Layout from '../views/Layout.astro';
-import SourceCard from '../components/SourceCard.astro';
+import AnswerCard from '../components/AnswerCard.astro';
+import GapCard from '../components/GapCard.astro';
 import DocumentPanel from '../components/DocumentPanel.astro';
 import TimeRail from '../components/TimeRail.astro';
 import { resolveLocale, translator } from '../i18n';
-import { corpus } from '../corpus';
+import { corpus, corpusFiles } from '../corpus';
+import { corpusHash } from '../../domain/corpus';
 import { isIsoDate, nextDay, previousDay } from '../../domain/dates';
-import { at, stablePeriod } from '../../domain/validity';
+import { at } from '../../domain/validity';
 import { clamp, rulerScale } from '../ruler';
+import { findSimulated, resolve, simulatedById } from '../answers/resolve';
+import { simulatedAnswers } from '../answers/simulated';
 
-const EXAMPLE = { document: 'regulamento', item: '7.2' };
-
-const locale = resolveLocale(Astro.url.searchParams.get('lang'));
+const params = Astro.url.searchParams;
+const locale = resolveLocale(params.get('lang'));
 const t = translator(locale);
-const requested = Astro.url.searchParams.get('date') ?? '';
 const today = new Date().toISOString().slice(0, 10);
-const scale = rulerScale(corpus, EXAMPLE.document);
-const date = clamp(scale, isIsoDate(requested) ? requested : today);
 
-const located = at(corpus, date)(EXAMPLE);
-const period = stablePeriod(corpus, [EXAMPLE], date);
-const before = located && at(corpus, previousDay(located.version.validFrom!))(EXAMPLE);
-const previous = before && before.item.text !== located.item.text ? before : null;
-const nextChange = period.until && at(corpus, nextDay(period.until))(EXAMPLE) ? nextDay(period.until) : null;
-const anchorPrefix = `item-${EXAMPLE.document}`;
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData().catch(() => new FormData());
+  const match = findSimulated(String(form.get('question') ?? ''));
+  const next = new URLSearchParams();
+  if (match) next.set('a', match.id);
+  else next.set('unknown', '1');
+  const date = String(form.get('date') ?? '');
+  if (isIsoDate(date)) next.set('date', date);
+  if (locale !== 'pt-BR') next.set('lang', locale);
+  return Astro.redirect(`/?${next}`, 303);
+}
+
+const simulated = simulatedById(params.get('a'));
+const scale = rulerScale(corpus, simulated.document);
+const requested = params.get('date') ?? '';
+const date = clamp(scale, isIsoDate(requested) ? requested : today);
+const resolved = resolve(corpus, simulated, date)!;
+const entry = resolved.entry;
+const cited = entry.kind === 'answer' ? entry.citations[0] : entry.closest;
+const quotes = entry.kind === 'answer' ? entry.citations.map((quote) => quote.text) : entry.closest ? [entry.closest.text] : [];
+const unknown = params.has('unknown');
+const before = cited && at(corpus, previousDay(resolved.version.validFrom!))(cited);
+const now = cited && at(corpus, date)(cited);
+const previous = before && now && before.item.text !== now.item.text ? before.item : null;
+const following = resolved.period.until && cited ? at(corpus, nextDay(resolved.period.until))(cited) : null;
+const nextChange = following ? { date: following.version.validFrom!, version: following.version.version } : null;
+const baseHash = (await corpusHash(corpusFiles)).slice(0, 8);
+const outcomes = Object.fromEntries(
+  Object.entries(simulated.versions).map(([version, value]) => [Number(version), value.kind === 'answer' ? t(`decision.${value.decision}`) : t('ruler.gap')]),
+);
+const anchorPrefix = `item-${resolved.version.document}`;
+const link = (id: string) => `?${new URLSearchParams({ a: id, ...(locale === 'pt-BR' ? {} : { lang: locale }) })}`;
 ---
 
 <Layout locale={locale} current="ask">
   <p class="tagline">{t('app.tagline')}</p>
   <div class="ask-layout">
-    <TimeRail locale={locale} scale={scale} date={date} today={today} />
+    {!unknown && <TimeRail locale={locale} scale={scale} date={date} today={today} outcomes={outcomes} />}
     <div class="ask-main">
       <h1 class="visually-hidden">{t('ask.title')}</h1>
-      <span class="kicker">{t('ask.example_label')}</span>
-      <p class="question">{t('ask.example_question')}</p>
+      <form class="ask-form" method="post">
+        <label for="question" class="kicker">{t('ask.your_question')}</label>
+        <div class="ask-field">
+          <textarea id="question" name="question" rows="2" maxlength="300" required aria-describedby="ask-notice">{unknown ? '' : simulated.question[locale]}</textarea>
+          <input type="hidden" name="date" value={date} />
+          <button type="submit">{t('ask.submit')}</button>
+        </div>
+        <p id="ask-notice" class="ask-notice">{t('ask.notice')}</p>
+      </form>
+      <p class="suggestions">
+        {t('ask.try')}
+        {
+          simulatedAnswers
+            .filter((candidate) => unknown || candidate.id !== simulated.id)
+            .map((candidate) => <a href={link(candidate.id)}>{candidate.question[locale]}</a>)
+        }
+      </p>
+      {unknown && <p class="mock-only" role="status">{t('ask.mock_only')}</p>}
       {
-        located ? (
-          <SourceCard locale={locale} located={located} period={period} nextChange={nextChange} anchor={`${anchorPrefix}-${located.item.number}`} />
+        unknown ? null : entry.kind === 'answer' ? (
+          <AnswerCard locale={locale} resolved={resolved} nextChange={nextChange} anchorPrefix={anchorPrefix} baseHash={baseHash} />
         ) : (
-          <p role="status">{t('ask.no_version')}</p>
+          <GapCard locale={locale} resolved={resolved} anchorPrefix={anchorPrefix} />
         )
       }
     </div>
-    {located && <DocumentPanel locale={locale} located={located} previous={previous} anchorPrefix={anchorPrefix} />}
+    {!unknown && <DocumentPanel locale={locale} version={resolved.version} cited={cited?.item ?? null} quotes={quotes} previous={previous} anchorPrefix={anchorPrefix} />}
   </div>
 </Layout>
 
@@ -57,6 +99,7 @@ const anchorPrefix = `item-${EXAMPLE.document}`;
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="#item-"]')) {
     link.addEventListener('click', (event) => {
       const item = document.getElementById(link.hash.slice(1));
+      item?.closest('details')?.setAttribute('open', '');
       if (!panel || !item || !wide.matches) return;
       event.preventDefault();
       panel.scrollIntoView({ block: 'start' });
@@ -65,4 +108,10 @@ const anchorPrefix = `item-${EXAMPLE.document}`;
       item.focus({ preventScroll: true });
     });
   }
+  const question = document.querySelector<HTMLTextAreaElement>('#question');
+  question?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+    event.preventDefault();
+    question.form!.requestSubmit();
+  });
 </script>
