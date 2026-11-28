@@ -31,5 +31,17 @@
   "document.kyc": "Document policy",
   "document.faq": "Frequently asked questions",
   "ask.no_version": "No version of this document is valid on this date.",
-  "card.see_next": "See that version"
+  "card.see_next": "See that version",
+  "ruler.hint": "Drag the marker to see the rule on another date. On the keyboard, the arrow keys move by a month and PageUp and PageDown switch version.",
+  "ruler.relation.before": "Valid before",
+  "ruler.relation.current": "Valid on this date",
+  "ruler.relation.after": "Takes effect later",
+  "ruler.today": "today",
+  "ruler.valuetext": "{date}, version {version} of the regulations",
+  "ruler.chip": "Version {version}: {relation}",
+  "ruler.band_closed": "{from} to {until}",
+  "ruler.band_open": "since {from}",
+  "ruler.versions": "Versions of the regulations",
+  "ruler.date_field": "Pick a date",
+  "ruler.submit": "Show"
 }

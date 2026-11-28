@@ -31,5 +31,17 @@
   "document.kyc": "Política de documentos",
   "document.faq": "Perguntas frequentes",
   "ask.no_version": "Nenhuma versão deste documento vale nesta data.",
-  "card.see_next": "Ver essa versão"
+  "card.see_next": "Ver essa versão",
+  "ruler.hint": "Arraste o marcador para ver a regra em outra data. No teclado, as setas andam um mês e PageUp e PageDown trocam de versão.",
+  "ruler.relation.before": "Valia antes",
+  "ruler.relation.current": "Vale nesta data",
+  "ruler.relation.after": "Passa a valer depois",
+  "ruler.today": "hoje",
+  "ruler.valuetext": "{date}, versão {version} do regulamento",
+  "ruler.chip": "Versão {version}: {relation}",
+  "ruler.band_closed": "{from} a {until}",
+  "ruler.band_open": "desde {from}",
+  "ruler.versions": "Versões do regulamento",
+  "ruler.date_field": "Escolher data",
+  "ruler.submit": "Ver"
 }

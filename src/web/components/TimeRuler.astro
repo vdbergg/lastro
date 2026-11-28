@@ -1,0 +1,130 @@
+---
+import { formatDate, translator, type Locale } from '../i18n';
+import { bandAt, dayIndex, relation, type Relation, type RulerScale } from '../ruler';
+
+interface Props {
+  locale: Locale;
+  scale: RulerScale;
+  date: string;
+  today: string;
+}
+
+const { locale, scale, date, today } = Astro.props;
+const t = translator(locale);
+const band = bandAt(scale, date)!;
+const relations: Record<Relation, string> = {
+  before: t('ruler.relation.before'),
+  current: t('ruler.relation.current'),
+  after: t('ruler.relation.after'),
+};
+const valuetext = t('ruler.valuetext', { date: formatDate(locale, date), version: band.version });
+const link = (day: string) => `?${new URLSearchParams(locale === 'pt-BR' ? { date: day } : { date: day, lang: locale })}`;
+const strings = { valuetext: t('ruler.valuetext'), today: t('ruler.today') };
+---
+
+<section class="ruler" aria-labelledby="ruler-label" data-scale={JSON.stringify(scale)} data-locale={locale} data-version={band.version} data-today={today} data-strings={JSON.stringify(strings)}>
+  <div class="ruler-head">
+    <span id="ruler-label" class="small-caps">{t('ask.date_label')}</span>
+    <output class="ruler-date" for="ruler-range">{formatDate(locale, date)}</output>
+    <span class="ruler-today" hidden={date !== today}>({t('ruler.today')})</span>
+  </div>
+  <p class="ruler-hint">{t('ruler.hint')}</p>
+  <div class="ruler-track">
+    <p class="ruler-caption small-caps">{t('ruler.versions')}</p>
+    <ol class="ruler-bands">
+      {
+        scale.bands.map((item) => (
+          <li class:list={['ruler-band', relation(item, date)]} style={`flex-grow: ${dayIndex(scale, item.until ?? scale.max) - dayIndex(scale, item.from) + 1}`}>
+            <div class="ruler-band-body">
+              <span class="ruler-band-name" title={t('ruler.chip', { version: item.version, relation: relations[relation(item, date)] })}>
+                {t('ruler.chip', { version: item.version, relation: relations[relation(item, date)] })}
+              </span>
+              <span class="ruler-band-dates">
+                {item.until
+                  ? t('ruler.band_closed', { from: formatDate(locale, item.from), until: formatDate(locale, item.until) })
+                  : t('ruler.band_open', { from: formatDate(locale, item.from) })}
+              </span>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <input
+      id="ruler-range"
+      type="range"
+      min="0"
+      max={dayIndex(scale, scale.max)}
+      step="1"
+      value={dayIndex(scale, date)}
+      aria-labelledby="ruler-label"
+      aria-valuetext={valuetext}
+      hidden
+    />
+  </div>
+  <nav class="ruler-versions" aria-label={t('ruler.versions')}>
+    <ul>
+      {
+        scale.bands.map((item) => (
+          <li>
+            <a href={link(item.from)} aria-current={item.version === band.version ? 'true' : undefined}>
+              {t('ruler.chip', { version: item.version, relation: relations[relation(item, date)] })}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <form class="ruler-form" method="get">
+    {locale !== 'pt-BR' && <input type="hidden" name="lang" value={locale} />}
+    <label>
+      {t('ruler.date_field')}
+      <input type="date" name="date" value={date} min={scale.min} max={scale.max} />
+    </label>
+    <button type="submit">{t('ruler.submit')}</button>
+  </form>
+</section>
+
+<script>
+  import { formatDate, type Locale } from '../i18n';
+  import { bandAt, dateAt, dayIndex, keyTarget, type RulerScale } from '../ruler';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.ruler')) {
+    const scale = JSON.parse(root.dataset.scale!) as RulerScale;
+    const locale = root.dataset.locale as Locale;
+    const version = Number(root.dataset.version);
+    const today = root.dataset.today!;
+    const strings = JSON.parse(root.dataset.strings!) as { valuetext: string; today: string };
+    const range = root.querySelector<HTMLInputElement>('#ruler-range')!;
+    const output = root.querySelector('output')!;
+    const todayMark = root.querySelector<HTMLElement>('.ruler-today')!;
+
+    const show = (date: string) => {
+      output.textContent = formatDate(locale, date);
+      todayMark.hidden = date !== today;
+      range.setAttribute('aria-valuetext', strings.valuetext.replace('{date}', formatDate(locale, date)).replace('{version}', String(bandAt(scale, date)!.version)));
+    };
+
+    const commit = (date: string, fromKeyboard: boolean) => {
+      const url = new URL(location.href);
+      url.searchParams.set('date', date);
+      url.hash = fromKeyboard ? 'ruler-range' : '';
+      if (bandAt(scale, date)!.version !== version) location.assign(url);
+      else history.replaceState(null, '', url);
+    };
+
+    root.classList.add('enhanced');
+    range.hidden = false;
+    if (location.hash === '#ruler-range') range.focus();
+
+    range.addEventListener('input', () => show(dateAt(scale, Number(range.value))));
+    range.addEventListener('change', () => commit(dateAt(scale, Number(range.value)), false));
+    range.addEventListener('keydown', (event) => {
+      const target = keyTarget(scale, event.key, dateAt(scale, Number(range.value)));
+      if (!target) return;
+      event.preventDefault();
+      range.value = String(dayIndex(scale, target));
+      show(target);
+      commit(target, true);
+    });
+  }
+</script>

@@ -2,17 +2,21 @@
 import Layout from '../views/Layout.astro';
 import SourceCard from '../components/SourceCard.astro';
 import DocumentPanel from '../components/DocumentPanel.astro';
+import TimeRuler from '../components/TimeRuler.astro';
 import { resolveLocale, translator } from '../i18n';
 import { corpus } from '../corpus';
 import { isIsoDate, nextDay, previousDay } from '../../domain/dates';
 import { at, stablePeriod } from '../../domain/validity';
+import { clamp, rulerScale } from '../ruler';
 
 const EXAMPLE = { document: 'regulamento', item: '7.2' };
 
 const locale = resolveLocale(Astro.url.searchParams.get('lang'));
 const t = translator(locale);
 const requested = Astro.url.searchParams.get('date') ?? '';
-const date = isIsoDate(requested) ? requested : new Date().toISOString().slice(0, 10);
+const today = new Date().toISOString().slice(0, 10);
+const scale = rulerScale(corpus, EXAMPLE.document);
+const date = clamp(scale, isIsoDate(requested) ? requested : today);
 
 const located = at(corpus, date)(EXAMPLE);
 const period = stablePeriod(corpus, [EXAMPLE], date);
@@ -24,7 +28,7 @@ const anchorPrefix = `item-${EXAMPLE.document}`;
 
 <Layout locale={locale} current="ask">
   <p class="tagline">{t('app.tagline')}</p>
-  <div id="ruler-slot"></div>
+  <TimeRuler locale={locale} scale={scale} date={date} today={today} />
   <div class="ask-layout">
     <div>
       <h1 class="ask-title">{t('ask.title')}</h1>
