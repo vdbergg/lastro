@@ -1,0 +1,21 @@
+---
+import { otherLocale, resolveLocale, translator } from '../i18n';
+
+const locale = resolveLocale(Astro.url.searchParams.get('lang'));
+const t = translator(locale);
+const switchTo = otherLocale(locale);
+---
+
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t('app.name')}</title>
+  </head>
+  <body>
+    <p>{t('app.fictional')}</p>
+    <h1>{t('app.name')}</h1>
+    <a href={`?lang=${switchTo}`} hreflang={switchTo}>{t('lang.switch')}</a>
+    <footer>{t('app.disclaimer')}</footer>
+  </body>
+</html>

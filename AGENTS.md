@@ -1,0 +1,57 @@
+# AGENTS.md
+
+Engineering conventions for anyone, human or agent, working on this repository.
+
+## What this is
+
+Lastro answers questions about a fictional fund's rules using only a set of fictional, dated documents. Every answer
+quotes the passage it relies on, says what the rule does not cover, and shows the period in which it is valid. When
+the documents do not answer, it says so and routes the question to a person. Everything here (company, people,
+documents, rules) is fictional.
+
+## Stack
+
+TypeScript, Astro with server rendering, Cloudflare Workers and D1. Node version in `.nvmrc`.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `make setup` | Install dependencies, generate Worker types, apply migrations to the local database, install the test browser |
+| `make dev` | Run the app locally with a local D1 database |
+| `make lint` | ESLint and `astro check` |
+| `make test` | Unit and integration tests, no network |
+| `make e2e` | Browser tests against a local dev server |
+| `make build` | Production build |
+
+## Layout
+
+```
+corpus/documents/    fictional documents, one file per version
+corpus/adversarial/  labelled copy used only for indirect injection tests
+eval/gold/           development question set and the hash of the held-out set
+eval/runs/           recorded outputs of each run
+eval/reports/        reports per category
+migrations/          D1 schema
+src/domain/          types, validity by date, document priority, dependencies (pure, no I/O)
+src/answering/       answering path, prompt, checks
+src/llm/             model providers and fallback
+src/desk/            requests routed to a person
+src/rehearsal/       what changes when a document version changes
+src/evaluation/      metrics, baselines, runner
+src/storage/         database interface and implementations
+src/web/             Astro app: pages (routes), views, components, styles, i18n
+tests/               unit, integration, e2e
+```
+
+## Conventions
+
+- Code, identifiers, commits and pull requests in English. Conventional Commits.
+- No comments in code, except for a constraint the code cannot show.
+- `src/domain` is pure and tested without network.
+- Validate at the boundary (user input, external APIs), not between internal functions.
+- Every user-facing string lives in `src/web/i18n/pt-BR.json` and `src/web/i18n/en.json`, never in a template.
+- Validity, document priority and the quoted passage are decided by code, never by the model.
+- Unmeasured numbers are written as `__`, never estimated.
+- Dependencies: permissive licenses only; `package.json` and `package-lock.json` change in the same commit.
+- Secrets never enter the repository. Local keys go in `.dev.vars`, which is ignored. gitleaks runs in CI.
