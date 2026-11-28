@@ -21,7 +21,7 @@ describe('parseDocument', () => {
     );
     expect(parsed).toMatchObject({ document: 'faq', version: 1, validFrom: '2026-10-01', validUntil: null, preamble: 'Preâmbulo.' });
     expect(parsed.items).toEqual([
-      { number: '4.2', title: 'Onde?', text: 'No item 7.2. Segunda linha.', dependsOn: [{ document: 'regulamento', item: '7.2' }] },
+      { number: '4.2', title: 'Onde?', text: 'No item 7.2. Segunda linha.', dependsOn: [{ document: 'regulamento', item: '7.2' }], prevailsOver: [] },
     ]);
   });
 
@@ -41,6 +41,7 @@ describe('parseDocument', () => {
     ['an item heading without a space', doc('document: kyc\nversion: 1\ntitle: KYC — FICTÍCIO\nvalid_from: 2026-01-01', '## 3.1 A\nTexto.\n##3.2 B\nTexto.'), 'x: heading is not a numbered item: "##3.2 B"'],
     ['an unknown header key', doc('document: faq\nversion: 1\ntitle: FAQ — FICTÍCIO\nvalid_from: 2026-10-01\ndepend:\n  "1.1": [regulamento#7.2]'), 'x: unknown header keys depend'],
     ['an unquoted item number in depends', doc('document: faq\nversion: 1\ntitle: FAQ — FICTÍCIO\nvalid_from: 2026-10-01\ndepends:\n  1.1: [regulamento#7.2]'), 'x: item numbers in depends must be quoted'],
+    ['a priority declared for a missing item', doc('document: regulamento\nversion: 1\ntitle: Regulamento — FICTÍCIO\nvalid_from: 2026-10-01\nprevails:\n  "9.9": [faq]'), 'x: prevails declared for missing items 9.9'],
   ])('rejects %s', (_, content, message) => {
     expect(() => parseDocument('x', content)).toThrow(message);
   });
@@ -113,6 +114,19 @@ describe('validateCorpus', () => {
   it('rejects an impossible date', () => {
     const bad = v1.replace('valid_until: 2026-09-30', 'valid_until: 2026-09-31');
     expect(validateCorpus([parseDocument('v1', bad)])).toContain('v1: invalid valid_until "2026-09-31"');
+  });
+
+  it('rejects priority over an unknown document and mutual priority', () => {
+    const regulation = v2.replace('supersedes: 1', 'supersedes: 1\nprevails:\n  "1.1": [faq]');
+    const unknown = validateCorpus([parseDocument('v1', v1), parseDocument('v2', regulation)]);
+    expect(unknown).toEqual(['v2: declares priority over unknown document faq']);
+    const self = v2.replace('supersedes: 1', 'supersedes: 1\nprevails:\n  "1.1": [regulamento]');
+    expect(validateCorpus([parseDocument('v1', v1), parseDocument('v2', self)])).toEqual(['v2: declares priority over its own document']);
+    const faq = doc('document: faq\nversion: 1\ntitle: FAQ — FICTÍCIO\nvalid_from: 2026-10-01\nprevails:\n  "1.1": [regulamento]');
+    expect(validateCorpus([parseDocument('v1', v1), parseDocument('v2', regulation), parseDocument('faq', faq)])).toEqual([
+      'v2: regulamento and faq both declare priority over each other',
+      'faq: faq and regulamento both declare priority over each other',
+    ]);
   });
 });
 

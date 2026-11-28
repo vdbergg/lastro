@@ -7,7 +7,32 @@ export function validateCorpus(docs: DocumentVersion[]): string[] {
   if (problems.length > 0) return problems;
   problems.push(...validateTimelines(docs));
   problems.push(...validateDependencies(docs));
+  problems.push(...validatePriorities(docs));
   return problems;
+}
+
+function validatePriorities(docs: DocumentVersion[]): string[] {
+  const problems = new Set<string>();
+  const documents = new Set(docs.map((doc) => doc.document));
+  for (const doc of docs) {
+    for (const target of doc.items.flatMap((item) => item.prevailsOver)) {
+      if (target === doc.document) {
+        problems.add(`${doc.source}: declares priority over its own document`);
+      } else if (!documents.has(target)) {
+        problems.add(`${doc.source}: declares priority over unknown document ${target}`);
+      } else if (
+        docs.some(
+          (other) =>
+            other.document === target &&
+            other.items.some((item) => item.prevailsOver.includes(doc.document)) &&
+            overlaps(doc.validFrom!, doc.validUntil, other.validFrom!, other.validUntil),
+        )
+      ) {
+        problems.add(`${doc.source}: ${doc.document} and ${target} both declare priority over each other`);
+      }
+    }
+  }
+  return [...problems];
 }
 
 function validateDocument(doc: DocumentVersion): string[] {

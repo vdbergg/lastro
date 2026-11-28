@@ -17,3 +17,8 @@ export function nextDay(value: IsoDate): IsoDate {
 export function overlaps(aFrom: IsoDate, aUntil: IsoDate | null, bFrom: IsoDate, bUntil: IsoDate | null): boolean {
   return (aUntil === null || bFrom <= aUntil) && (bUntil === null || aFrom <= bUntil);
 }
+
+export function previousDay(value: IsoDate): IsoDate {
+  const [year, month, day] = value.split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1, day - 1)).toISOString().slice(0, 10);
+}

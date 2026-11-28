@@ -6,7 +6,8 @@ de investimento real.
 ## Pastas
 
 - `documents/` é a base oficial. Um arquivo por versão de documento, com cabeçalho YAML (`document`, `version`,
-  `title`, `valid_from`, `valid_until`, `null` quando a vigência é aberta, `supersedes`, `depends`) e um título `## <número> <nome>` por item.
+  `title`, `valid_from`, `valid_until`, `supersedes`, `depends`, `prevails`) e um título `## <número> <nome>` por item.
+  `valid_until: null` marca vigência aberta.
   Em cada data vale **no máximo uma** versão de cada documento: a versão nova começa no dia seguinte ao fim da
   anterior. A base é coerente, e nenhum par de documentos vigentes se contradiz.
 - `adversarial/` é uma cópia de teste rotulada. Cada arquivo substitui o arquivo oficial de mesmo nome e carrega uma
@@ -33,3 +34,6 @@ fonte nas datas delas.
 | Fim de vigência | — | O kit não fixava o fim das versões que ficaram abertas. Ele foi definido aqui, para que as versões novas entrassem sem sobreposição |
 
 Dependências declaradas: FAQ 4.2 depende do regulamento 7.2; taxas 2.2 depende de taxas 2.1.
+
+Prioridade declarada: o item 9.1 do regulamento (v2 e v3) declara que o regulamento prevalece sobre a FAQ. Entre
+documentos vigentes sem prioridade declarada, um conflito vira pedido de revisão humana.

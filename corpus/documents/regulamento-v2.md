@@ -5,6 +5,8 @@ title: Regulamento da Estrutura Horizonte — FICTÍCIO
 valid_from: 2026-10-01
 valid_until: 2026-12-31
 supersedes: 1
+prevails:
+  "9.1": [faq]
 ---
 
 # Regulamento da Estrutura Horizonte — FICTÍCIO
