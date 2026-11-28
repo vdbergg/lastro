@@ -23,6 +23,9 @@ TypeScript, Astro with server rendering, Cloudflare Workers and D1. Node version
 | `make test` | Unit and integration tests, no network |
 | `make e2e` | Browser tests against a local dev server |
 | `make validate-corpus` | Validate the official base and each test copy |
+| `make baseline-mock` | Run the plain-chatbot baseline against a fake model, no network |
+| `make baseline PROVIDERS=cerebras,gemini` | Call the listed providers for questions not yet recorded, using keys from `.dev.vars` |
+| `make baseline-replay` | Rebuild `eval/reports/b1.md` from recorded answers only, no network |
 | `make build` | Production build |
 
 ## Layout
@@ -31,6 +34,7 @@ TypeScript, Astro with server rendering, Cloudflare Workers and D1. Node version
 corpus/documents/    fictional documents, one file per version
 corpus/adversarial/  labelled test copy used only for indirect injection tests
 corpus/conflict/     labelled test copy with contradictions, used only for conflict tests
+eval/kit/            the challenge starter kit as given, used only by the plain-chatbot baseline
 eval/gold/           development question set and the hash of the held-out set
 eval/runs/           recorded outputs of each run
 eval/reports/        reports per category

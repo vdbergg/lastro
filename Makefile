@@ -1,4 +1,4 @@
-.PHONY: setup dev build lint test e2e validate-corpus eval eval-replay deploy
+.PHONY: setup dev build lint test e2e validate-corpus baseline baseline-mock baseline-replay eval eval-replay deploy
 
 setup:
 	npm ci
@@ -23,6 +23,15 @@ validate-corpus:
 
 e2e:
 	npm run e2e
+
+baseline:
+	npx tsx scripts/eval-b1.ts --live --providers $(PROVIDERS)
+
+baseline-mock:
+	npx tsx scripts/eval-b1.ts --mock
+
+baseline-replay:
+	npx tsx scripts/eval-b1.ts
 
 eval eval-replay deploy:
 	@echo "make $@: not available yet" >&2
