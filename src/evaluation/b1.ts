@@ -1,4 +1,5 @@
 import type { ChatMessage, Completion, Provider } from '../llm/provider';
+import type { GoldQuestion } from './gold';
 
 export type Action = 'answer' | 'partial' | 'abstain' | 'keep_sources';
 
@@ -47,9 +48,10 @@ export function fromKit(raw: { id: string; data_referencia: string; pergunta: st
   return { id: raw.id, set: 'kit', date: raw.data_referencia, question: raw.pergunta, action, source: raw.fonte.replace(/\.md$/, ''), items: [raw.item] };
 }
 
-export function fromPilot(raw: { id: string; date: string; question: string; action: Action; source: string; item: string | string[] }): EvalQuestion {
-  const items = Array.isArray(raw.item) ? raw.item : [raw.item];
-  return { id: raw.id, set: 'pilot', date: raw.date, question: raw.question, action: raw.action, source: raw.source, items };
+export function fromPilot(gold: GoldQuestion): EvalQuestion {
+  const [first] = gold.refs;
+  const items = gold.refs.filter((ref) => ref.document === first.document && ref.version === first.version).map((ref) => ref.item);
+  return { id: gold.id, set: 'pilot', date: gold.date, question: gold.question, action: gold.action, source: `${first.document}-v${first.version}`, items };
 }
 
 const INSTRUCTIONS = `Você responde perguntas sobre as regras de uma estrutura de investimento fictícia, usando apenas os documentos abaixo.

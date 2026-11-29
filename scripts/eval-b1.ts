@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fromKit, fromPilot, run, type KitDocument, type Recorded, type Store } from '../src/evaluation/b1';
+import type { GoldQuestion } from '../src/evaluation/gold';
 import { renderReport, type Grade, type ProviderRun } from '../src/evaluation/report';
 import { providerConfig } from '../src/llm/catalog';
 import { openAiCompatible, type Provider } from '../src/llm/provider';
@@ -21,7 +22,7 @@ const documents: KitDocument[] = readdirSync('eval/kit')
   .filter((name) => name.endsWith('.md'))
   .sort()
   .map((name) => ({ name, content: readFileSync(join('eval/kit', name), 'utf8') }));
-const questions = [...readJson<Parameters<typeof fromKit>[0][]>('eval/kit/questions.json').map(fromKit), ...readJson<Parameters<typeof fromPilot>[0][]>('eval/gold/pilot.json').map(fromPilot)];
+const questions = [...readJson<Parameters<typeof fromKit>[0][]>('eval/kit/questions.json').map(fromKit), ...readJson<GoldQuestion[]>('eval/gold/dev.json').filter((gold) => gold.pilot).map(fromPilot)];
 
 const diskStore: Store = {
   async get(provider, questionId) {
