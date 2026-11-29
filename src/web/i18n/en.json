@@ -14,7 +14,7 @@
   "card.validity": "How long it holds",
   "card.valid_since": "Valid since {from}, until the rule changes.",
   "card.valid_between": "Valid from {from} to {until}.",
-  "card.next_change": "{document}: version {version} starts on {date}.",
+  "card.next_change": "{document}: version {version} applies from {date}.",
   "doc.label": "The evidence",
   "doc.header": "{document} · version {version} · FICTIONAL",
   "doc.valid_since": "Valid since {from}",
@@ -27,8 +27,7 @@
   "document.taxas": "Fee table",
   "document.kyc": "Document policy",
   "document.faq": "Frequently asked questions",
-  "card.see_next": "See version {version}",
-  "ruler.hint": "Drag the marker along the timeline. On the keyboard, ↑ and ↓ move by a month, and PageUp and PageDown switch version.",
+  "ruler.hint": "Drag the marker. On the keyboard, the arrow keys move by a month, PageUp goes to the next version and PageDown to the previous one.",
   "ruler.relation.before": "Valid before",
   "ruler.relation.current": "Valid on this date",
   "ruler.relation.after": "Takes effect later",
@@ -69,5 +68,8 @@
   "gap.request": "Request no. {id}",
   "ruler.gap": "No answer",
   "doc.whole": "See the whole document ({count} items)",
-  "ruler.outcomes": "The same question in each version"
+  "ruler.outcomes": "The same question in each version",
+  "ask.placeholder": "Write your question about the scenario",
+  "card.example": "Example question",
+  "ruler.other_date": "Pick another date"
 }

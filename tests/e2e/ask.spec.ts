@@ -6,7 +6,7 @@ test('cites the rule in force and shows it beside the card with the previous rul
   await expect(card.getByRole('blockquote')).toContainText('a partir de 30 dias corridos');
   await expect(card).toContainText('Regulamento, versão 2, item 7.2');
   await expect(card).toContainText('Vale de 01/10/2026 a 31/12/2026.');
-  await expect(card).toContainText('Regulamento: a versão 3 começa em 01/01/2027.');
+  await expect(card).toContainText('Regulamento: a versão 3 vale a partir de 01/01/2027.');
 
   const panel = page.getByRole('complementary');
   await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Regulamento · versão 2 · FICTÍCIO');

@@ -8,14 +8,14 @@ interface Props {
   resolved: Resolved;
   nextChange: { date: string; version: number } | null;
   anchorPrefix: string;
+  example?: string;
   baseHash: string;
 }
 
-const { locale, resolved, nextChange, anchorPrefix, baseHash } = Astro.props;
+const { locale, resolved, nextChange, anchorPrefix, baseHash, example } = Astro.props;
 const entry = resolved.entry as Answered;
 const t = translator(locale);
 const date = (value: string) => formatDate(locale, value);
-const dateLink = (day: string) => `?${new URLSearchParams({ a: resolved.simulated.id, date: day, ...(locale === 'pt-BR' ? {} : { lang: locale }) })}`;
 const citation = (item: string) =>
   t('card.citation', { document: t(documentKey(resolved.version.document)), version: resolved.version.version, item });
 const { period } = resolved;
@@ -23,6 +23,13 @@ const validity = period.until ? t('card.valid_between', { from: date(period.from
 ---
 
 <article class="card answer" aria-labelledby="answer-verdict">
+  {
+    example && (
+      <p class="example-label">
+        <span>{t('card.example')}</span> {example}
+      </p>
+    )
+  }
   <section class="answer-head">
     <h2 id="answer-verdict" class="verdict"><span>{t(`decision.${entry.decision}`)}</span></h2>
     <p class="summary">{entry.summary[locale]}</p>
@@ -55,8 +62,7 @@ const validity = period.until ? t('card.valid_between', { from: date(period.from
     {
       nextChange && (
         <p class="next-change">
-          {t('card.next_change', { document: t(documentKey(resolved.version.document)), date: date(nextChange.date), version: nextChange.version })}{' '}
-          <a href={dateLink(nextChange.date)}>{t('card.see_next', { version: nextChange.version })}</a>
+          {t('card.next_change', { document: t(documentKey(resolved.version.document)), date: date(nextChange.date), version: nextChange.version })}
         </p>
       )
     }

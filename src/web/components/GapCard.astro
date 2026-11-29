@@ -7,15 +7,23 @@ interface Props {
   locale: Locale;
   resolved: Resolved;
   anchorPrefix: string;
+  example?: string;
 }
 
-const { locale, resolved, anchorPrefix } = Astro.props;
+const { locale, resolved, anchorPrefix, example } = Astro.props;
 const entry = resolved.entry as Unanswered;
 const t = translator(locale);
 ---
 
 <article class="card gap" aria-labelledby="gap-title">
   <p class="gap-band">{t('gap.label')}</p>
+  {
+    example && (
+      <p class="example-label">
+        <span>{t('card.example')}</span> {example}
+      </p>
+    )
+  }
   <section class="answer-head">
     <h2 id="gap-title" class="gap-title">{t('gap.title')}</h2>
     <p class="fine-print"><span class="fictional-tag">{t('band.tag')}</span> {t('card.disclaimer')}</p>

@@ -14,7 +14,7 @@
   "card.validity": "Até quando vale",
   "card.valid_since": "Vale desde {from}, até a regra mudar.",
   "card.valid_between": "Vale de {from} a {until}.",
-  "card.next_change": "{document}: a versão {version} começa em {date}.",
+  "card.next_change": "{document}: a versão {version} vale a partir de {date}.",
   "doc.label": "A prova",
   "doc.header": "{document} · versão {version} · FICTÍCIO",
   "doc.valid_since": "Vale desde {from}",
@@ -27,8 +27,7 @@
   "document.taxas": "Tabela de taxas",
   "document.kyc": "Política de documentos",
   "document.faq": "Perguntas frequentes",
-  "card.see_next": "Ver a versão {version}",
-  "ruler.hint": "Arraste o marcador na linha do tempo. No teclado, ↑ e ↓ andam um mês, e PageUp e PageDown trocam de versão.",
+  "ruler.hint": "Arraste o marcador. No teclado, as setas andam um mês, PageUp vai para a versão seguinte e PageDown para a anterior.",
   "ruler.relation.before": "Valia antes",
   "ruler.relation.current": "Vale nesta data",
   "ruler.relation.after": "Passa a valer depois",
@@ -69,5 +68,8 @@
   "gap.request": "Pedido nº {id}",
   "ruler.gap": "Sem resposta",
   "doc.whole": "Ver o documento inteiro ({count} itens)",
-  "ruler.outcomes": "A mesma pergunta em cada versão"
+  "ruler.outcomes": "A mesma pergunta em cada versão",
+  "ask.placeholder": "Escreva sua dúvida sobre o cenário",
+  "card.example": "Pergunta de exemplo",
+  "ruler.other_date": "Escolher outra data"
 }

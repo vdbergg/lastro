@@ -3,7 +3,7 @@ import Layout from '../views/Layout.astro';
 import AnswerCard from '../components/AnswerCard.astro';
 import GapCard from '../components/GapCard.astro';
 import DocumentPanel from '../components/DocumentPanel.astro';
-import TimeRail from '../components/TimeRail.astro';
+import TimeRuler from '../components/TimeRuler.astro';
 import { resolveLocale, translator } from '../i18n';
 import { corpus, corpusFiles } from '../corpus';
 import { corpusHash } from '../../domain/corpus';
@@ -39,6 +39,8 @@ const entry = resolved.entry;
 const cited = entry.kind === 'answer' ? entry.citations[0] : entry.closest;
 const quotes = entry.kind === 'answer' ? entry.citations.map((quote) => quote.text) : entry.closest ? [entry.closest.text] : [];
 const unknown = params.has('unknown');
+const isExample = !params.has('a') && !unknown;
+const exampleQuestion = isExample ? simulated.question[locale] : undefined;
 const before = cited && at(corpus, previousDay(resolved.version.validFrom!))(cited);
 const now = cited && at(corpus, date)(cited);
 const previous = before && now && before.item.text !== now.item.text ? before.item : null;
@@ -55,13 +57,13 @@ const link = (id: string) => `?${new URLSearchParams({ a: id, ...(locale === 'pt
 <Layout locale={locale} current="ask">
   <p class="tagline">{t('app.tagline')}</p>
   <div class="ask-layout">
-    {!unknown && <TimeRail locale={locale} scale={scale} date={date} today={today} outcomes={outcomes} />}
+    {!unknown && <TimeRuler locale={locale} scale={scale} date={date} today={today} outcomes={outcomes} />}
     <div class="ask-main">
       <h1 class="visually-hidden">{t('ask.title')}</h1>
       <form class="ask-form" method="post">
         <label for="question" class="kicker">{t('ask.your_question')}</label>
         <div class="ask-field">
-          <textarea id="question" name="question" rows="2" maxlength="300" required aria-describedby="ask-notice">{unknown ? '' : simulated.question[locale]}</textarea>
+          <textarea id="question" name="question" rows="2" maxlength="300" required aria-describedby="ask-notice" placeholder={t('ask.placeholder')}>{isExample || unknown ? '' : simulated.question[locale]}</textarea>
           <input type="hidden" name="date" value={date} />
           <button type="submit">{t('ask.submit')}</button>
         </div>
@@ -71,16 +73,16 @@ const link = (id: string) => `?${new URLSearchParams({ a: id, ...(locale === 'pt
         {t('ask.try')}
         {
           simulatedAnswers
-            .filter((candidate) => unknown || candidate.id !== simulated.id)
+            .filter((candidate) => unknown || isExample || candidate.id !== simulated.id)
             .map((candidate) => <a href={link(candidate.id)}>{candidate.question[locale]}</a>)
         }
       </p>
       {unknown && <p class="mock-only" role="status">{t('ask.mock_only')}</p>}
       {
         unknown ? null : entry.kind === 'answer' ? (
-          <AnswerCard locale={locale} resolved={resolved} nextChange={nextChange} anchorPrefix={anchorPrefix} baseHash={baseHash} />
+          <AnswerCard locale={locale} resolved={resolved} nextChange={nextChange} anchorPrefix={anchorPrefix} baseHash={baseHash} example={exampleQuestion} />
         ) : (
-          <GapCard locale={locale} resolved={resolved} anchorPrefix={anchorPrefix} />
+          <GapCard locale={locale} resolved={resolved} anchorPrefix={anchorPrefix} example={exampleQuestion} />
         )
       }
     </div>

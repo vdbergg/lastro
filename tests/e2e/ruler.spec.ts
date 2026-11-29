@@ -10,7 +10,7 @@ test('keyboard: September shows 60 days, one version up shows 30 days with 60 st
   await page.screenshot({ path: 'test-results/captures/ruler-2026-09-15.png' });
 
   await ruler(page).focus();
-  await ruler(page).press('PageDown');
+  await ruler(page).press('PageUp');
   await expect(page).toHaveURL(/date=2026-10-01/);
   await expect(quote(page)).toContainText('a partir de 30 dias');
   await expect(page.getByRole('complementary').locator('del')).toContainText('60 dias');
@@ -19,15 +19,25 @@ test('keyboard: September shows 60 days, one version up shows 30 days with 60 st
   await page.screenshot({ path: 'test-results/captures/ruler-2026-10-01.png' });
 });
 
-test('pointer: dragging from September into October changes version, card and document', async ({ page }) => {
-  await page.goto('/?date=2026-09-15');
+const thumbAt = async (page: Page, index: number) => {
   const box = (await ruler(page).boundingBox())!;
   const max = Number(await ruler(page).getAttribute('max'));
-  const y = (date: number) => box.y + (date / max) * box.height;
-  await page.mouse.move(box.x + box.width / 2, y(257));
+  const thumb = 20;
+  return { x: box.x + thumb / 2 + (index / max) * (box.width - thumb), y: box.y + box.height / 2 };
+};
+
+const drag = async (page: Page, from: number, to: number) => {
+  const start = await thumbAt(page, from);
+  const end = await thumbAt(page, to);
+  await page.mouse.move(start.x, start.y);
   await page.mouse.down();
-  await page.mouse.move(box.x + box.width / 2, y(300), { steps: 5 });
+  await page.mouse.move(end.x, end.y, { steps: 8 });
   await page.mouse.up();
+};
+
+test('pointer: dragging from September into October changes version, card and document', async ({ page }) => {
+  await page.goto('/?date=2026-09-15');
+  await drag(page, 257, 300);
   await expect(page).toHaveURL(/date=2026-1[01]-\d\d/);
   await expect(quote(page)).toContainText('a partir de 30 dias');
   await expect(page.getByRole('complementary').getByRole('heading', { level: 2 })).toHaveText('Regulamento · versão 2 · FICTÍCIO');
@@ -45,7 +55,7 @@ test('moving inside the same version updates the date without reloading', async 
 
 test('arrow keys move by month and reach the next rule, which is valid only from 2027-01-01', async ({ page }) => {
   await page.goto('/?date=2026-12-31');
-  await expect(page.getByRole('article')).toContainText('Regulamento: a versão 3 começa em 01/01/2027.');
+  await expect(page.getByRole('article')).toContainText('Regulamento: a versão 3 vale a partir de 01/01/2027.');
   await ruler(page).focus();
   await ruler(page).press('ArrowRight');
   await expect(page).toHaveURL(/date=2027-01-31/);
@@ -62,6 +72,7 @@ test.describe('narrow screen', () => {
     await page.getByRole('link', { name: 'Versão 2: Passa a valer depois' }).click();
     await expect(page).toHaveURL(/date=2026-10-01/);
     await expect(quote(page)).toContainText('a partir de 30 dias');
+    await page.getByText('Escolher outra data').click();
     await page.getByLabel('Escolher data').fill('2026-08-10');
     await page.getByRole('button', { name: 'Ver' }).click();
     await expect(quote(page)).toContainText('a partir de 60 dias');
@@ -70,10 +81,14 @@ test.describe('narrow screen', () => {
 
 test('labels every version relative to the chosen date, not to today', async ({ page }) => {
   await page.goto('/?date=2026-09-15');
-  const relations = page.locator('.rail-version-relation');
-  await expect(relations).toHaveText(['Vale nesta data', 'Passa a valer depois', 'Passa a valer depois']);
+  const bands = page.locator('.ruler-band');
+  await expect(bands.nth(0)).toHaveClass(/current/);
+  await expect(bands.nth(1)).toHaveClass(/after/);
   await page.goto('/?date=2027-02-01');
-  await expect(relations).toHaveText(['Valia antes', 'Valia antes', 'Vale nesta data']);
+  await expect(bands.nth(0)).toHaveClass(/before/);
+  await expect(bands.nth(2)).toHaveClass(/current/);
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(page.getByRole('link', { name: /Versão 1: Valia antes/ })).toBeVisible();
 });
 
 test('a date outside the base is brought to the nearest end for the card and the ruler alike', async ({ page }) => {
@@ -85,22 +100,31 @@ test('a date outside the base is brought to the nearest end for the card and the
   await expect(quote(page)).toContainText('a partir de 60 dias');
 });
 
-test('the link to the next version moves the date there', async ({ page }) => {
-  await page.goto('/?date=2026-10-28');
-  await page.getByRole('link', { name: 'Ver a versão 3' }).click();
-  await expect(page).toHaveURL(/date=2027-01-01/);
-  await expect(quote(page)).toContainText('a partir de 15 dias');
+test('the ruler stays above the answer at every width', async ({ page }) => {
+  for (const width of [1440, 1000, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/?date=2026-10-28');
+    const ruler = (await page.locator('.ruler').boundingBox())!;
+    const card = (await page.getByRole('article').boundingBox())!;
+    expect(ruler.y + ruler.height, `${width}`).toBeLessThanOrEqual(card.y);
+  }
 });
 
-test('version heights follow the number of days, so the marker sits inside the version of its date', async ({ page }) => {
+test('band widths follow the number of days, so the marker sits inside the band of its date', async ({ page }) => {
   for (const date of ['2026-09-30', '2026-10-01', '2026-12-31', '2027-01-01']) {
     await page.goto(`/?date=${date}`);
-    const slider = (await ruler(page).boundingBox())!;
-    const value = Number(await ruler(page).inputValue());
-    const max = Number(await ruler(page).getAttribute('max'));
-    const y = slider.y + (value / max) * slider.height;
-    const current = (await page.locator('.rail-version.current').boundingBox())!;
-    expect(y, date).toBeGreaterThanOrEqual(current.y - 6);
-    expect(y, date).toBeLessThanOrEqual(current.y + current.height + 6);
+    const { x } = await thumbAt(page, Number(await ruler(page).inputValue()));
+    const current = (await page.locator('.ruler-band.current').boundingBox())!;
+    expect(x, date).toBeGreaterThanOrEqual(current.x - 2);
+    expect(x, date).toBeLessThanOrEqual(current.x + current.width + 2);
   }
+});
+
+test('a drag released near a switch snaps to the switch, on the side it was released', async ({ page }) => {
+  await page.goto('/?date=2026-09-15');
+  await drag(page, 257, 271);
+  await expect(page).toHaveURL(/date=2026-09-30/);
+  await page.goto('/?date=2026-10-28');
+  await drag(page, 300, 275);
+  await expect(page).toHaveURL(/date=2026-10-01/);
 });

@@ -1,0 +1,166 @@
+---
+import { formatDate, translator, type Locale } from '../i18n';
+import { bandAt, dayIndex, relation, type Relation, type RulerScale } from '../ruler';
+
+interface Props {
+  locale: Locale;
+  scale: RulerScale;
+  date: string;
+  today: string;
+  outcomes?: Record<number, string>;
+}
+
+const { locale, scale, date, today, outcomes = {} } = Astro.props;
+const t = translator(locale);
+const band = bandAt(scale, date)!;
+const relations: Record<Relation, string> = {
+  before: t('ruler.relation.before'),
+  current: t('ruler.relation.current'),
+  after: t('ruler.relation.after'),
+};
+const last = dayIndex(scale, scale.max);
+const percent = (day: string) => `${(dayIndex(scale, day) / last) * 100}%`;
+const width = (item: (typeof scale.bands)[number]) => `${((dayIndex(scale, item.until ?? scale.max) - dayIndex(scale, item.from) + 1) / (last + 1)) * 100}%`;
+const dates = (item: (typeof scale.bands)[number]) =>
+  item.until
+    ? t('ruler.band_closed', { from: formatDate(locale, item.from), until: formatDate(locale, item.until) })
+    : t('ruler.band_open', { from: formatDate(locale, item.from) });
+const months: { day: string; label: string }[] = [];
+for (let [year, month] = scale.min.split('-').map(Number); `${year}-${String(month).padStart(2, '0')}-01` <= scale.max; month === 12 ? ((month = 1), year++) : month++) {
+  const day = `${year}-${String(month).padStart(2, '0')}-01`;
+  const label = new Intl.DateTimeFormat(locale, { month: 'short', ...(month === 1 ? { year: '2-digit' } : {}), timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`));
+  if (day >= scale.min) months.push({ day, label: label.replace('.', '') });
+}
+const link = (day: string) => `?${new URLSearchParams(locale === 'pt-BR' ? { date: day } : { date: day, lang: locale })}`;
+const strings = { valuetext: t('ruler.valuetext') };
+---
+
+<section class="ruler" aria-labelledby="ruler-label" data-scale={JSON.stringify(scale)} data-locale={locale} data-version={band.version} data-today={today} data-strings={JSON.stringify(strings)}>
+  <div class="ruler-head">
+    <span id="ruler-label" class="kicker">{t('ask.date_label')}</span>
+    <output for="ruler-range">{formatDate(locale, date)}</output>
+    <span class="ruler-today" hidden={date !== today}>{t('ruler.today')}</span>
+    <span class="ruler-hint">{t('ruler.hint')}</span>
+  </div>
+  {Object.keys(outcomes).length > 0 && <p class="ruler-caption kicker">{t('ruler.outcomes')}</p>}
+  <div class="ruler-track">
+    <ol class="ruler-bands" aria-label={t('ruler.outcomes')}>
+      {
+        scale.bands.map((item) => (
+          <li class:list={['ruler-band', relation(item, date)]} style={`left: ${percent(item.from)}; width: ${width(item)}`}>
+            <span class="ruler-band-name">
+              {t('ruler.version', { version: item.version })}
+              {outcomes[item.version] && <strong>{` · ${outcomes[item.version]}`}</strong>}
+            </span>
+            <span class="ruler-band-dates">{dates(item)}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <input
+      id="ruler-range"
+      type="range"
+      min="0"
+      max={last}
+      step="1"
+      value={dayIndex(scale, date)}
+      aria-labelledby="ruler-label"
+      aria-valuetext={t('ruler.valuetext', { date: formatDate(locale, date), version: band.version })}
+      hidden
+    />
+    <div class="ruler-months" aria-hidden="true">
+      {months.map((month) => <span style={`left: ${percent(month.day)}`}>{month.label}</span>)}
+    </div>
+  </div>
+  <nav class="ruler-chips" aria-label={t('ruler.versions')}>
+    <ul>
+      {
+        scale.bands.map((item) => (
+          <li>
+            <a href={link(item.from)} aria-current={item.version === band.version ? 'true' : undefined}>
+              {t('ruler.chip', { version: item.version, relation: relations[relation(item, date)] })}
+              {outcomes[item.version] && <span class="chip-outcome">{`\u00a0· ${outcomes[item.version]}`}</span>}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <details class="ruler-more">
+    <summary>{t('ruler.other_date')}</summary>
+    <form class="ruler-form" method="get">
+      {locale !== 'pt-BR' && <input type="hidden" name="lang" value={locale} />}
+      <label>
+        {t('ruler.date_field')}
+        <input type="date" name="date" value={date} min={scale.min} max={scale.max} />
+      </label>
+      <button type="submit">{t('ruler.submit')}</button>
+    </form>
+  </details>
+</section>
+
+<script>
+  import { formatDate, type Locale } from '../i18n';
+  import { bandAt, dateAt, dayIndex, keyTarget, type RulerScale } from '../ruler';
+
+  const SNAP_DAYS = 4;
+
+  for (const root of document.querySelectorAll<HTMLElement>('.ruler')) {
+    const scale = JSON.parse(root.dataset.scale!) as RulerScale;
+    const locale = root.dataset.locale as Locale;
+    const version = Number(root.dataset.version);
+    const today = root.dataset.today!;
+    const strings = JSON.parse(root.dataset.strings!) as { valuetext: string };
+    const range = root.querySelector<HTMLInputElement>('#ruler-range')!;
+    const output = root.querySelector('output')!;
+    const todayMark = root.querySelector<HTMLElement>('.ruler-today')!;
+
+    const show = (date: string) => {
+      output.textContent = formatDate(locale, date);
+      todayMark.hidden = date !== today;
+      range.setAttribute('aria-valuetext', strings.valuetext.replace('{date}', formatDate(locale, date)).replace('{version}', String(bandAt(scale, date)!.version)));
+    };
+
+    const snap = (index: number) => {
+      for (const start of scale.bands.map((band) => dayIndex(scale, band.from)).filter((candidate) => candidate > 0)) {
+        if (index >= start && index - start <= SNAP_DAYS) return start;
+        if (index < start && start - index <= SNAP_DAYS) return start - 1;
+      }
+      return index;
+    };
+
+    const commit = (date: string, fromKeyboard: boolean) => {
+      const url = new URL(location.href);
+      url.searchParams.set('date', date);
+      url.hash = fromKeyboard ? 'ruler-range' : '';
+      if (bandAt(scale, date)!.version !== version) location.assign(url);
+      else history.replaceState(null, '', url);
+    };
+
+    root.classList.add('enhanced');
+    range.hidden = false;
+    const chips = root.querySelector<HTMLElement>('.ruler-chips ul');
+    const current = root.querySelector<HTMLElement>('.ruler-chips [aria-current]');
+    if (chips && current) {
+      const [list, chip] = [chips.getBoundingClientRect(), current.getBoundingClientRect()];
+      chips.scrollLeft += chip.left + chip.width / 2 - (list.left + list.width / 2);
+    }
+    if (location.hash === '#ruler-range') range.focus();
+
+    range.addEventListener('input', () => show(dateAt(scale, Number(range.value))));
+    range.addEventListener('change', () => {
+      range.value = String(snap(Number(range.value)));
+      const date = dateAt(scale, Number(range.value));
+      show(date);
+      commit(date, false);
+    });
+    range.addEventListener('keydown', (event) => {
+      const target = keyTarget(scale, event.key, dateAt(scale, Number(range.value)));
+      if (!target) return;
+      event.preventDefault();
+      range.value = String(dayIndex(scale, target));
+      show(target);
+      commit(target, true);
+    });
+  }
+</script>

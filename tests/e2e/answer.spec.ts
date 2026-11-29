@@ -67,9 +67,9 @@ test('the same question has no answer before the rule existed and an answer afte
 
 test('the rail shows the answer each version gives to the current question', async ({ page }) => {
   await page.goto('/?date=2026-10-28');
-  await expect(page.locator('.rail-version-outcome')).toHaveText(['Não.', 'Não.', 'Sim.']);
+  await expect(page.locator('.ruler-band-name strong')).toHaveText([' · Não.', ' · Não.', ' · Sim.']);
   await page.goto('/?a=p3x8&date=2026-10-28');
-  await expect(page.locator('.rail-version-outcome')).toHaveText(['Sem resposta', 'Sem resposta']);
+  await expect(page.locator('.ruler-band-name strong')).toHaveText([' · Sem resposta', ' · Sem resposta']);
 });
 
 test('only the cited passages are highlighted, and the rest of the document is one click away', async ({ page }) => {
