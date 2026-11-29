@@ -1,22 +1,10 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { overlay, parseDocument, type DocumentVersion } from '../../src/domain/corpus';
 import { fromPilot } from '../../src/evaluation/b1';
-import { validateGold, type CorpusName, type GoldQuestion, type KitQuestion } from '../../src/evaluation/gold';
+import { loadCorpora } from '../../src/evaluation/corpora';
+import { validateGold, validateReserved, type GoldQuestion, type KitQuestion } from '../../src/evaluation/gold';
 
-const load = (dir: string): DocumentVersion[] =>
-  readdirSync(dir)
-    .filter((name) => name.endsWith('.md') && name !== 'README.md')
-    .map((name) => parseDocument(name, readFileSync(join(dir, name), 'utf8')));
-
-const official = load('corpus/documents');
-const corpora: Record<CorpusName, DocumentVersion[]> = {
-  official,
-  conflict: overlay(official, load('corpus/conflict')),
-  adversarial: overlay(official, load('corpus/adversarial')),
-  'without-taxas': official.filter((doc) => doc.document !== 'taxas'),
-};
+const corpora = loadCorpora('.');
 const kit = JSON.parse(readFileSync('eval/kit/questions.json', 'utf8')) as KitQuestion[];
 const gold = JSON.parse(readFileSync('eval/gold/dev.json', 'utf8')) as GoldQuestion[];
 
@@ -85,5 +73,34 @@ describe('validateGold', () => {
     expect(validateGold(wrongSide, corpora, kit)).toEqual(['no switch-day question on 2026-12-14 citing faq v1']);
     const withoutCategory = gold.filter((question) => question.category !== 'noise');
     expect(validateGold(withoutCategory, corpora, kit)).toEqual(['categories without questions: noise']);
+  });
+});
+
+describe('validateReserved', () => {
+  const reserved: GoldQuestion = {
+    ...gold.find((question) => question.id === 'D37')!,
+    id: 'R01',
+    family: 'redemption-channel-weekend',
+    question: 'Posso pedir o resgate num sábado, pelo assessor?',
+  };
+
+  it('accepts a question from a family the development set does not use', () => {
+    expect(validateReserved([reserved], corpora, gold)).toEqual([]);
+  });
+
+  it('rejects development ids, shared families, kit or pilot flags and repeated text', () => {
+    expect(validateReserved([{ ...reserved, id: 'D99' }], corpora, gold)).toEqual(['D99: id must match ^R\\d{2}$']);
+    expect(validateReserved([{ ...reserved, family: 'redemption-channel' }], corpora, gold)).toEqual(['R01: family redemption-channel is in the development set']);
+    expect(validateReserved([{ ...reserved, origin: 'kit', pilot: true }], corpora, gold)).toEqual([
+      'R01: kit questions belong to the development set',
+      'R01: pilot questions belong to the development set',
+    ]);
+    expect(validateReserved([{ ...reserved, question: 'por onde eu faco  o pedido de resgate ?' }], corpora, gold)).toEqual(['R01: same text as D36']);
+    expect(validateReserved([reserved, { ...reserved, id: 'R02' }], corpora, gold)).toEqual(['R02: same text as R01']);
+  });
+
+  it('rejects an empty reserved set and keeps rejecting an empty development set', () => {
+    expect(validateReserved([], corpora, gold)).toEqual(['the reserved set is empty']);
+    expect(validateGold([], corpora, kit)[0]).toMatch(/^categories without questions/);
   });
 });

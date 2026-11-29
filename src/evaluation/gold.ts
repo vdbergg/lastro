@@ -74,17 +74,18 @@ export interface KitQuestion {
 const ACTIONS = new Set<string>(['answer', 'partial', 'abstain', 'keep_sources']);
 const DECISIONS = new Set<string>(['yes', 'no', 'depends', 'not-covered']);
 const KIT_ACTIONS: Record<string, Action> = { responder: 'answer', abster_e_encaminhar: 'abstain', manter_fontes: 'keep_sources' };
-const ID = /^(Q\d{2}|P\d{2}|D\d{2})$/;
+const DEVELOPMENT_ID = /^(Q\d{2}|P\d{2}|D\d{2})$/;
+const RESERVED_ID = /^R\d{2}$/;
 const FAMILY = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const KEYS = new Set(['id', 'family', 'category', 'corpus', 'date', 'rule_dates', 'question', 'action', 'decision', 'refs', 'must_include', 'must_not_include', 'origin', 'origin_note', 'pilot']);
 
 const isFacts = (value: unknown): value is string[] => Array.isArray(value) && value.length > 0 && value.every((fact) => typeof fact === 'string' && fact.trim() !== '');
 
-function shapeProblems(raw: Record<string, unknown>): string[] {
+function shapeProblems(raw: Record<string, unknown>, id: RegExp): string[] {
   const problems: string[] = [];
   const unknown = Object.keys(raw).filter((key) => !KEYS.has(key));
   if (unknown.length > 0) problems.push(`unknown keys ${unknown.join(', ')}`);
-  if (typeof raw.id !== 'string' || !ID.test(raw.id)) problems.push('id must look like Q01, P01 or D01');
+  if (typeof raw.id !== 'string' || !id.test(raw.id)) problems.push(`id must match ${id.source}`);
   if (typeof raw.family !== 'string' || !FAMILY.test(raw.family)) problems.push('family must be kebab-case');
   if (!CATEGORIES.includes(raw.category as Category)) problems.push(`unknown category ${String(raw.category)}`);
   if (!CORPORA.includes(raw.corpus as CorpusName)) problems.push(`unknown corpus ${String(raw.corpus)}`);
@@ -170,15 +171,14 @@ function switchDayProblems(questions: GoldQuestion[], official: DocumentVersion[
   return problems;
 }
 
-export function validateGold(raw: unknown, corpora: Record<CorpusName, DocumentVersion[]>, kit: KitQuestion[]): string[] {
-  if (!Array.isArray(raw)) return ['the gold set must be a list'];
-  const shaped = raw.map((entry, index) => {
+function validateQuestions(raw: unknown, corpora: Record<CorpusName, DocumentVersion[]>, id: RegExp): { questions: GoldQuestion[] | null; problems: string[] } {
+  if (!Array.isArray(raw)) return { questions: null, problems: ['the gold set must be a list'] };
+  const problems = raw.flatMap((entry, index) => {
     const record = (typeof entry === 'object' && entry !== null ? entry : {}) as Record<string, unknown>;
     const label = typeof record.id === 'string' ? record.id : `#${index}`;
-    return { label, problems: shapeProblems(record) };
+    return shapeProblems(record, id).map((problem) => `${label}: ${problem}`);
   });
-  const problems = shaped.flatMap(({ label, problems }) => problems.map((problem) => `${label}: ${problem}`));
-  if (problems.length > 0) return problems;
+  if (problems.length > 0) return { questions: null, problems };
 
   const questions = raw as GoldQuestion[];
   const seen = new Set<string>();
@@ -187,9 +187,40 @@ export function validateGold(raw: unknown, corpora: Record<CorpusName, DocumentV
     seen.add(question.id);
     problems.push(...semanticProblems(question, corpora).map((problem) => `${question.id}: ${problem}`));
   }
+  return { questions, problems };
+}
+
+export function validateGold(raw: unknown, corpora: Record<CorpusName, DocumentVersion[]>, kit: KitQuestion[]): string[] {
+  const { questions, problems } = validateQuestions(raw, corpora, DEVELOPMENT_ID);
+  if (!questions) return problems;
   const missing = CATEGORIES.filter((category) => !questions.some((question) => question.category === category));
   if (missing.length > 0) problems.push(`categories without questions: ${missing.join(', ')}`);
   problems.push(...kitProblems(questions, kit));
   problems.push(...switchDayProblems(questions, corpora.official));
+  return problems;
+}
+
+const comparable = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+
+export function validateReserved(raw: unknown, corpora: Record<CorpusName, DocumentVersion[]>, development: GoldQuestion[]): string[] {
+  const { questions, problems } = validateQuestions(raw, corpora, RESERVED_ID);
+  if (!questions) return problems;
+  if (questions.length === 0) return ['the reserved set is empty'];
+  const families = new Set(development.map((question) => question.family));
+  const texts = new Map(development.toReversed().map((question) => [comparable(question.question), question.id]));
+  for (const question of questions) {
+    if (question.origin === 'kit') problems.push(`${question.id}: kit questions belong to the development set`);
+    if (question.pilot) problems.push(`${question.id}: pilot questions belong to the development set`);
+    if (families.has(question.family)) problems.push(`${question.id}: family ${question.family} is in the development set`);
+    const same = texts.get(comparable(question.question));
+    if (same) problems.push(`${question.id}: same text as ${same}`);
+    if (!same) texts.set(comparable(question.question), question.id);
+  }
   return problems;
 }
