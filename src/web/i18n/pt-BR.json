@@ -71,5 +71,10 @@
   "ruler.outcomes": "A mesma pergunta em cada versão",
   "ask.placeholder": "Escreva sua dúvida sobre o cenário",
   "card.example": "Pergunta de exemplo",
-  "ruler.other_date": "Escolher outra data"
+  "ruler.other_date": "Escolher outra data",
+  "nav.documents": "Documentos",
+  "docs.title": "Documentos",
+  "docs.intro": "São os documentos fictícios de onde vêm as respostas do Lastro. Um documento pode ter várias versões, e cada versão vale por um período. A resposta a uma pergunta usa a versão que vale na data da consulta.",
+  "docs.timeline": "Quando cada versão vale. Em destaque, a que vale em {date}.",
+  "doc.all_versions": "Ver todas as versões deste documento"
 }

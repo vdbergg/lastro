@@ -86,7 +86,7 @@ const link = (id: string) => `?${new URLSearchParams({ a: id, ...(locale === 'pt
         )
       }
     </div>
-    {!unknown && <DocumentPanel locale={locale} version={resolved.version} cited={cited?.item ?? null} quotes={quotes} previous={previous} anchorPrefix={anchorPrefix} />}
+    {!unknown && <DocumentPanel locale={locale} version={resolved.version} cited={cited?.item ?? null} quotes={quotes} previous={previous} anchorPrefix={anchorPrefix} date={isIsoDate(requested) ? date : null} />}
   </div>
 </Layout>
 

@@ -10,9 +10,10 @@ interface Props {
   quotes: string[];
   previous: Item | null;
   anchorPrefix: string;
+  date: string | null;
 }
 
-const { locale, version, cited, quotes, previous, anchorPrefix } = Astro.props;
+const { locale, version, cited, quotes, previous, anchorPrefix, date: linkDate } = Astro.props;
 const t = translator(locale);
 const date = (value: string) => formatDate(locale, value);
 const validity = version.validUntil
@@ -21,6 +22,8 @@ const validity = version.validUntil
 const languageNote = t('doc.language_note');
 const citedItem = version.items.find((item) => item.number === cited) ?? null;
 const others = version.items.filter((item) => item !== citedItem);
+const fullQuery = new URLSearchParams({ ...(linkDate ? { date: linkDate } : {}), ...(locale === 'pt-BR' ? {} : { lang: locale }) });
+const fullDocument = `/documents${fullQuery.size ? `?${fullQuery}` : ''}#${version.document}-v${version.version}${citedItem ? `-${citedItem.number}` : ''}`;
 ---
 
 <aside class="document-panel" aria-labelledby="document-title">
@@ -29,6 +32,7 @@ const others = version.items.filter((item) => item !== citedItem);
     <h2 id="document-title">{t('doc.header', { document: t(documentKey(version.document)), version: version.version })}</h2>
     <p>{validity}</p>
     {languageNote && <p class="language-note">{languageNote}</p>}
+    <a class="all-versions" href={fullDocument}>{t('doc.all_versions')}</a>
   </header>
   <div class="items" lang="pt-BR">
     {

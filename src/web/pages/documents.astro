@@ -1,0 +1,112 @@
+---
+import Layout from '../views/Layout.astro';
+import { documentKey, formatDate, resolveLocale, translator } from '../i18n';
+import { corpus } from '../corpus';
+import { isIsoDate } from '../../domain/dates';
+import { clamp, dayIndex, relation, rulerScale, type Band, type RulerScale } from '../ruler';
+
+const params = Astro.url.searchParams;
+const locale = resolveLocale(params.get('lang'));
+const t = translator(locale);
+const requested = params.get('date') ?? '';
+const date_ = (value: string) => formatDate(locale, value);
+
+const section = (document: string) => Math.min(...corpus.filter((version) => version.document === document).flatMap((version) => version.items.map((item) => parseFloat(item.number))));
+const documents = [...new Set(corpus.map((version) => version.document))].toSorted((a, b) => section(a) - section(b));
+const scales = Object.fromEntries(documents.map((document) => [document, rulerScale(corpus, document)]));
+const axis: RulerScale = {
+  min: Object.values(scales).reduce((min, scale) => (scale.min < min ? scale.min : min), '9999-12-31'),
+  max: Object.values(scales).reduce((max, scale) => (scale.max > max ? scale.max : max), '0000-01-01'),
+  bands: [],
+};
+const date = clamp(axis, isIsoDate(requested) ? requested : new Date().toISOString().slice(0, 10));
+const last = dayIndex(axis, axis.max);
+const left = (band: Band) => `${(dayIndex(axis, band.from) / (last + 1)) * 100}%`;
+const width = (band: Band) => `${((dayIndex(axis, band.until ?? axis.max) - dayIndex(axis, band.from) + 1) / (last + 1)) * 100}%`;
+const ticks: { day: string; label: string }[] = [];
+for (let [year, month] = axis.min.split('-').map(Number); `${year}-${String(month).padStart(2, '0')}-01` <= axis.max; month += 6, month > 12 && ((month -= 12), year++)) {
+  const day = `${year}-${String(month).padStart(2, '0')}-01`;
+  ticks.push({ day, label: new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`)).replace('.', '') });
+}
+const validity = (band: Band) =>
+  band.until ? t('doc.valid_between', { from: date_(band.from), until: date_(band.until) }) : t('doc.valid_since', { from: date_(band.from) });
+const relationLabel = (band: Band) => t(`ruler.relation.${relation(band, date)}`);
+const versionsOf = (document: string) => corpus.filter((version) => version.document === document).toSorted((a, b) => a.version - b.version);
+const anchor = (document: string, version: number, item?: string) => [document, `v${version}`, item].filter(Boolean).join('-');
+const languageNote = t('doc.language_note');
+---
+
+<Layout locale={locale} current="documents">
+  <h1 class="page-title">{t('docs.title')}</h1>
+  <p class="tagline">{t('docs.intro')}</p>
+  {languageNote && <p class="tagline">{languageNote}</p>}
+  {
+    documents.map((document) => (
+      <section class="document-entry" aria-labelledby={`doc-${document}`}>
+        <h2 id={`doc-${document}`}>{t(documentKey(document))}</h2>
+        <div class="timeline">
+          <p class="kicker">{t('docs.timeline', { date: date_(date) })}</p>
+          <ol class="timeline-bands">
+            {scales[document].bands.map((band) => (
+              <li class:list={['timeline-band', relation(band, date)]} style={`--left: ${left(band)}; --width: ${width(band)}`}>
+                <a href={`#${anchor(document, band.version)}`} title={`${t('ruler.version', { version: band.version })} · ${relationLabel(band)} · ${validity(band)}`}>
+                  <span class="timeline-name">
+                    {t('ruler.version', { version: band.version })} · {relationLabel(band)}
+                  </span>
+                  <span class="timeline-dates">{validity(band)}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <ol class="timeline-ticks" aria-hidden="true">
+            {ticks.map((tick) => (
+              <li style={`--left: ${(dayIndex(axis, tick.day) / (last + 1)) * 100}%`}>{tick.label}</li>
+            ))}
+          </ol>
+        </div>
+        {versionsOf(document).map((version) => {
+          const band = scales[document].bands.find((candidate) => candidate.version === version.version)!;
+          return (
+            <details id={anchor(document, version.version)} class="document-version" open={relation(band, date) === 'current'}>
+              <summary>
+                <span class="document-version-name">{t('doc.header', { document: t(documentKey(document)), version: version.version })}</span>
+                <span class:list={['document-version-relation', relation(band, date)]}>{relationLabel(band)}</span>
+                <span class="document-version-dates">{validity(band)}</span>
+              </summary>
+              <div class="items" lang="pt-BR">
+                {version.preamble && <p class="document-preamble">{version.preamble}</p>}
+                {version.items.map((item) => (
+                  <section id={anchor(document, version.version, item.number)} class="document-item" tabindex="-1">
+                    <h3>
+                      {item.number} {item.title}
+                    </h3>
+                    <p>{item.text}</p>
+                  </section>
+                ))}
+              </div>
+            </details>
+          );
+        })}
+      </section>
+    ))
+  }
+</Layout>
+
+<script>
+  const reveal = () => {
+    let id = location.hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      return;
+    }
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    const details = target.closest('details');
+    if (details) details.open = true;
+    target.scrollIntoView({ block: 'start' });
+    if (target.classList.contains('document-item')) target.focus({ preventScroll: true });
+  };
+  addEventListener('hashchange', reveal);
+  reveal();
+</script>

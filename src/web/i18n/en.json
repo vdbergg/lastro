@@ -71,5 +71,10 @@
   "ruler.outcomes": "The same question in each version",
   "ask.placeholder": "Write your question about the scenario",
   "card.example": "Example question",
-  "ruler.other_date": "Pick another date"
+  "ruler.other_date": "Pick another date",
+  "nav.documents": "Documents",
+  "docs.title": "Documents",
+  "docs.intro": "These are the fictional documents Lastro answers from. A document can have several versions, and each version applies for a period. The answer to a question uses the version that applies on the date you are asking about.",
+  "docs.timeline": "When each version applies. Highlighted: the one valid on {date}.",
+  "doc.all_versions": "See every version of this document"
 }
