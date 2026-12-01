@@ -827,6 +827,9 @@
   "category": "old-version",
   "corpus": "official",
   "date": "2026-08-10",
+  "rule_dates": [
+   "2026-08-10"
+  ],
   "question": "Em agosto, qual era o prazo para pedir o resgate?",
   "action": "answer",
   "decision": null,

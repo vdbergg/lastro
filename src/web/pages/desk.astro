@@ -9,7 +9,7 @@ import { at } from '../../domain/validity';
 import type { DocumentVersion, ItemRef } from '../../domain/corpus';
 import { rehearse, upcoming } from '../../rehearsal/rehearse';
 import { changesSince, type Change } from '../../rehearsal/review';
-import { controlsByProposal, referenceProbes } from '../answers/probes';
+import { controlsByProposal, probesFor } from '../answers/probes';
 import { deskRequests } from '../answers/requests';
 import { queueOn, stateOn } from '../../desk/requests';
 
@@ -43,11 +43,11 @@ const proposals = upcoming(corpus, today);
 const proposal = proposals.find((candidate) => versionId(candidate) === params.get('proposal')) ?? null;
 const proposalLabel = (version: DocumentVersion) =>
   t('rehearsal.proposal', { document: t(documentKey(version.document)), version: version.version, date: date_(version.validFrom!) });
-const outcomes = proposal ? rehearse(corpus, proposal, referenceProbes) : [];
+const outcomes = proposal ? rehearse(corpus, proposal, probesFor(proposal)) : [];
 const changed = outcomes.filter((outcome) => outcome.changes.length > 0);
 const controls = proposal ? rehearse(corpus, proposal, controlsByProposal[versionId(proposal)] ?? []) : [];
-const changeLine = (change: Change) =>
-  t(change.before ? 'rehearsal.changes' : 'rehearsal.new_item', { item: itemLabel(change.ref), date: date_(proposal!.validFrom!) }) +
+const changeLine = (change: Change, abstains = false) =>
+  t(change.before ? 'rehearsal.changes' : abstains ? 'rehearsal.new_item_review' : 'rehearsal.new_item', { item: itemLabel(change.ref), date: date_(proposal!.validFrom!) }) +
   (change.link === 'indirect' ? ` ${t('rehearsal.by_reference')}` : '');
 const proposalChanges = [
   ...new Map(
@@ -191,7 +191,7 @@ const proposalChanges = [
                     <span class="control-kind">{t(`rehearsal.control.${probe.kind}`)}</span>
                     <span class="control-question">{probe.question[locale]}</span>
                     <span class:list={['review-status', changes.length ? 'needs-review' : 'holds']}>
-                      {changes.length ? changes.map(changeLine).join(' ') : t('rehearsal.unchanged')}
+                      {changes.length ? changes.map((change) => changeLine(change)).join(' ') : t('rehearsal.unchanged')}
                     </span>
                   </li>
                 ))}
@@ -207,7 +207,7 @@ const proposalChanges = [
                 {changed.map(({ probe, changes }) => (
                   <li>
                     <span class="changed-question" lang="pt-BR">{probe.question}</span>
-                    <span class="review-status needs-review">{changes.map(changeLine).join(' ')}</span>
+                    <span class="review-status needs-review">{changes.map((change) => changeLine(change, probe.abstains)).join(' ')}</span>
                   </li>
                 ))}
               </ul>

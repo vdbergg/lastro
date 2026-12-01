@@ -75,3 +75,12 @@ test('the FAQ revision answers a question that had no answer', async ({ page }) 
   await expect(page.locator('main')).not.toContainText(/suspens/i);
   await page.screenshot({ path: 'test-results/captures/desk-faq-revision.png', fullPage: true });
 });
+
+test('a question that must abstain is not promised an answer by a new item', async ({ page }) => {
+  await page.goto('/desk?date=2026-11-30&proposal=faq-v2');
+  await page.getByText(/Perguntas de referência que precisam de revisão/).click();
+  const trap = page.locator('.changed-list li').filter({ hasText: 'Em até 5 dias úteis o dinheiro cai na conta?' });
+  await expect(trap).toContainText('Precisa de revisão: Perguntas frequentes, item 4.4 começa a valer em 15/12/2026.');
+  await expect(trap).not.toContainText('Pode passar a ter resposta');
+  await expect(page.locator('.changed-list li').filter({ hasText: 'Como eu peço o extrato das minhas cotas?' })).toContainText('Pode passar a ter resposta');
+});

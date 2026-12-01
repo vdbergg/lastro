@@ -1,5 +1,5 @@
 import gold from '../../../eval/gold/dev.json';
-import type { ItemRef } from '../../domain/corpus';
+import type { DocumentVersion, IsoDate, ItemRef } from '../../domain/corpus';
 import type { GoldQuestion } from '../../evaluation/gold';
 import type { Locale } from '../i18n';
 
@@ -7,6 +7,8 @@ export interface ReferenceProbe {
   id: string;
   question: string;
   cited: ItemRef[];
+  abstains: boolean;
+  namedDates: IsoDate[];
 }
 
 export interface Control {
@@ -17,13 +19,21 @@ export interface Control {
   cited: ItemRef[];
 }
 
+const namedDates = (question: GoldQuestion): IsoDate[] => question.rule_dates ?? (question.category === 'two-dates' ? [question.date] : []);
 const official = (gold as GoldQuestion[]).filter((question) => question.corpus === 'official' && question.action !== 'keep_sources');
 
 export const referenceProbes: ReferenceProbe[] = [...Map.groupBy(official, (question) => question.question).values()].map((same) => ({
   id: same[0].id,
   question: same[0].question,
   cited: [...new Map(same.flatMap(({ refs }) => refs).map(({ document, item }) => [`${document}#${item}`, { document, item }])).values()],
+  abstains: same.every((question) => question.action === 'abstain'),
+  namedDates: same.flatMap(namedDates),
 }));
+
+export function probesFor(proposal: DocumentVersion): ReferenceProbe[] {
+  const tiedToThePast = (probe: ReferenceProbe) => probe.namedDates.length > 0 && probe.namedDates.every((date) => date < proposal.validFrom!);
+  return referenceProbes.filter((probe) => !tiedToThePast(probe));
+}
 
 const redemptionPeriod = { 'pt-BR': 'Qual o prazo mínimo para solicitar resgate?', en: 'What is the minimum period before requesting a redemption?' };
 const fixedFee = { 'pt-BR': 'Qual a taxa fixa de uma aquisição?', en: 'What is the fixed fee per purchase?' };

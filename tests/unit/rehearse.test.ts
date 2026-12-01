@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseDocument } from '../../src/domain/corpus';
 import { rehearse, upcoming } from '../../src/rehearsal/rehearse';
-import { controlsByProposal, referenceProbes } from '../../src/web/answers/probes';
+import { controlsByProposal, probesFor, referenceProbes } from '../../src/web/answers/probes';
 
 const corpus = readdirSync('corpus/documents')
   .filter((name) => name.endsWith('.md'))
@@ -46,5 +46,15 @@ describe('rehearsal of the next rule', () => {
     expect(new Set(referenceProbes.map((probe) => probe.question)).size).toBe(referenceProbes.length);
     expect(flagged(outcomes)).toEqual(expect.arrayContaining(['Q01', 'Q02', 'Q03']));
     expect(flagged(outcomes)).not.toContain('Q04');
+  });
+
+  it('leaves out questions tied to a named past date, keeps the ones that name the new rule, and marks abstentions', () => {
+    const regulation = version('regulamento', 3);
+    const kept = probesFor(regulation).map((probe) => probe.id);
+    for (const id of ['P19', 'P12', 'D10']) expect(kept).not.toContain(id);
+    for (const id of ['D09', 'D39']) expect(kept).toContain(id);
+    expect(flagged(rehearse(corpus, regulation, probesFor(regulation)))).toEqual(expect.arrayContaining(['D09', 'D39']));
+    expect(referenceProbes.find((probe) => probe.id === 'D19')?.abstains).toBe(true);
+    expect(referenceProbes.find((probe) => probe.id === 'D05')?.abstains).toBe(false);
   });
 });

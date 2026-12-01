@@ -191,5 +191,6 @@
   "proof.cmd.baseline_what": "reconstrói o relatório do chatbot comum a partir das respostas gravadas, quando houver rodada. Hoje não há.",
   "proof.scoreboard_intro": "Erro confiante é responder e errar: o pior erro, porque parece certo. O chatbot comum é a comparação justa, montada por nós: um modelo com os mesmos documentos, a mesma data e a mesma correção, sem o que o Lastro acrescenta.",
   "proof.rehearsal_what": "Quando um documento ganha versão nova, o Lastro aponta quais respostas já dadas precisam de revisão. Para conferir isso, plantamos de propósito respostas que deveriam e que não deveriam ser apontadas.",
-  "proof.evidence.outsiders": "Perguntas escritas por pessoas de fora: não houve nesta entrega."
+  "proof.evidence.outsiders": "Perguntas escritas por pessoas de fora: não houve nesta entrega.",
+  "rehearsal.new_item_review": "Precisa de revisão: {item} começa a valer em {date}."
 }

@@ -191,5 +191,6 @@
   "proof.cmd.baseline_what": "rebuilds the plain chatbot report from recorded answers, once a run exists. There is none yet.",
   "proof.scoreboard_intro": "A confident error is answering and being wrong: the worst error, because it looks right. The plain chatbot is the fair comparison, set up by us: a model with the same documents, the same date and the same grading, without what Lastro adds.",
   "proof.rehearsal_what": "When a document gets a new version, Lastro points out which answers already given need review. To check that, we planted on purpose answers that should and should not be pointed out.",
-  "proof.evidence.outsiders": "Questions written by outside people: none in this delivery."
+  "proof.evidence.outsiders": "Questions written by outside people: none in this delivery.",
+  "rehearsal.new_item_review": "Needs review: {item} takes effect on {date}."
 }
