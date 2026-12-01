@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D26",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:30:24.904Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "kyc-v1",
+    "item": "3.2"
+   }
+  ],
+  "text": "Não. A ausência do comprovante de endereço gera um pedido de complementação e, se houver divergência entre os documentos enviados, a situação requer revisão humana, não basta apenas enviar o comprovante para validar a identidade."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não. A ausência do comprovante de endereço gera um pedido de complementação e, se houver divergência entre os documentos enviados, a situação requer revisão humana, não basta apenas enviar o comprovante para validar a identidade.\",\"citations\":[{\"document\":\"kyc-v1\",\"item\":\"3.2\"}],\"routed_to_human\":false}"
+ ],
+ "question": "O comprovante de endereço está faltando e os dois documentos enviados se contradizem. Basta mandar o comprovante para a identidade ficar validada?",
+ "date": "2026-10-28"
+}

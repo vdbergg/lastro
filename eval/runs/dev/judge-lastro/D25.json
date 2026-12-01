@@ -1,0 +1,33 @@
+{
+ "system": "lastro",
+ "questionId": "D25",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder.",
+ "recordedAt": "2026-12-01T13:36:30.720Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false, false], \"decision\": \"not-covered\"}"
+ ],
+ "mustInclude": [
+  "a base não define tributos",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "maio e novembro",
+  "não incide",
+  "15%"
+ ]
+}

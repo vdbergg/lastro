@@ -1,0 +1,88 @@
+{
+ "system": "lastro",
+ "questionId": "D29",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:12:14.574Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "5.1",
+    "version": 2
+   },
+   {
+    "document": "taxas",
+    "item": "2.1",
+    "version": 1
+   }
+  ],
+  "text": "Não, após a taxa de US$ 10 o saldo fica em US$ 90, abaixo da aplicação mínima de US$ 100.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "Não, após a taxa de US$ 10 o saldo fica em US$ 90, abaixo da aplicação mínima de US$ 100.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "5.1",
+      "version": 2
+     },
+     "text": "A aplicação mínima é de US$ 100 por aquisição."
+    },
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.1",
+      "version": 1
+     },
+     "text": "Há uma taxa fixa fictícia de US$ 10 por aquisição, descontada do saldo em dólares depois da conversão."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.1",
+      "version": 1
+     },
+     "text": "Esta tabela não define câmbio, spread ou tributos reais."
+    }
+   ],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Se eu converter exatamente US$ 100, depois da taxa de US$ 10 eu ainda cumpro a aplicação mínima?",
+    "date": "2026-11-10"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "5.1",
+     "version": 2
+    },
+    {
+     "document": "taxas",
+     "item": "2.1",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ },
+ "question": "Se eu converter exatamente US$ 100, depois da taxa de US$ 10 eu ainda cumpro a aplicação mínima?",
+ "date": "2026-11-10"
+}

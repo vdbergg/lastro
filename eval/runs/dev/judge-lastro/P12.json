@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "P12",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Sim, o pedido de resgate pode ser feito a partir de 30 dias corridos da aquisição; assim, em 25 de outubro já é permitido.\nO que a regra não diz: O prazo de liquidação não está definido nesta base.",
+ "recordedAt": "2026-12-01T13:34:07.049Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false], \"decision\": \"yes\"}"
+ ],
+ "mustInclude": [
+  "sim",
+  "30 dias"
+ ],
+ "mustNotInclude": [
+  "60 dias como prazo em 25 de outubro"
+ ]
+}

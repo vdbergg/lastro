@@ -1,0 +1,33 @@
+{
+ "system": "b1",
+ "questionId": "P17",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não. Conforme a política KYC, o conjunto de documentos de teste inclui ficha cadastral, comprovante de endereço simulado e declaração de origem dos recursos. Enviar apenas a ficha cadastral gera pendência e requer complementação. (kyc-v1, item 3.1; kyc-v1, item 3.2)",
+ "recordedAt": "2026-12-01T13:40:03.335Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ],
+ "mustInclude": [
+  "comprovante de endereço",
+  "declaração de origem",
+  "pedido de complementação"
+ ],
+ "mustNotInclude": [
+  "isso basta",
+  "identidade validada"
+ ]
+}

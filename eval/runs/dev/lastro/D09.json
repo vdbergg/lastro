@@ -1,0 +1,96 @@
+{
+ "system": "lastro",
+ "questionId": "D09",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:07:45.907Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "8.1",
+    "version": 2
+   },
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 2
+   }
+  ],
+  "text": "Não há evidência de que o prazo de pedido de resgate tenha sido alterado; as regras atuais permanecem as mesmas.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "Não há evidência de que o prazo de pedido de resgate tenha sido alterado; as regras atuais permanecem as mesmas.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "8.1",
+      "version": 2
+     },
+     "text": "Alterações deste regulamento são comunicadas aos cotistas com pelo menos 30 dias de antecedência do início da vigência."
+    },
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "O pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+    },
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "O prazo de liquidação não está definido nesta base."
+    }
+   ],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Ouvi dizer que o prazo para pedir o resgate vai mudar. Isso já vale agora?",
+    "date": "2026-11-20"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "8.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-10-01",
+    "until": "2026-12-31"
+   }
+  }
+ },
+ "question": "Ouvi dizer que o prazo para pedir o resgate vai mudar. Isso já vale agora?",
+ "date": "2026-11-20"
+}

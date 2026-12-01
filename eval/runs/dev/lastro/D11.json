@@ -1,0 +1,101 @@
+{
+ "system": "lastro",
+ "questionId": "D11",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:08:11.275Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "taxas",
+    "item": "2.1",
+    "version": 1
+   },
+   {
+    "document": "taxas",
+    "item": "2.2",
+    "version": 1
+   },
+   {
+    "document": "taxas",
+    "item": "2.2",
+    "version": 1
+   }
+  ],
+  "text": "Depois de descontar a taxa fixa de US$ 10, sobram US$ 500, que divididos por US$ 10 por cota resultam em 50 cotas.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": false,
+   "summary": "Depois de descontar a taxa fixa de US$ 10, sobram US$ 500, que divididos por US$ 10 por cota resultam em 50 cotas.",
+   "citations": [
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.1",
+      "version": 1
+     },
+     "text": "Há uma taxa fixa fictícia de US$ 10 por aquisição, descontada do saldo em dólares depois da conversão."
+    },
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.2",
+      "version": 1
+     },
+     "text": "Se o saldo convertido é US$ 1.980, restam US$ 1.970 após a taxa fixa."
+    },
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.2",
+      "version": 1
+     },
+     "text": "Com preço fictício de US$ 10 por cota, isso corresponde a 197 cotas."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.1",
+      "version": 1
+     },
+     "text": "Esta tabela não define câmbio, spread ou tributos reais."
+    }
+   ],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Converti US$ 510 e a cota está a US$ 10. Quantas cotas eu recebo?",
+    "date": "2026-11-10"
+   },
+   "dependsOn": [
+    {
+     "document": "taxas",
+     "item": "2.1",
+     "version": 1
+    },
+    {
+     "document": "taxas",
+     "item": "2.2",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ },
+ "question": "Converti US$ 510 e a cota está a US$ 10. Quantas cotas eu recebo?",
+ "date": "2026-11-10"
+}

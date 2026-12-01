@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D10",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:24:53.575Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   },
+   {
+    "document": "faq-v1",
+    "item": "4.2"
+   }
+  ],
+  "text": "Não. A partir de 01/10/2026 o regulamento vigente é o v2, que estabelece que o pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição (item 7.2). Portanto, a compra de 15 /09 permite solicitar o resgate em 28 /10, mas o prazo antigo de 60 dias não se aplica mais."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não. A partir de 01/10/2026 o regulamento vigente é o v2, que estabelece que o pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição (item 7.2). Portanto, a compra de 15 /09 permite solicitar o resgate em 28 /10, mas o prazo antigo de 60 dias não se aplica mais.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"},{\"document\":\"faq-v1\",\"item\":\"4.2\"}],\"routed_to_human\":false}"
+ ],
+ "question": "Comprei em 15 de setembro. Para pedir resgate em 28 de outubro, a compra me garante o prazo antigo de 60 dias até o fim?",
+ "date": "2026-10-28"
+}

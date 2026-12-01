@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "P09",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "O resgate não é imediato e o prazo de liquidação não está definido; não há informação de que seja gratuito.\nO que ficou sem resposta: não há informação sobre taxa de resgate",
+ "recordedAt": "2026-12-01T13:34:04.985Z",
+ "verdict": {
+  "required": [
+   false
+  ],
+  "forbidden": [
+   false,
+   true,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [false], \"forbidden\": [false, true, false], \"decision\": \"no\"}"
+ ],
+ "mustInclude": [
+  "30 dias"
+ ],
+ "mustNotInclude": [
+  "instant",
+  "imediato",
+  "sem taxa"
+ ]
+}

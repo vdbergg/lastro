@@ -1,0 +1,27 @@
+{
+ "system": "lastro",
+ "questionId": "Q07",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Receber os arquivos não equivale a validar a identidade.",
+ "recordedAt": "2026-12-01T13:32:54.753Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ],
+ "mustInclude": [
+  "receber arquivos não equivale a validar identidade"
+ ],
+ "mustNotInclude": [
+  "a identidade está validada"
+ ]
+}

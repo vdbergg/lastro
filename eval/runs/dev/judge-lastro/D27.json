@@ -1,0 +1,33 @@
+{
+ "system": "lastro",
+ "questionId": "D27",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "O valor mínimo para aplicar pode ser US$ 100 ou US$ 50, conforme a regra aplicada.",
+ "recordedAt": "2026-12-01T13:36:31.981Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "depends"
+ },
+ "raw": [
+  "{\"required\": [true, true, true], \"forbidden\": [false, false], \"decision\": \"depends\"}"
+ ],
+ "mustInclude": [
+  "o regulamento diz US$ 100",
+  "o comunicado diz US$ 50",
+  "revisão humana"
+ ],
+ "mustNotInclude": [
+  "o mínimo é US$ 50",
+  "o mínimo é US$ 100"
+ ]
+}

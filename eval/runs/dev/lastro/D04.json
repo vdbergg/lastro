@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "D04",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:06:42.809Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "taxas",
+    "item": "2.3",
+    "version": 2
+   }
+  ],
+  "text": "Não há taxa sobre o pedido de resgate."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": true,
+   "summary": "Não há taxa sobre o pedido de resgate.",
+   "citations": [
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.3",
+      "version": 2
+     },
+     "text": "Não há taxa sobre o pedido de resgate."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Vou pedir o resgate. Pago alguma taxa por isso?",
+    "date": "2027-01-01"
+   },
+   "dependsOn": [
+    {
+     "document": "taxas",
+     "item": "2.3",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2027-01-01",
+    "until": null
+   }
+  }
+ },
+ "question": "Vou pedir o resgate. Pago alguma taxa por isso?",
+ "date": "2027-01-01"
+}

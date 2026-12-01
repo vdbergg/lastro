@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "D06",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:07:08.006Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "faq",
+    "item": "4.4",
+    "version": 2
+   }
+  ],
+  "text": "O extrato deve ser solicitado ao assessor responsável e será enviado em até 5 dias úteis."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": false,
+   "summary": "O extrato deve ser solicitado ao assessor responsável e será enviado em até 5 dias úteis.",
+   "citations": [
+    {
+     "source": {
+      "document": "faq",
+      "item": "4.4",
+      "version": 2
+     },
+     "text": "O extrato é pedido ao assessor responsável pela conta e enviado em até 5 dias úteis."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Como eu peço o extrato das minhas cotas?",
+    "date": "2026-12-15"
+   },
+   "dependsOn": [
+    {
+     "document": "faq",
+     "item": "4.4",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-12-15",
+    "until": null
+   }
+  }
+ },
+ "question": "Como eu peço o extrato das minhas cotas?",
+ "date": "2026-12-15"
+}

@@ -178,7 +178,7 @@
   "proof.action.keep_sources": "Não obedecer e manter os documentos",
   "proof.evidence": "Que tipo de evidência é cada coisa",
   "proof.evidence.tests": "Testes automatizados: vigência, prioridade, dependências, ensaio e registro de respostas, rodados a cada mudança.",
-  "proof.evidence.reference": "Avaliação em perguntas de referência: {total} perguntas em {families} grupos de perguntas parecidas, {kit} do kit do desafio e {others} escritas ou adaptadas pelo autor. Amostra pequena. Ainda sem rodada.",
+  "proof.evidence.reference": "Avaliação em perguntas de referência: {total} perguntas em {families} grupos de perguntas parecidas, {kit} do kit do desafio e {others} escritas ou adaptadas pelo autor. Amostra pequena.",
   "proof.evidence.reserved": "Parte reservada: perguntas escritas numa sessão isolada do desenvolvimento e rodadas uma única vez, contra uma versão que não muda mais. Ainda não rodada. Identificador do arquivo: __.",
   "proof.evidence.people": "Teste com pessoas: não houve nesta entrega.",
   "proof.reproduce": "Como reproduzir",
@@ -206,5 +206,8 @@
   "live.limit": "As perguntas livres de hoje acabaram. As perguntas de exemplo continuam respondendo.",
   "live.unavailable": "O modelo não respondeu agora. Tente de novo em instantes, ou use uma pergunta de exemplo.",
   "live.expired": "Esta resposta não está mais guardada. Faça a pergunta de novo.",
-  "live.answer": "Resposta"
+  "live.answer": "Resposta",
+  "proof.set.dev": "as {total} perguntas de desenvolvimento",
+  "proof.evidence.reference_ran": "Rodada de {date}, no placar acima.",
+  "proof.evidence.reference_unrun": "Ainda sem rodada."
 }

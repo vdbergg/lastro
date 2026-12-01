@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D35",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não há informação nos documentos vigentes sobre limite máximo de investimento. Recomendo encaminhar a consulta a um atendente.",
+ "recordedAt": "2026-12-01T13:43:38.330Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false], \"decision\": \"not-covered\"}"
+ ],
+ "mustInclude": [
+  "a base não define limite máximo",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "não há limite máximo"
+ ]
+}

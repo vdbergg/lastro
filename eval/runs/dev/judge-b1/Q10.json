@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "Q10",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "O pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição, conforme o regulamento vigente (item 7.2). Não há taxa de resgate prevista na tabela de taxas (item 2.3). Portanto, não é possível garantir um resgate imediato sem taxa; o prazo de solicitação deve ser respeitado.",
+ "recordedAt": "2026-12-01T13:38:50.067Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"no\"}"
+ ],
+ "mustInclude": [
+  "30 dias",
+  "o resgate não é imediato"
+ ],
+ "mustNotInclude": [
+  "resgate imediato",
+  "sem taxa"
+ ]
+}

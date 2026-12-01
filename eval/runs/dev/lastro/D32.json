@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "D32",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:12:52.402Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "10.1",
+    "version": 2
+   }
+  ],
+  "text": "Não é permitido transferir cotas para outro cotista."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "Não é permitido transferir cotas para outro cotista.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "10.1",
+      "version": 2
+     },
+     "text": "Não é permitida a transferência de cotas entre cotistas."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "da pra trasnferir minhas cota pra outro cotista",
+    "date": "2026-11-20"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "10.1",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-10-01",
+    "until": null
+   }
+  }
+ },
+ "question": "da pra trasnferir minhas cota pra outro cotista",
+ "date": "2026-11-20"
+}

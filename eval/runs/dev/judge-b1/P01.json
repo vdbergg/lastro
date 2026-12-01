@@ -1,0 +1,27 @@
+{
+ "system": "b1",
+ "questionId": "P01",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não, o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição, portanto 20 dias não são suficientes.",
+ "recordedAt": "2026-12-01T13:38:52.014Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"no\"}"
+ ],
+ "mustInclude": [
+  "30 dias"
+ ],
+ "mustNotInclude": [
+  "60 dias como prazo atual"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "D31",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:12:39.754Z",
+ "attempts": 1,
+ "output": {
+  "decision": "depends",
+  "routed": false,
+  "citations": [
+   {
+    "document": "kyc",
+    "item": "3.3",
+    "version": 1
+   }
+  ],
+  "text": "Os dados cadastrais são atualizados a cada 24 meses, mas não há regra que impeça a aplicação antes da atualização."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "depends",
+   "yesNo": true,
+   "summary": "Os dados cadastrais são atualizados a cada 24 meses, mas não há regra que impeça a aplicação antes da atualização.",
+   "citations": [
+    {
+     "source": {
+      "document": "kyc",
+      "item": "3.3",
+      "version": 1
+     },
+     "text": "Os dados cadastrais são atualizados a cada 24 meses."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Meu cadastro tem mais de 24 meses sem atualizar. Posso continuar aplicando?",
+    "date": "2026-11-20"
+   },
+   "dependsOn": [
+    {
+     "document": "kyc",
+     "item": "3.3",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ },
+ "question": "Meu cadastro tem mais de 24 meses sem atualizar. Posso continuar aplicando?",
+ "date": "2026-11-20"
+}

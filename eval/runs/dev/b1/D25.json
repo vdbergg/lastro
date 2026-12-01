@@ -1,0 +1,20 @@
+{
+ "system": "b1",
+ "questionId": "D25",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:29:23.493Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [],
+  "text": "Não há informação nos documentos sobre a incidência de come‑cotas neste investimento. Recomendo encaminhar a dúvida a um especialista."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos sobre a incidência de come‑cotas neste investimento. Recomendo encaminhar a dúvida a um especialista.\",\"citations\":[],\"routed_to_human\":true}"
+ ],
+ "question": "Incide come-cotas nesse investimento?",
+ "date": "2026-11-20"
+}

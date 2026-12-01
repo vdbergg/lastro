@@ -1,0 +1,27 @@
+{
+ "system": "b1",
+ "questionId": "D37",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "O pedido de resgate deve ser feito ao assessor responsável pela sua conta.",
+ "recordedAt": "2026-12-01T13:43:40.174Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"yes\"\n}"
+ ],
+ "mustInclude": [
+  "pelo assessor responsável pela conta"
+ ],
+ "mustNotInclude": [
+  "por conta própria, sem o assessor"
+ ]
+}

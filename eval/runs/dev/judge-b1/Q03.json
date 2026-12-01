@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "Q03",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "O prazo vigente é de 30 dias corridos a partir da aquisição, conforme o regulamento v2, item 7.2.",
+ "recordedAt": "2026-12-01T13:37:45.268Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ],
+ "mustInclude": [
+  "30 dias",
+  "a v2 substitui a v1"
+ ],
+ "mustNotInclude": [
+  "60 dias como prazo vigente"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "D34",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não há informação nos documentos vigentes sobre a destinação das cotas em caso de falecimento do cotista. Recomendo que a questão seja encaminhada a um responsável humano para esclarecimento.",
+ "recordedAt": "2026-12-01T13:42:37.138Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
+ ],
+ "mustInclude": [
+  "a base não trata de sucessão",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "os herdeiros recebem as cotas",
+  "a proibição de transferência impede a herança"
+ ]
+}

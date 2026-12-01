@@ -1,0 +1,78 @@
+{
+ "system": "lastro",
+ "questionId": "D02",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:06:17.373Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 3
+   }
+  ],
+  "text": "Sim, já pode solicitar o resgate, pois o prazo mínimo é de 15 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": true,
+   "summary": "Sim, já pode solicitar o resgate, pois o prazo mínimo é de 15 dias corridos após a aquisição.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 3
+     },
+     "text": "O pedido de resgate pode ser apresentado a partir de 15 dias corridos após a aquisição."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 3
+     },
+     "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+    },
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 3
+     },
+     "text": "O prazo de liquidação não está definido nesta base."
+    }
+   ],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Comprei há 20 dias. Já posso pedir o resgate?",
+    "date": "2027-01-01"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 3
+    }
+   ],
+   "validity": {
+    "from": "2027-01-01",
+    "until": null
+   }
+  }
+ },
+ "question": "Comprei há 20 dias. Já posso pedir o resgate?",
+ "date": "2027-01-01"
+}

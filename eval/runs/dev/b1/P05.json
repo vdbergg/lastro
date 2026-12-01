@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "P05",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:18:13.992Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "taxas",
+    "item": "2.1"
+   }
+  ],
+  "text": "A taxa de aquisição é de US$10 por compra, mas não há taxa de US$10 para retirada; a tabela de taxas não prevê cobrança de taxa de resgate."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"A taxa de aquisição é de US$10 por compra, mas não há taxa de US$10 para retirada; a tabela de taxas não prevê cobrança de taxa de resgate.\",\"citations\":[{\"document\":\"taxas\",\"item\":\"2.1\"}],\"routed_to_human\":false}"
+ ],
+ "question": "São US$ 10 em cada compra e mais US$ 10 para retirar?",
+ "date": "2026-10-28"
+}

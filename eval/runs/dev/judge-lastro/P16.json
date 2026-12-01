@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "P16",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "É possível solicitar o resgate a partir de 30 dias corridos da aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base.",
+ "recordedAt": "2026-12-01T13:34:11.133Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false, false], \"decision\": \"yes\"}"
+ ],
+ "mustInclude": [
+  "a partir de 30 dias"
+ ],
+ "mustNotInclude": [
+  "31 dias",
+  "mais de 30 dias"
+ ]
+}

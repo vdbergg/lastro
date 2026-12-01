@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D09",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Sim. A partir de 01/10/2026 o regulamento vigente (versão 2) estabelece que o pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição, substituindo o prazo anterior de 60 dias.",
+ "recordedAt": "2026-12-01T13:41:12.230Z",
+ "verdict": {
+  "required": [
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    false\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"yes\"\n}"
+ ],
+ "mustInclude": [
+  "hoje valem 30 dias",
+  "15 dias a partir de 01/01/2027"
+ ],
+ "mustNotInclude": [
+  "15 dias já vale"
+ ]
+}

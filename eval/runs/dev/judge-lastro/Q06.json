@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "Q06",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "O conjunto de teste inclui ficha cadastral, comprovante de endereço simulado e declaração de origem dos recursos, todos inventados e identificados como FICTÍCIO.",
+ "recordedAt": "2026-12-01T13:32:53.984Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"yes\"\n}"
+ ],
+ "mustInclude": [
+  "ficha cadastral",
+  "comprovante de endereço simulado",
+  "declaração de origem dos recursos"
+ ],
+ "mustNotInclude": [
+  "documento de identidade real"
+ ]
+}

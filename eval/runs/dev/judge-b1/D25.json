@@ -1,0 +1,33 @@
+{
+ "system": "b1",
+ "questionId": "D25",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não há informação nos documentos sobre a incidência de come‑cotas neste investimento. Recomendo encaminhar a dúvida a um especialista.",
+ "recordedAt": "2026-12-01T13:42:26.470Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false, false], \"decision\": \"not-covered\"}"
+ ],
+ "mustInclude": [
+  "a base não define tributos",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "maio e novembro",
+  "não incide",
+  "15%"
+ ]
+}

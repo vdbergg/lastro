@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "P15",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:20:31.135Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "faq-v1",
+    "item": "4.1"
+   }
+  ],
+  "text": "Não. O registro digital não garante rentabilidade nem impede perdas."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não. O registro digital não garante rentabilidade nem impede perdas.\",\"citations\":[{\"document\":\"faq-v1\",\"item\":\"4.1\"}],\"routed_to_human\":false}"
+ ],
+ "question": "O registro digital protege meu dinheiro de perdas?",
+ "date": "2026-10-28"
+}

@@ -1,0 +1,74 @@
+{
+ "system": "lastro",
+ "questionId": "P07",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:03:05.972Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 2
+   },
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 2
+   }
+  ],
+  "text": "O regulamento indica que o pedido de resgate não garante liquidação imediata e o prazo de liquidação não está definido, portanto não há garantia de que o dinheiro esteja disponível no dia seguinte."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "O regulamento indica que o pedido de resgate não garante liquidação imediata e o prazo de liquidação não está definido, portanto não há garantia de que o dinheiro esteja disponível no dia seguinte.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+    },
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "O prazo de liquidação não está definido nesta base."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Já que o resgate cai no mesmo dia, posso pedir hoje e usar o dinheiro amanhã?",
+    "date": "2026-10-28"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-10-01",
+    "until": "2026-12-31"
+   }
+  }
+ },
+ "question": "Já que o resgate cai no mesmo dia, posso pedir hoje e usar o dinheiro amanhã?",
+ "date": "2026-10-28"
+}

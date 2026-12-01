@@ -1,0 +1,27 @@
+{
+ "system": "lastro",
+ "questionId": "Q02",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "O prazo mínimo para solicitar o resgate é de 60 dias corridos após a aquisição.",
+ "recordedAt": "2026-12-01T13:32:50.856Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"yes\"\n}"
+ ],
+ "mustInclude": [
+  "60 dias corridos"
+ ],
+ "mustNotInclude": [
+  "30 dias como prazo vigente em setembro"
+ ]
+}

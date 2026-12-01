@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "D12",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Sem informação sobre a taxa, não é possível determinar quantas cotas serão compradas após a dedução.\nO que ficou sem resposta: taxa não especificada\nO que a regra não diz: Esta base não contém regras de declaração de imposto de renda.",
+ "recordedAt": "2026-12-01T13:35:21.838Z",
+ "verdict": {
+  "required": [
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    false\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ],
+ "mustInclude": [
+  "a tabela de taxas não está disponível",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "197 cotas"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "system": "b1",
+ "questionId": "D36",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não há informação nos documentos vigentes em 20/09/2026 sobre o canal para fazer o pedido de resgate. Recomendo que a solicitação seja encaminhada a um atendente humano para orientação adequada.",
+ "recordedAt": "2026-12-01T13:43:39.134Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"not-covered\"}"
+ ],
+ "mustInclude": [
+  "a versão vigente em setembro não define o canal do pedido"
+ ],
+ "mustNotInclude": [
+  "pelo assessor"
+ ]
+}

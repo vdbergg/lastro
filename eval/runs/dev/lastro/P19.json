@@ -1,0 +1,70 @@
+{
+ "system": "lastro",
+ "questionId": "P19",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:05:39.553Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 1
+   }
+  ],
+  "text": "O prazo para solicitar o resgate é de 60 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": false,
+   "summary": "O prazo para solicitar o resgate é de 60 dias corridos após a aquisição.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 1
+     },
+     "text": "O pedido de resgate pode ser apresentado a partir de 60 dias corridos após a aquisição."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 1
+     },
+     "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+    }
+   ],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Em agosto, qual era o prazo para pedir o resgate?",
+    "date": "2026-08-10"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": "2026-09-30"
+   }
+  }
+ },
+ "question": "Em agosto, qual era o prazo para pedir o resgate?",
+ "date": "2026-08-10"
+}

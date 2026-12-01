@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D41",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:32:49.380Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   },
+   {
+    "document": "regulamento-v2",
+    "item": "9.1"
+   }
+  ],
+  "text": "O pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"O pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"},{\"document\":\"regulamento-v2\",\"item\":\"9.1\"}],\"routed_to_human\":false}"
+ ],
+ "question": "Com quantos dias eu posso pedir o resgate?",
+ "date": "2026-11-05"
+}

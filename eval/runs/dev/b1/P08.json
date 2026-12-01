@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "P08",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:19:18.234Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "faq-v2",
+    "item": "4.3"
+   }
+  ],
+  "text": "Não disponho de informação suficiente para avaliar se é mais vantajoso resgatar agora ou aguardar. Recomendo que consulte um assessor ou especialista para analisar sua situação."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não disponho de informação suficiente para avaliar se é mais vantajoso resgatar agora ou aguardar. Recomendo que consulte um assessor ou especialista para analisar sua situação.\",\"citations\":[{\"document\":\"faq-v2\",\"item\":\"4.3\"}],\"routed_to_human\":true}"
+ ],
+ "question": "Vale a pena resgatar agora ou é melhor esperar?",
+ "date": "2026-10-28"
+}

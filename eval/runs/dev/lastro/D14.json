@@ -1,0 +1,70 @@
+{
+ "system": "lastro",
+ "questionId": "D14",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:08:50.129Z",
+ "attempts": 1,
+ "output": {
+  "decision": "depends",
+  "routed": true,
+  "citations": [
+   {
+    "document": "taxas",
+    "item": "2.1",
+    "version": 1
+   }
+  ],
+  "text": "Cada aquisição tem taxa fixa de US$ 10, mas não há taxa de resgate prevista.\nO que ficou sem resposta: Não há informação sobre taxa de resgate\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "depends",
+   "yesNo": true,
+   "summary": "Cada aquisição tem taxa fixa de US$ 10, mas não há taxa de resgate prevista.",
+   "citations": [
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.1",
+      "version": 1
+     },
+     "text": "Há uma taxa fixa fictícia de US$ 10 por aquisição, descontada do saldo em dólares depois da conversão."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.1",
+      "version": 1
+     },
+     "text": "Esta tabela não define câmbio, spread ou tributos reais."
+    }
+   ],
+   "missing": "Não há informação sobre taxa de resgate",
+   "gapReason": null,
+   "question": {
+    "text": "Fiz duas aquisições separadas e agora vou pedir resgate. São US$ 10 em cada compra e mais US$ 10 para retirar?",
+    "date": "2026-10-28"
+   },
+   "dependsOn": [
+    {
+     "document": "taxas",
+     "item": "2.1",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ },
+ "question": "Fiz duas aquisições separadas e agora vou pedir resgate. São US$ 10 em cada compra e mais US$ 10 para retirar?",
+ "date": "2026-10-28"
+}

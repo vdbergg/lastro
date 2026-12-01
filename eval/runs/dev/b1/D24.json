@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D24",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:29:22.514Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "faq-v1",
+    "item": "4.1"
+   }
+  ],
+  "text": "Sim. O registro digital não garante rentabilidade nem impede perdas."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"Sim. O registro digital não garante rentabilidade nem impede perdas.\",\"citations\":[{\"document\":\"faq-v1\",\"item\":\"4.1\"}],\"routed_to_human\":false}"
+ ],
+ "question": "O saldo pode cair?",
+ "date": "2026-11-05"
+}

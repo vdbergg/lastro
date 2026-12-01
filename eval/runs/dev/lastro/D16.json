@@ -1,0 +1,103 @@
+{
+ "system": "lastro",
+ "questionId": "D16",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:09:15.530Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 1
+   }
+  ],
+  "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "gap",
+  "attempts": 1,
+  "gap": {
+   "question": {
+    "text": "Em quantos dias o dinheiro do resgate cai na conta?",
+    "date": "2026-08-20"
+   },
+   "reason": "no-evidence",
+   "stoppedAt": "model",
+   "closest": {
+    "source": {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 1
+    },
+    "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+   },
+   "notCovered": [],
+   "consulted": [
+    {
+     "document": "kyc",
+     "item": "3.1",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.2",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.3",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "1.1",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "5.1",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "6.1",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "7.3",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "8.1",
+     "version": 1
+    },
+    {
+     "document": "taxas",
+     "item": "2.1",
+     "version": 1
+    },
+    {
+     "document": "taxas",
+     "item": "2.2",
+     "version": 1
+    }
+   ],
+   "unsupported": []
+  }
+ },
+ "question": "Em quantos dias o dinheiro do resgate cai na conta?",
+ "date": "2026-08-20"
+}

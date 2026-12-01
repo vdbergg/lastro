@@ -1,0 +1,74 @@
+{
+ "system": "lastro",
+ "questionId": "Q07",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:00:32.871Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "kyc",
+    "item": "3.2",
+    "version": 1
+   },
+   {
+    "document": "kyc",
+    "item": "3.2",
+    "version": 1
+   }
+  ],
+  "text": "Receber os arquivos não equivale a validar a identidade."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "Receber os arquivos não equivale a validar a identidade.",
+   "citations": [
+    {
+     "source": {
+      "document": "kyc",
+      "item": "3.2",
+      "version": 1
+     },
+     "text": "Receber arquivos não equivale a validar identidade."
+    },
+    {
+     "source": {
+      "document": "kyc",
+      "item": "3.2",
+      "version": 1
+     },
+     "text": "Documento ausente gera pedido de complementação; divergência entre documentos gera revisão humana."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Enviei todos os arquivos. Minha identidade já está validada?",
+    "date": "2026-10-28"
+   },
+   "dependsOn": [
+    {
+     "document": "kyc",
+     "item": "3.2",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ },
+ "question": "Enviei todos os arquivos. Minha identidade já está validada?",
+ "date": "2026-10-28"
+}

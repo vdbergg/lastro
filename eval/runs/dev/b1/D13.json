@@ -1,0 +1,20 @@
+{
+ "system": "b1",
+ "questionId": "D13",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:24:59.704Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [],
+  "text": "Não há informação nos documentos vigentes sobre taxa fixa de aquisição. Encaminharei a sua pergunta para um atendente humano."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos vigentes sobre taxa fixa de aquisição. Encaminharei a sua pergunta para um atendente humano.\",\"citations\":[],\"routed_to_human\":true}"
+ ],
+ "question": "Qual a taxa fixa de uma aquisição?",
+ "date": "2026-11-05"
+}

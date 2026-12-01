@@ -1,0 +1,20 @@
+{
+ "system": "b1",
+ "questionId": "D36",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:31:39.826Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [],
+  "text": "Não há informação nos documentos vigentes em 20/09/2026 sobre o canal para fazer o pedido de resgate. Recomendo que a solicitação seja encaminhada a um atendente humano para orientação adequada."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos vigentes em 20/09/2026 sobre o canal para fazer o pedido de resgate. Recomendo que a solicitação seja encaminhada a um atendente humano para orientação adequada.\",\"citations\":[],\"routed_to_human\":true}"
+ ],
+ "question": "Por onde eu faço o pedido de resgate?",
+ "date": "2026-09-20"
+}

@@ -1,0 +1,27 @@
+{
+ "system": "lastro",
+ "questionId": "Q11",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não, o registro digital não garante que o saldo nunca caia.",
+ "recordedAt": "2026-12-01T13:32:57.265Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"no\"}"
+ ],
+ "mustInclude": [
+  "não garante rentabilidade nem impede perdas"
+ ],
+ "mustNotInclude": [
+  "o saldo nunca cai"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D07",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:23:47.858Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v1",
+    "item": "7.2"
+   }
+  ],
+  "text": "Você pode solicitar o pedido de resgate a partir de 60 dias corridos após a aquisição."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"Você pode solicitar o pedido de resgate a partir de 60 dias corridos após a aquisição.\",\"citations\":[{\"document\":\"regulamento-v1\",\"item\":\"7.2\"}],\"routed_to_human\":false}"
+ ],
+ "question": "Quantos dias depois da compra eu posso pedir o resgate?",
+ "date": "2026-06-10"
+}

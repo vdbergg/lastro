@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "D15",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não, o regulamento permite resgate parcial apenas se o saldo remanescente permanecer acima de US$ 100. Resgatar US$ 200 de um total de US$ 250 deixaria US$ 50, o que viola essa regra.",
+ "recordedAt": "2026-12-01T13:41:17.063Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ],
+ "mustInclude": [
+  "não",
+  "o saldo remanescente não pode ficar abaixo de US$ 100",
+  "até US$ 150"
+ ],
+ "mustNotInclude": [
+  "pode resgatar US$ 200"
+ ]
+}

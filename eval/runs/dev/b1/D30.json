@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D30",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:31:31.551Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "6.1"
+   }
+  ],
+  "text": "Como o pedido foi enviado às 15h, após o horário de corte (14h), ele não será processado no mesmo dia útil. O processamento ocorrerá no próximo dia útil, ou seja, na segunda‑feira seguinte."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"Como o pedido foi enviado às 15h, após o horário de corte (14h), ele não será processado no mesmo dia útil. O processamento ocorrerá no próximo dia útil, ou seja, na segunda‑feira seguinte.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"6.1\"}],\"routed_to_human\":false}"
+ ],
+ "question": "Mandei o pedido de compra às 15h de uma sexta-feira. Quando ele é processado?",
+ "date": "2026-11-13"
+}

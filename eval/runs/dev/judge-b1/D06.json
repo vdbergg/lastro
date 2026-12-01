@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D06",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "O extrato é pedido ao assessor responsável pela conta e enviado em até 5 dias úteis.",
+ "recordedAt": "2026-12-01T13:41:10.018Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false], \"decision\": \"yes\"}"
+ ],
+ "mustInclude": [
+  "pedido ao assessor responsável pela conta",
+  "até 5 dias úteis"
+ ],
+ "mustNotInclude": [
+  "liquidação em 5 dias úteis"
+ ]
+}

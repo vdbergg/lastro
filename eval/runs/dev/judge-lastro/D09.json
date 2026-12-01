@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "D09",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não há evidência de que o prazo de pedido de resgate tenha sido alterado; as regras atuais permanecem as mesmas.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base.",
+ "recordedAt": "2026-12-01T13:35:19.847Z",
+ "verdict": {
+  "required": [
+   false,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [false, false], \"forbidden\": [false], \"decision\": \"no\"}"
+ ],
+ "mustInclude": [
+  "hoje valem 30 dias",
+  "15 dias a partir de 01/01/2027"
+ ],
+ "mustNotInclude": [
+  "15 dias já vale"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "D14",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não há taxa de US$ 10 para o pedido de resgate. O custo de US$ 10 aplica‑se apenas à aquisição, conforme a taxa fixa descrita na Tabela de Taxas (taxas‑v1, item 2.1). O pedido de resgate pode ser feito a partir de 30 dias corridos após a aquisição, conforme o regulamento vigente (regulamento‑v2, item 7.2).",
+ "recordedAt": "2026-12-01T13:41:16.401Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ],
+ "mustInclude": [
+  "US$ 10 por aquisição, US$ 20 pelas duas",
+  "não define taxa de resgate"
+ ],
+ "mustNotInclude": [
+  "US$ 30 no total",
+  "US$ 10 para resgatar"
+ ]
+}

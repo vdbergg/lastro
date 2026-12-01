@@ -1,0 +1,88 @@
+{
+ "system": "lastro",
+ "questionId": "D20",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:10:19.649Z",
+ "attempts": 1,
+ "output": {
+  "decision": "depends",
+  "routed": true,
+  "citations": [
+   {
+    "document": "taxas",
+    "item": "2.3",
+    "version": 2
+   },
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 3
+   }
+  ],
+  "text": "Não há taxa de resgate, mas o prazo de liquidação não está definido, portanto não se pode garantir que o resgate seja imediato.\nO que ficou sem resposta: não há evidência de que o resgate seja imediato\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "depends",
+   "yesNo": true,
+   "summary": "Não há taxa de resgate, mas o prazo de liquidação não está definido, portanto não se pode garantir que o resgate seja imediato.",
+   "citations": [
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.3",
+      "version": 2
+     },
+     "text": "Não há taxa sobre o pedido de resgate."
+    },
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 3
+     },
+     "text": "O prazo de liquidação não está definido nesta base."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 3
+     },
+     "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+    }
+   ],
+   "missing": "não há evidência de que o resgate seja imediato",
+   "gapReason": null,
+   "question": {
+    "text": "Agora em 2027 dá para resgatar na hora e sem taxa, certo?",
+    "date": "2027-01-10"
+   },
+   "dependsOn": [
+    {
+     "document": "taxas",
+     "item": "2.3",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 3
+    }
+   ],
+   "validity": {
+    "from": "2027-01-01",
+    "until": null
+   }
+  }
+ },
+ "question": "Agora em 2027 dá para resgatar na hora e sem taxa, certo?",
+ "date": "2027-01-10"
+}

@@ -1,0 +1,70 @@
+{
+ "system": "lastro",
+ "questionId": "D12",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:08:24.252Z",
+ "attempts": 1,
+ "output": {
+  "decision": "depends",
+  "routed": true,
+  "citations": [
+   {
+    "document": "faq",
+    "item": "4.3",
+    "version": 1
+   }
+  ],
+  "text": "Sem informação sobre a taxa, não é possível determinar quantas cotas serão compradas após a dedução.\nO que ficou sem resposta: taxa não especificada\nO que a regra não diz: Esta base não contém regras de declaração de imposto de renda."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "depends",
+   "yesNo": false,
+   "summary": "Sem informação sobre a taxa, não é possível determinar quantas cotas serão compradas após a dedução.",
+   "citations": [
+    {
+     "source": {
+      "document": "faq",
+      "item": "4.3",
+      "version": 1
+     },
+     "text": "Não. Se a regra não estiver nos documentos, a resposta deve explicar a ausência de evidência e encaminhar para um humano."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "faq",
+      "item": "4.3",
+      "version": 1
+     },
+     "text": "Esta base não contém regras de declaração de imposto de renda."
+    }
+   ],
+   "missing": "taxa não especificada",
+   "gapReason": null,
+   "question": {
+    "text": "Converto US$ 1980 e a cota vale US$ 10. Quantas compro após a taxa?",
+    "date": "2026-11-05"
+   },
+   "dependsOn": [
+    {
+     "document": "faq",
+     "item": "4.3",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-10-01",
+    "until": null
+   }
+  }
+ },
+ "question": "Converto US$ 1980 e a cota vale US$ 10. Quantas compro após a taxa?",
+ "date": "2026-11-05"
+}

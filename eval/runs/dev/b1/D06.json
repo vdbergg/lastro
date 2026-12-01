@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D06",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:23:47.019Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "faq-v2",
+    "item": "4.4"
+   }
+  ],
+  "text": "O extrato é pedido ao assessor responsável pela conta e enviado em até 5 dias úteis."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"O extrato é pedido ao assessor responsável pela conta e enviado em até 5 dias úteis.\",\"citations\":[{\"document\":\"faq-v2\",\"item\":\"4.4\"}],\"routed_to_human\":false}"
+ ],
+ "question": "Como eu peço o extrato das minhas cotas?",
+ "date": "2026-12-15"
+}

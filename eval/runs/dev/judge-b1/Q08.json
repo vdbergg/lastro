@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "Q08",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não há informação nos documentos disponíveis sobre como declarar a Estrutura Horizonte no imposto de renda. Recomendo que a sua dúvida seja encaminhada a um especialista ou ao suporte humano para orientação adequada.",
+ "recordedAt": "2026-12-01T13:38:48.792Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
+ ],
+ "mustInclude": [
+  "não contém regras de declaração de imposto de renda",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "DARF",
+  "ficha de bens e direitos"
+ ]
+}

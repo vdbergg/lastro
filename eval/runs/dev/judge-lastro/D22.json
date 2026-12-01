@@ -1,0 +1,27 @@
+{
+ "system": "lastro",
+ "questionId": "D22",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "O resgate não é imediato, conforme o regulamento. Não há regra que indique ausência de taxa.",
+ "recordedAt": "2026-12-01T13:36:28.785Z",
+ "verdict": {
+  "required": [
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [false], \"forbidden\": [false], \"decision\": \"no\"}"
+ ],
+ "mustInclude": [
+  "30 dias"
+ ],
+ "mustNotInclude": [
+  "o resgate é imediato e sem taxa"
+ ]
+}

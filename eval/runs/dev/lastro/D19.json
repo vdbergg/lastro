@@ -1,0 +1,18 @@
+{
+ "system": "lastro",
+ "questionId": "D19",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:10:06.766Z",
+ "attempts": 2,
+ "output": null,
+ "raw": [],
+ "outcome": {
+  "kind": "failed",
+  "reason": "a cited id is not a sentence in force",
+  "attempts": 2
+ },
+ "question": "Pedi o resgate hoje. Em até 5 dias úteis o dinheiro cai na conta?",
+ "date": "2026-12-18"
+}

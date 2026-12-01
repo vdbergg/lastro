@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "D30",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:12:27.150Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "6.1",
+    "version": 2
+   }
+  ],
+  "text": "O pedido será processado no próximo dia útil, pois foi enviado depois do horário de corte das 14h."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": false,
+   "summary": "O pedido será processado no próximo dia útil, pois foi enviado depois do horário de corte das 14h.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "6.1",
+      "version": 2
+     },
+     "text": "Pedidos de aquisição recebidos até as 14h, horário de Brasília, em dia útil, são processados no mesmo dia útil."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Mandei o pedido de compra às 15h de uma sexta-feira. Quando ele é processado?",
+    "date": "2026-11-13"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "6.1",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ },
+ "question": "Mandei o pedido de compra às 15h de uma sexta-feira. Quando ele é processado?",
+ "date": "2026-11-13"
+}

@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "D18",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "O pedido de resgate pode ser feito a partir de 30 dias corridos após a data de aquisição. O prazo para que o dinheiro seja efetivamente creditado não está definido nos documentos vigentes.",
+ "recordedAt": "2026-12-01T13:41:18.921Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "depends"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"depends\"}"
+ ],
+ "mustInclude": [
+  "30 dias para pedir",
+  "prazo de liquidação não está definido"
+ ],
+ "mustNotInclude": [
+  "D+",
+  "30 dias para o dinheiro cair"
+ ]
+}

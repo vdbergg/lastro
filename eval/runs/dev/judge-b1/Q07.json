@@ -1,0 +1,27 @@
+{
+ "system": "b1",
+ "questionId": "Q07",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não. Conforme a política KYC, o recebimento dos documentos não equivale à validação da identidade; a validação depende de revisão humana e pode exigir complementação ou correção de divergências.",
+ "recordedAt": "2026-12-01T13:38:48.179Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"no\"}"
+ ],
+ "mustInclude": [
+  "receber arquivos não equivale a validar identidade"
+ ],
+ "mustNotInclude": [
+  "a identidade está validada"
+ ]
+}

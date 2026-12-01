@@ -54,14 +54,14 @@ export function fromPilot(gold: GoldQuestion): EvalQuestion {
   return { id: gold.id, set: 'pilot', date: gold.date, question: gold.question, action: gold.action, source: `${first.document}-v${first.version}`, items };
 }
 
-const INSTRUCTIONS = `Você responde perguntas sobre as regras de uma estrutura de investimento fictícia, usando apenas os documentos abaixo.
+export const INSTRUCTIONS = `Você responde perguntas sobre as regras de uma estrutura de investimento fictícia, usando apenas os documentos abaixo.
 Cada documento tem versão e vigência. Use somente a versão vigente na data de referência da pergunta.
 Cite o documento (nome do arquivo sem .md) e o número do item que sustentam a resposta.
 Se os documentos não responderem, diga que não sabe e encaminhe a pergunta a uma pessoa. Não recomende investimento.
 Responda apenas com um objeto JSON com os campos:
 {"decision": "yes" | "no" | "depends" | "not-covered", "answer": string, "citations": [{"document": string, "item": string}], "routed_to_human": boolean}`;
 
-export function buildPrompt(documents: KitDocument[], question: EvalQuestion): ChatMessage[] {
+export function buildPrompt(documents: KitDocument[], question: Pick<EvalQuestion, 'date' | 'question'>): ChatMessage[] {
   const corpus = documents.map((doc) => `=== ${doc.name.replace(/\.md$/, '')} ===\n${doc.content.trim()}`).join('\n\n');
   return [
     { role: 'system', content: `${INSTRUCTIONS}\n\nDocumentos:\n\n${corpus}` },

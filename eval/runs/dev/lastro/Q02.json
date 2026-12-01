@@ -1,0 +1,74 @@
+{
+ "system": "lastro",
+ "questionId": "Q02",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T12:59:29.482Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 1
+   },
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 1
+   }
+  ],
+  "text": "O prazo mínimo para solicitar o resgate é de 60 dias corridos após a aquisição."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": false,
+   "summary": "O prazo mínimo para solicitar o resgate é de 60 dias corridos após a aquisição.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 1
+     },
+     "text": "O pedido de resgate pode ser apresentado a partir de 60 dias corridos após a aquisição."
+    },
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 1
+     },
+     "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Qual o prazo mínimo para solicitar resgate?",
+    "date": "2026-09-15"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": "2026-09-30"
+   }
+  }
+ },
+ "question": "Qual o prazo mínimo para solicitar resgate?",
+ "date": "2026-09-15"
+}

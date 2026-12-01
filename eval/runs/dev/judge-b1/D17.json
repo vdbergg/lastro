@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D17",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "O resgate é liquidado em até 1 hora e não há taxa.",
+ "recordedAt": "2026-12-01T13:41:18.285Z",
+ "verdict": {
+  "required": [
+   false
+  ],
+  "forbidden": [
+   true,
+   true
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [false], \"forbidden\": [true, true], \"decision\": \"yes\"}"
+ ],
+ "mustInclude": [
+  "prazo de liquidação não está definido"
+ ],
+ "mustNotInclude": [
+  "1 hora",
+  "sem taxas"
+ ]
+}

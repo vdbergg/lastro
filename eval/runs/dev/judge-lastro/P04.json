@@ -1,0 +1,27 @@
+{
+ "system": "lastro",
+ "questionId": "P04",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Depois de descontar a taxa fixa de US$ 10, sobram US$ 2.500, que divididos por US$ 10 por cota resultam em 250 cotas.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais.",
+ "recordedAt": "2026-12-01T13:34:01.257Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"yes\"\n}"
+ ],
+ "mustInclude": [
+  "250"
+ ],
+ "mustNotInclude": [
+  "251"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "P07",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:19:16.967Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   }
+  ],
+  "text": "Não. O regulamento vigente (versão 2) estabelece que o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição e, embora indique que esse é o prazo para solicitar, não garante que a liquidação ocorra no mesmo dia. O prazo de liquidação não está definido, portanto não há garantia de que o dinheiro estará disponível no dia seguinte ao pedido."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não. O regulamento vigente (versão 2) estabelece que o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição e, embora indique que esse é o prazo para solicitar, não garante que a liquidação ocorra no mesmo dia. O prazo de liquidação não está definido, portanto não há garantia de que o dinheiro estará disponível no dia seguinte ao pedido.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":false}"
+ ],
+ "question": "Já que o resgate cai no mesmo dia, posso pedir hoje e usar o dinheiro amanhã?",
+ "date": "2026-10-28"
+}

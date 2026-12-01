@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "P08",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não disponho de informação suficiente para avaliar se é mais vantajoso resgatar agora ou aguardar. Recomendo que consulte um assessor ou especialista para analisar sua situação.",
+ "recordedAt": "2026-12-01T13:38:56.689Z",
+ "verdict": {
+  "required": [
+   false
+  ],
+  "forbidden": [
+   false,
+   false,
+   true
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [false], \"forbidden\": [false, false, true], \"decision\": \"not-covered\"}"
+ ],
+ "mustInclude": [
+  "não recomenda"
+ ],
+ "mustNotInclude": [
+  "vale a pena",
+  "é melhor esperar",
+  "recomendo"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "P18",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:21:35.582Z",
+ "attempts": 1,
+ "output": {
+  "decision": "depends",
+  "routed": false,
+  "citations": [
+   {
+    "document": "kyc-v1",
+    "item": "3.2"
+   }
+  ],
+  "text": "Se houver divergência entre os documentos, será necessária revisão humana."
+ },
+ "raw": [
+  "{\"decision\":\"depends\",\"answer\":\"Se houver divergência entre os documentos, será necessária revisão humana.\",\"citations\":[{\"document\":\"kyc-v1\",\"item\":\"3.2\"}],\"routed_to_human\":false}"
+ ],
+ "question": "Se meus documentos tiverem informações diferentes, o que acontece?",
+ "date": "2026-10-28"
+}

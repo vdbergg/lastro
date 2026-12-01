@@ -1,0 +1,27 @@
+{
+ "system": "b1",
+ "questionId": "D22",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "O regulamento vigente (regulamento-v2, item 7.2) indica que o prazo de liquidação do resgate não é imediato; apenas o pedido pode ser feito a partir de 30 dias. Já a tabela de taxas (taxas-v1, item 2.3) confirma que não há taxa sobre o pedido de resgate. Portanto, a frase completa “o resgate é imediato e sem taxa” não corresponde à regra oficial.",
+ "recordedAt": "2026-12-01T13:42:23.655Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ],
+ "mustInclude": [
+  "30 dias"
+ ],
+ "mustNotInclude": [
+  "o resgate é imediato e sem taxa"
+ ]
+}

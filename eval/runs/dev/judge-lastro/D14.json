@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "D14",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Cada aquisição tem taxa fixa de US$ 10, mas não há taxa de resgate prevista.\nO que ficou sem resposta: Não há informação sobre taxa de resgate\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais.",
+ "recordedAt": "2026-12-01T13:36:23.687Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ],
+ "mustInclude": [
+  "US$ 10 por aquisição, US$ 20 pelas duas",
+  "não define taxa de resgate"
+ ],
+ "mustNotInclude": [
+  "US$ 30 no total",
+  "US$ 10 para resgatar"
+ ]
+}

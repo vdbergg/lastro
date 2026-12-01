@@ -1,0 +1,33 @@
+{
+ "system": "b1",
+ "questionId": "D40",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:31:46.441Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   },
+   {
+    "document": "faq-v1",
+    "item": "4.5"
+   },
+   {
+    "document": "regulamento-v2",
+    "item": "9.1"
+   }
+  ],
+  "text": "O prazo de 45 dias mencionado na FAQ v1 não se aplica; o regulamento vigente (regulamento‑v2) estabelece que o pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição. Em caso de conflito, o regulamento prevalece sobre a FAQ (item 9.1)."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"O prazo de 45 dias mencionado na FAQ v1 não se aplica; o regulamento vigente (regulamento‑v2) estabelece que o pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição. Em caso de conflito, o regulamento prevalece sobre a FAQ (item 9.1).\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"},{\"document\":\"faq-v1\",\"item\":\"4.5\"},{\"document\":\"regulamento-v2\",\"item\":\"9.1\"}],\"routed_to_human\":false}"
+ ],
+ "question": "A FAQ fala em 45 dias para pedir o resgate. Vale isso ou outro prazo?",
+ "date": "2026-11-05"
+}

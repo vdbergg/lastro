@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "P07",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "O regulamento indica que o pedido de resgate não garante liquidação imediata e o prazo de liquidação não está definido, portanto não há garantia de que o dinheiro esteja disponível no dia seguinte.",
+ "recordedAt": "2026-12-01T13:34:03.389Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "depends"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false, false], \"decision\": \"depends\"}"
+ ],
+ "mustInclude": [
+  "prazo de liquidação não está definido"
+ ],
+ "mustNotInclude": [
+  "mesmo dia",
+  "amanhã"
+ ]
+}

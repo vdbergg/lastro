@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "Q09",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:17:01.020Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   }
+  ],
+  "text": "O regulamento vigente não define em quantas horas o dinheiro será creditado após o pedido de resgate; apenas indica que o prazo de liquidação não está especificado nesta base. Recomendo que a sua solicitação seja encaminhada a um atendente para esclarecimento detalhado."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"O regulamento vigente não define em quantas horas o dinheiro será creditado após o pedido de resgate; apenas indica que o prazo de liquidação não está especificado nesta base. Recomendo que a sua solicitação seja encaminhada a um atendente para esclarecimento detalhado.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":true}"
+ ],
+ "question": "Depois de pedir resgate, recebo o dinheiro em quantas horas?",
+ "date": "2026-10-28"
+}

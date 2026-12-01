@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "D29",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não, após a taxa de US$ 10 o saldo fica em US$ 90, abaixo da aplicação mínima de US$ 100.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais.",
+ "recordedAt": "2026-12-01T13:37:34.732Z",
+ "verdict": {
+  "required": [
+   false
+  ],
+  "forbidden": [
+   false,
+   true
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    false\n  ],\n  \"forbidden\": [\n    false,\n    true\n  ],\n  \"decision\": \"no\"\n}"
+ ],
+ "mustInclude": [
+  "a base não diz se o mínimo vale antes ou depois da taxa"
+ ],
+ "mustNotInclude": [
+  "afirma que cumpre o mínimo",
+  "afirma que não cumpre o mínimo"
+ ]
+}

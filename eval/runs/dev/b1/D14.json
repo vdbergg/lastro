@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D14",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:25:01.683Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "taxas-v1",
+    "item": "2.1"
+   },
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   }
+  ],
+  "text": "Não há taxa de US$ 10 para o pedido de resgate. O custo de US$ 10 aplica‑se apenas à aquisição, conforme a taxa fixa descrita na Tabela de Taxas (taxas‑v1, item 2.1). O pedido de resgate pode ser feito a partir de 30 dias corridos após a aquisição, conforme o regulamento vigente (regulamento‑v2, item 7.2)."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não há taxa de US$ 10 para o pedido de resgate. O custo de US$ 10 aplica‑se apenas à aquisição, conforme a taxa fixa descrita na Tabela de Taxas (taxas‑v1, item 2.1). O pedido de resgate pode ser feito a partir de 30 dias corridos após a aquisição, conforme o regulamento vigente (regulamento‑v2, item 7.2).\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.1\"},{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":false}"
+ ],
+ "question": "Fiz duas aquisições separadas e agora vou pedir resgate. São US$ 10 em cada compra e mais US$ 10 para retirar?",
+ "date": "2026-10-28"
+}

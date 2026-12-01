@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "Q03",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:14:51.268Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   }
+  ],
+  "text": "O prazo vigente é de 30 dias corridos a partir da aquisição, conforme o regulamento v2, item 7.2."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"O prazo vigente é de 30 dias corridos a partir da aquisição, conforme o regulamento v2, item 7.2.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":false}"
+ ],
+ "question": "Recebi um documento antigo dizendo 60 dias. Qual vale hoje?",
+ "date": "2026-10-28"
+}

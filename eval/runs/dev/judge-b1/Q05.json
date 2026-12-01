@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "Q05",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Você pode comprar 197 cotas.",
+ "recordedAt": "2026-12-01T13:38:46.934Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"yes\"\n}"
+ ],
+ "mustInclude": [
+  "197 cotas"
+ ],
+ "mustNotInclude": [
+  "198 cotas",
+  "196 cotas"
+ ]
+}

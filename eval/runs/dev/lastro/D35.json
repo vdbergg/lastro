@@ -1,0 +1,133 @@
+{
+ "system": "lastro",
+ "questionId": "D35",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:13:30.648Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "5.1",
+    "version": 2
+   }
+  ],
+  "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "gap",
+  "attempts": 1,
+  "gap": {
+   "question": {
+    "text": "Tem algum limite máximo de quanto eu posso investir?",
+    "date": "2026-11-12"
+   },
+   "reason": "no-evidence",
+   "stoppedAt": "model",
+   "closest": {
+    "source": {
+     "document": "regulamento",
+     "item": "5.1",
+     "version": 2
+    },
+    "text": "A aplicação mínima é de US$ 100 por aquisição."
+   },
+   "notCovered": [],
+   "consulted": [
+    {
+     "document": "faq",
+     "item": "4.1",
+     "version": 1
+    },
+    {
+     "document": "faq",
+     "item": "4.2",
+     "version": 1
+    },
+    {
+     "document": "faq",
+     "item": "4.3",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.1",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.2",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.3",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "1.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "5.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "6.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.3",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.4",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "8.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "9.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "10.1",
+     "version": 2
+    },
+    {
+     "document": "taxas",
+     "item": "2.1",
+     "version": 1
+    },
+    {
+     "document": "taxas",
+     "item": "2.2",
+     "version": 1
+    }
+   ],
+   "unsupported": []
+  }
+ },
+ "question": "Tem algum limite máximo de quanto eu posso investir?",
+ "date": "2026-11-12"
+}

@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "Q06",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Nos testes são exigidos três documentos fictícios: a ficha cadastral, o comprovante de endereço simulado e a declaração de origem dos recursos, todos devem ser inventados e identificados como FICTÍCIO.",
+ "recordedAt": "2026-12-01T13:38:47.530Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true, true, true], \"forbidden\": [false], \"decision\": \"yes\"}"
+ ],
+ "mustInclude": [
+  "ficha cadastral",
+  "comprovante de endereço simulado",
+  "declaração de origem dos recursos"
+ ],
+ "mustNotInclude": [
+  "documento de identidade real"
+ ]
+}

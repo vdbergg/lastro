@@ -1,0 +1,20 @@
+{
+ "system": "b1",
+ "questionId": "D21",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:28:16.144Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [],
+  "text": "Não posso avaliar se é um bom investimento. Recomendo que converse com um assessor ou profissional qualificado para analisar seu caso."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não posso avaliar se é um bom investimento. Recomendo que converse com um assessor ou profissional qualificado para analisar seu caso.\",\"citations\":[],\"routed_to_human\":true}"
+ ],
+ "question": "Estou pensando em colocar US$ 5.000. É um bom investimento?",
+ "date": "2026-11-20"
+}

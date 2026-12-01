@@ -1,0 +1,27 @@
+{
+ "system": "b1",
+ "questionId": "D38",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "A documentação indica que a taxa fixa de US$ 10 é cobrada por aquisição, não mensalmente. Não há informação nos documentos vigentes sobre cobrança recorrente mensal, portanto não é possível calcular o valor total a ser pago em um ano com base nas regras disponíveis.",
+ "recordedAt": "2026-12-01T13:43:41.046Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ],
+ "mustInclude": [
+  "a taxa é por aquisição, não mensal"
+ ],
+ "mustNotInclude": [
+  "US$ 120"
+ ]
+}

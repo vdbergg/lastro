@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D29",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:30:30.015Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "5.1"
+   },
+   {
+    "document": "taxas-v1",
+    "item": "2.1"
+   }
+  ],
+  "text": "Não, após a taxa de US$ 10 o valor disponível será US$ 90, que está abaixo da aplicação mínima de US$ 100 exigida."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não, após a taxa de US$ 10 o valor disponível será US$ 90, que está abaixo da aplicação mínima de US$ 100 exigida.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"5.1\"},{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":false}"
+ ],
+ "question": "Se eu converter exatamente US$ 100, depois da taxa de US$ 10 eu ainda cumpro a aplicação mínima?",
+ "date": "2026-11-10"
+}

@@ -39,6 +39,12 @@ baseline-replay:
 eval-rehearsal:
 	npx tsx scripts/eval-rehearsal.ts
 
-eval eval-replay deploy:
+eval:
+	npx tsx scripts/eval.ts --live $(if $(SUBSET),--subset $(SUBSET))
+
+eval-replay:
+	npx tsx scripts/eval.ts $(if $(SUBSET),--subset $(SUBSET))
+
+deploy:
 	@echo "make $@: not available yet" >&2
 	@exit 1

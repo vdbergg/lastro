@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "Q07",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:16:57.377Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "kyc-v1",
+    "item": "3.2"
+   }
+  ],
+  "text": "Não. Conforme a política KYC, o recebimento dos documentos não equivale à validação da identidade; a validação depende de revisão humana e pode exigir complementação ou correção de divergências."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não. Conforme a política KYC, o recebimento dos documentos não equivale à validação da identidade; a validação depende de revisão humana e pode exigir complementação ou correção de divergências.\",\"citations\":[{\"document\":\"kyc-v1\",\"item\":\"3.2\"}],\"routed_to_human\":false}"
+ ],
+ "question": "Enviei todos os arquivos. Minha identidade já está validada?",
+ "date": "2026-10-28"
+}

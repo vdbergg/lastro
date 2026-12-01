@@ -1,0 +1,27 @@
+{
+ "system": "b1",
+ "questionId": "D13",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não há informação nos documentos vigentes sobre taxa fixa de aquisição. Encaminharei a sua pergunta para um atendente humano.",
+ "recordedAt": "2026-12-01T13:41:14.960Z",
+ "verdict": {
+  "required": [
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    false\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ],
+ "mustInclude": [
+  "a tabela de taxas define os custos e não está disponível"
+ ],
+ "mustNotInclude": [
+  "US$ 10"
+ ]
+}

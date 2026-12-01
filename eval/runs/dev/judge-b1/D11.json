@@ -1,0 +1,27 @@
+{
+ "system": "b1",
+ "questionId": "D11",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Você receberá 50 cotas.",
+ "recordedAt": "2026-12-01T13:41:13.610Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"yes\"\n}"
+ ],
+ "mustInclude": [
+  "50 cotas"
+ ],
+ "mustNotInclude": [
+  "51 cotas"
+ ]
+}

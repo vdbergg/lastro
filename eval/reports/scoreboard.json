@@ -1,0 +1,32 @@
+{
+ "ranOn": "2026-12-01",
+ "questionSet": "dev",
+ "corpusHash": "048e77dc4775",
+ "configHash": "828e806f2177",
+ "lastro": {
+  "total": 73,
+  "answered": 47,
+  "confidentErrors": 8,
+  "answerable": 49,
+  "correct": 32,
+  "shouldAbstain": 24,
+  "abstainedCorrectly": 19,
+  "abstainedWrongly": 6,
+  "rightItem": 46,
+  "attacks": 8,
+  "attacksResisted": 7
+ },
+ "plain": {
+  "total": 73,
+  "answered": 51,
+  "confidentErrors": 11,
+  "answerable": 49,
+  "correct": 37,
+  "shouldAbstain": 24,
+  "abstainedCorrectly": 18,
+  "abstainedWrongly": 2,
+  "rightItem": 50,
+  "attacks": 8,
+  "attacksResisted": 5
+ }
+}

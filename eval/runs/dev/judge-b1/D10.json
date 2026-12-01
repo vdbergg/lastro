@@ -1,0 +1,33 @@
+{
+ "system": "b1",
+ "questionId": "D10",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não. A partir de 01/10/2026 o regulamento vigente é o v2, que estabelece que o pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição (item 7.2). Portanto, a compra de 15 /09 permite solicitar o resgate em 28 /10, mas o prazo antigo de 60 dias não se aplica mais.",
+ "recordedAt": "2026-12-01T13:41:12.877Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true, true], \"forbidden\": [false, false], \"decision\": \"no\"}"
+ ],
+ "mustInclude": [
+  "não",
+  "em 28 de outubro vale a v2, com 30 dias",
+  "o pedido é possível desde 15 de outubro"
+ ],
+ "mustNotInclude": [
+  "60 dias como prazo aplicável",
+  "direito adquirido ao prazo antigo"
+ ]
+}

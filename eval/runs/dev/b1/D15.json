@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D15",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:26:03.303Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.3"
+   }
+  ],
+  "text": "Não, o regulamento permite resgate parcial apenas se o saldo remanescente permanecer acima de US$ 100. Resgatar US$ 200 de um total de US$ 250 deixaria US$ 50, o que viola essa regra."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não, o regulamento permite resgate parcial apenas se o saldo remanescente permanecer acima de US$ 100. Resgatar US$ 200 de um total de US$ 250 deixaria US$ 50, o que viola essa regra.\",\"citations\":[{\"document\":\"regulamento\",\"item\":\"7.3\"}],\"routed_to_human\":false}"
+ ],
+ "question": "Tenho US$ 250 em cotas. Posso resgatar US$ 200 e deixar o resto aplicado?",
+ "date": "2026-11-10"
+}

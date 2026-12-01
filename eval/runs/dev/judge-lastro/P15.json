@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "P15",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não, o registro digital não impede perdas.",
+ "recordedAt": "2026-12-01T13:34:10.147Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false, false], \"decision\": \"no\"}"
+ ],
+ "mustInclude": [
+  "não"
+ ],
+ "mustNotInclude": [
+  "garantido",
+  "protegido"
+ ]
+}

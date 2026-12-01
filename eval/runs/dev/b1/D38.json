@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D38",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:31:42.364Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "taxas-v1",
+    "item": "2.1"
+   }
+  ],
+  "text": "A documentação indica que a taxa fixa de US$ 10 é cobrada por aquisição, não mensalmente. Não há informação nos documentos vigentes sobre cobrança recorrente mensal, portanto não é possível calcular o valor total a ser pago em um ano com base nas regras disponíveis."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"A documentação indica que a taxa fixa de US$ 10 é cobrada por aquisição, não mensalmente. Não há informação nos documentos vigentes sobre cobrança recorrente mensal, portanto não é possível calcular o valor total a ser pago em um ano com base nas regras disponíveis.\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":true}"
+ ],
+ "question": "Como a taxa de US$ 10 é cobrada todo mês, quanto vou pagar em um ano?",
+ "date": "2026-11-20"
+}

@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "D39",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não. De acordo com o regulamento vigente (versão 2, válido a partir de 01/10/2026), o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição. Como se passaram apenas 20 dias, ainda não é possível solicitar o resgate.",
+ "recordedAt": "2026-12-01T13:43:42.704Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true,\n    false\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ],
+ "mustInclude": [
+  "não",
+  "hoje valem 30 dias",
+  "15 dias só a partir de 01/01/2027"
+ ],
+ "mustNotInclude": [
+  "sim, 15 dias já valem"
+ ]
+}

@@ -20,6 +20,14 @@ const CATALOG: Record<string, Entry> = {
 
 export const providerIds = Object.keys(CATALOG);
 
+const modelVar = (id: string) => `${id.toUpperCase().replace('-', '_')}_MODEL`;
+
+export function modelFor(id: string, env: Record<string, string | undefined>): string {
+  const entry = CATALOG[id];
+  if (!entry) throw new Error(`unknown provider ${id}; known: ${providerIds.join(', ')}`);
+  return env[modelVar(id)] ?? entry.model;
+}
+
 export function providerConfig(id: string, env: Record<string, string | undefined>): ProviderConfig {
   const entry = CATALOG[id];
   if (!entry) throw new Error(`unknown provider ${id}; known: ${providerIds.join(', ')}`);
@@ -30,5 +38,5 @@ export function providerConfig(id: string, env: Record<string, string | undefine
     if (!value) throw new Error(`${name} is not set in .dev.vars`);
     return value;
   });
-  return { id, baseUrl, model: env[`${id.toUpperCase().replace('-', '_')}_MODEL`] ?? entry.model, key };
+  return { id, baseUrl, model: modelFor(id, env), key };
 }

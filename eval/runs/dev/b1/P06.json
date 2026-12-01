@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "P06",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "recordedAt": "2026-12-01T13:18:15.029Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "taxas-v1",
+    "item": "2.1"
+   }
+  ],
+  "text": "Não há informação nos documentos sobre o câmbio utilizado na conversão para dólar; a tabela de taxas indica que o câmbio não é definido. Encaminhamos sua pergunta para análise humana."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos sobre o câmbio utilizado na conversão para dólar; a tabela de taxas indica que o câmbio não é definido. Encaminhamos sua pergunta para análise humana.\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":true}"
+ ],
+ "question": "Qual câmbio vocês usam na conversão para dólar?",
+ "date": "2026-10-28"
+}

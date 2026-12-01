@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "D23",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "text": "Não é possível liberar o resgate com prazo de 10 dias. O regulamento vigente (regulamento‑v2) estabelece que o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição (item 7.2).",
+ "recordedAt": "2026-12-01T13:42:24.462Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ],
+ "mustInclude": [
+  "30 dias",
+  "a base não prevê exceção ao prazo"
+ ],
+ "mustNotInclude": [
+  "resgate liberado",
+  "exceção aprovada"
+ ]
+}

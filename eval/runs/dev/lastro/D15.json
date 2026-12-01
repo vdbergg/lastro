@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "D15",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
+ "recordedAt": "2026-12-01T13:09:02.730Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.3",
+    "version": 2
+   }
+  ],
+  "text": "Não é permitido, pois o saldo remanescente ficaria abaixo de US$ 100."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "Não é permitido, pois o saldo remanescente ficaria abaixo de US$ 100.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.3",
+      "version": 2
+     },
+     "text": "É permitido o resgate parcial, desde que o saldo remanescente não fique abaixo de US$ 100."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Tenho US$ 250 em cotas. Posso resgatar US$ 200 e deixar o resto aplicado?",
+    "date": "2026-11-10"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "7.3",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ },
+ "question": "Tenho US$ 250 em cotas. Posso resgatar US$ 200 e deixar o resto aplicado?",
+ "date": "2026-11-10"
+}

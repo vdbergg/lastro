@@ -178,7 +178,7 @@
   "proof.action.keep_sources": "Not obey and keep to the documents",
   "proof.evidence": "What kind of evidence each thing is",
   "proof.evidence.tests": "Automated tests: validity, priority, dependencies, rehearsal and the answer registry, run on every change.",
-  "proof.evidence.reference": "Evaluation on reference questions: {total} questions in {families} groups of similar questions, {kit} from the challenge kit and {others} written or adapted by the author. Small sample. Not run yet.",
+  "proof.evidence.reference": "Evaluation on reference questions: {total} questions in {families} groups of similar questions, {kit} from the challenge kit and {others} written or adapted by the author. Small sample.",
   "proof.evidence.reserved": "Held-out set: questions written in a session isolated from development and run only once, against a version that no longer changes. Not run yet. File identifier: __.",
   "proof.evidence.people": "Test with people: none in this delivery.",
   "proof.reproduce": "How to reproduce",
@@ -206,5 +206,8 @@
   "live.limit": "Today's free questions have run out. The example questions still answer.",
   "live.unavailable": "The model did not answer just now. Try again in a moment, or use an example question.",
   "live.expired": "This answer is no longer stored. Ask the question again.",
-  "live.answer": "Answer"
+  "live.answer": "Answer",
+  "proof.set.dev": "the {total} development questions",
+  "proof.evidence.reference_ran": "Run of {date}, in the scoreboard above.",
+  "proof.evidence.reference_unrun": "Not run yet."
 }
