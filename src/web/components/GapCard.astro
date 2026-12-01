@@ -8,9 +8,10 @@ interface Props {
   resolved: Resolved;
   anchorPrefix: string;
   example?: string;
+  date: string;
 }
 
-const { locale, resolved, anchorPrefix, example } = Astro.props;
+const { locale, resolved, anchorPrefix, example, date } = Astro.props;
 const entry = resolved.entry as Unanswered;
 const t = translator(locale);
 ---
@@ -31,6 +32,9 @@ const t = translator(locale);
   <section aria-labelledby="gap-next">
     <h3 id="gap-next" class="kicker">{t('gap.next')}</h3>
     <p>{t('gap.body', { id: entry.request })}</p>
+    <p>
+      <a class="gap-follow" href={`/desk/requests/${entry.request}?${new URLSearchParams({ date, ...(locale === 'en' ? { lang: locale } : {}) })}`}>{t('gap.follow')}</a>
+    </p>
   </section>
   <section aria-labelledby="gap-closest">
     <h3 id="gap-closest" class="kicker">{t('gap.closest')}</h3>

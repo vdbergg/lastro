@@ -9,6 +9,7 @@ const views = [
   { name: 'documents', path: '/documents?date=2026-11-29' },
   { name: 'desk', path: '/desk?date=2026-10-28' },
   { name: 'rehearsal', path: '/desk?date=2026-11-30&proposal=regulamento-v3' },
+  { name: 'case-file', path: '/desk/requests/L-015?date=2026-11-30' },
 ];
 
 const otherLanguage = {

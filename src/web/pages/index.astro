@@ -82,7 +82,7 @@ const link = (id: string) => `?${new URLSearchParams({ a: id, ...(locale === 'pt
         unknown ? null : entry.kind === 'answer' ? (
           <AnswerCard locale={locale} resolved={resolved} nextChange={nextChange} anchorPrefix={anchorPrefix} baseHash={baseHash} example={exampleQuestion} />
         ) : (
-          <GapCard locale={locale} resolved={resolved} anchorPrefix={anchorPrefix} example={exampleQuestion} />
+          <GapCard locale={locale} resolved={resolved} anchorPrefix={anchorPrefix} example={exampleQuestion} date={date} />
         )
       }
     </div>

@@ -9,6 +9,8 @@ import type { DocumentVersion, ItemRef } from '../../domain/corpus';
 import { rehearse, upcoming } from '../../rehearsal/rehearse';
 import { changesSince, type Change } from '../../rehearsal/review';
 import { controlsByProposal, referenceProbes } from '../answers/probes';
+import { deskRequests } from '../answers/requests';
+import { queueOn, stateOn } from '../../desk/requests';
 
 const params = Astro.url.searchParams;
 const locale = resolveLocale(params.get('lang'));
@@ -21,6 +23,9 @@ const date_ = (value: string) => formatDate(locale, value);
 const itemLabel = (ref: ItemRef) => t('review.item', { document: t(documentKey(ref.document)), item: ref.item });
 const documentsLink = (ref: ItemRef, version: number) =>
   `/documents?${new URLSearchParams({ date: today, ...(locale === 'en' ? { lang: locale } : {}) })}#${ref.document}-v${version}-${ref.item}`;
+
+const queue = queueOn(deskRequests, today).map((request) => ({ request, state: stateOn(corpus, request.resolvedBy, today) }));
+const caseLink = (id: string) => `/desk/requests/${id}?${new URLSearchParams({ date: today, ...(locale === 'en' ? { lang: locale } : {}) })}`;
 
 const reviews = givenAnswers.map((given) => {
   const [main] = given.cited;
@@ -53,6 +58,32 @@ const proposalChanges = [
 <Layout locale={locale} current="desk">
   <h1 class="page-title">{t('desk.title')}</h1>
   <p class="tagline">{t('desk.intro')}</p>
+  <section class="queue" aria-labelledby="queue-title">
+    <h2 id="queue-title">{t('desk.queue.title')}</h2>
+    <p class="tagline">{t('desk.queue.intro', { date: date_(today) })}</p>
+    {
+      queue.length === 0 ? (
+        <p class="tagline">{t('desk.queue.empty', { date: date_(today) })}</p>
+      ) : (
+        <ol class="queue-list">
+          {queue.map(({ request, state }) => (
+            <li class:list={['queue-item', state.state]}>
+              <span class="queue-id">{request.id}</span>
+              <a class="queue-question" href={caseLink(request.id)}>
+                {request.question[locale]}
+              </a>
+              <span class="queue-meta">
+                {t('desk.asked_on', { date: date_(request.asked) })} · {t(`desk.reason.${request.reason}`)}
+              </span>
+              <span class:list={['review-status', state.state === 'resolved' ? 'holds' : 'pending']}>
+                {state.state === 'resolved' ? t('desk.status.resolved', { date: date_(state.since) }) : t('desk.status.open')}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </section>
   <section class="review" aria-labelledby="review-title">
     <h2 id="review-title">{t('review.title')}</h2>
     <p class="tagline review-intro">{t('review.intro', { date: date_(today) })}</p>

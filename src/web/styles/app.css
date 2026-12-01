@@ -1327,3 +1327,141 @@ footer.disclaimer {
 .changed-question::after {
   content: '”';
 }
+
+.queue-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.queue-item {
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--muted);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+}
+
+.queue-item.resolved {
+  border-left-color: var(--green);
+}
+
+.queue-id,
+.queue-meta {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.queue-question {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.queue-item .review-status {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.case-fields {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr;
+  gap: 0.625rem 1.25rem;
+  margin: 0 0 1.5rem;
+}
+
+.case-fields dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.case-fields dd {
+  margin: 0;
+}
+
+.case-fields dd p {
+  margin: 0 0 0.25rem;
+}
+
+.case-question {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.case-resolution blockquote {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-small);
+  background: var(--note);
+  font-family: var(--serif);
+}
+
+.case-notes {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.case-notes label {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.case-notes textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  font: inherit;
+}
+
+.case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.case-actions button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font: 600 0.9375rem var(--sans);
+  cursor: pointer;
+}
+
+.case-actions button.secondary {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+@media (max-width: 40rem) {
+  .case-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.review-status.pending {
+  color: var(--muted);
+}
+
+.review-status.pending::before {
+  content: '○ ';
+}
+
+.demo-note {
+  margin: 0 0 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-small);
+  background: var(--highlighter-soft);
+  color: var(--ink);
+  font-weight: 600;
+}

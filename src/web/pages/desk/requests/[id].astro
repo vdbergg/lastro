@@ -1,0 +1,128 @@
+---
+import { env } from 'cloudflare:workers';
+import Layout from '../../../views/Layout.astro';
+import { documentKey, formatDate, resolveLocale, translator } from '../../../i18n';
+import { corpus } from '../../../corpus';
+import { deskRequests } from '../../../answers/requests';
+import { currentSession, dropSession, keepSession } from '../../../session';
+import { isIsoDate } from '../../../../domain/dates';
+import type { ItemRef } from '../../../../domain/corpus';
+import { documentsOn, stateOn } from '../../../../desk/requests';
+import { draftFor, saveDraft } from '../../../../storage/drafts';
+import { endSession, startSession } from '../../../../storage/sessions';
+
+const request = deskRequests.find((candidate) => candidate.id === Astro.params.id);
+const params = Astro.url.searchParams;
+const locale = resolveLocale(params.get('lang'));
+const t = translator(locale);
+
+if (!request) {
+  Astro.response.status = 404;
+}
+
+const now = new Date();
+if (request && Astro.request.method === 'POST') {
+  if (Number(Astro.request.headers.get('content-length') ?? 0) > 16_384) return new Response(null, { status: 413 });
+  const form = await Astro.request.formData();
+  const notes = String(form.get('notes') ?? '');
+  const session = await currentSession(env.DB, Astro.cookies, now);
+  if (params.get('erase') === '1') {
+    params.delete('erase');
+    if (session) await endSession(env.DB, session);
+    dropSession(Astro.cookies);
+    params.delete('saved');
+  } else if (session || notes.trim()) {
+    const active = session ?? (await startSession(env.DB, now));
+    keepSession(Astro.cookies, active, Astro.url.protocol === 'https:');
+    await saveDraft(env.DB, active, request.id, notes, now);
+    params.set('saved', '1');
+  }
+  return Astro.redirect(`${Astro.url.pathname}?${params}#notes`, 303);
+}
+
+const requested = params.get('date') ?? '';
+const asked = isIsoDate(requested) ? requested : now.toISOString().slice(0, 10);
+const date = request && asked < request.asked ? request.asked : asked;
+const date_ = (value: string) => formatDate(locale, value);
+const itemLabel = (ref: ItemRef) => t('review.item', { document: t(documentKey(ref.document)), item: ref.item });
+const state = request ? stateOn(corpus, request.resolvedBy, date) : null;
+const consulted = request
+  ? documentsOn(corpus, request.asked)
+      .map((version) => t('case.document_version', { document: t(documentKey(version.document)), version: version.version }))
+      .join(' · ')
+  : '';
+const session = request ? await currentSession(env.DB, Astro.cookies, now) : null;
+const draft = session && request ? ((await draftFor(env.DB, session, request.id)) ?? '') : '';
+const keep = (extra: Record<string, string> = {}) =>
+  new URLSearchParams({ date, ...(locale === 'en' ? { lang: locale } : {}), ...extra }).toString();
+---
+
+<Layout locale={locale} current="desk">
+  {
+    !request ? (
+      <>
+        <h1 class="page-title">{t('case.unknown')}</h1>
+        <p class="tagline">
+          <a href={`/desk?${keep()}`}>{t('case.back')}</a>
+        </p>
+      </>
+    ) : (
+      <>
+        <p class="tagline">
+          <a href={`/desk?${keep()}#queue-title`}>{t('case.back')}</a>
+        </p>
+        <h1 class="page-title">{t('case.title', { id: request.id })}</h1>
+        <p class="demo-note" role="note">{t('case.demo_note')}</p>
+        <article class="card case-file">
+          <p class="example-label">
+            <span>{t('case.simulated')}</span> {t('case.analyst')}
+          </p>
+          <dl class="case-fields">
+            <dt>{t('case.question')}</dt>
+            <dd class="case-question">{request.question[locale]}</dd>
+            <dt>{t('case.date')}</dt>
+            <dd>{t('desk.asked_on', { date: date_(request.asked) })} · {t(`desk.reason.${request.reason}`)}</dd>
+            <dt>{t('case.consulted')}</dt>
+            <dd>
+              <p>{t('case.documents', { date: date_(request.asked), list: consulted })}</p>
+              <p>{request.closest.length ? t('case.closest', { list: request.closest.map(itemLabel).join(' · ') }) : t('case.none_close')}</p>
+            </dd>
+            <dt>{t('case.stopped')}</dt>
+            <dd>{request.stopped[locale]}</dd>
+            <dt>{t('case.missing')}</dt>
+            <dd>{request.missing[locale]}</dd>
+          </dl>
+          <section class="case-resolution" aria-labelledby="resolves-title">
+            <h2 id="resolves-title" class="kicker">{t('case.resolves')}</h2>
+            {state?.state === 'resolved' ? (
+              <>
+                <p class:list={['review-status', 'holds']}>
+                  {t('case.resolved_by', { date: date_(state.since), item: itemLabel(request.resolvedBy!) })}
+                </p>
+                <blockquote lang="pt-BR">
+                  <mark>{state.by.item.text}</mark>
+                </blockquote>
+              </>
+            ) : (
+              <p>{t('case.resolves_open')}</p>
+            )}
+          </section>
+          <form id="notes" class="case-notes" method="post" action={`${Astro.url.pathname}?${keep()}`}>
+            <label for="notes-text">{t('case.notes')}</label>
+            <p class="fine-print">{t('case.notes_hint')}</p>
+            <textarea id="notes-text" name="notes" rows="4" maxlength="2000">{draft}</textarea>
+            {params.get('saved') === '1' && session && <p class="fine-print" role="status">{t('case.notes_saved')}</p>}
+            <div class="case-actions">
+              <button type="submit">{t('case.notes_save')}</button>
+              {session && (
+                <button type="submit" formaction={`${Astro.url.pathname}?${keep({ erase: '1' })}`} class="secondary">
+                  {t('case.notes_erase')}
+                </button>
+              )}
+            </div>
+          </form>
+        </article>
+      </>
+    )
+  }
+</Layout>
