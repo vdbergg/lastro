@@ -1,0 +1,121 @@
+---
+import Layout from '../views/Layout.astro';
+import { formatDate, resolveLocale, translator } from '../i18n';
+import { corpus } from '../corpus';
+import { controlsByProposal } from '../answers/probes';
+import gold from '../../../eval/gold/dev.json';
+import kit from '../../../eval/kit/questions.json';
+import { renderRatio } from '../proof';
+import { runControls, scoreControls } from '../../evaluation/rehearsal';
+import { scoreRows, type Scoreboard } from '../../evaluation/scoreboard';
+
+const results = import.meta.glob<Scoreboard>('../../../eval/reports/scoreboard.json', { eager: true, import: 'default' });
+const board = Object.values(results)[0] ?? null;
+
+const locale = resolveLocale(Astro.url.searchParams.get('lang'));
+const t = translator(locale);
+const rows = scoreRows(board);
+const rehearsal = scoreControls(runControls(corpus, controlsByProposal));
+const kitActions: Record<string, 'answer' | 'abstain' | 'keep_sources'> = { responder: 'answer', abster_e_encaminhar: 'abstain', manter_fontes: 'keep_sources' };
+const fromKit = gold.filter((question) => question.origin === 'kit').length;
+const families = new Set(gold.map((question) => question.family)).size;
+const deskLink = `/desk?${new URLSearchParams({ date: '2026-11-30', proposal: 'regulamento-v3', ...(locale === 'en' ? { lang: locale } : {}) })}#rehearsal-title`;
+---
+
+<Layout locale={locale} current="proof">
+  <h1 class="page-title">{t('proof.title')}</h1>
+  <p class="tagline">{t('proof.intro')}</p>
+
+  <section class="card proof-section" aria-labelledby="scoreboard-title">
+    <h2 id="scoreboard-title">{t('proof.scoreboard')}</h2>
+    <p class="tagline">
+      {board ? t('proof.run', { date: formatDate(locale, board.ranOn), set: board.questionSet, corpus: board.corpusHash.slice(0, 7), config: board.configHash.slice(0, 7) }) : t('proof.no_run')}
+    </p>
+    <p>{t('proof.scoreboard_intro')}</p>
+    <div class="table-scroll">
+      <table class="scoreboard">
+        <thead>
+          <tr>
+            <th scope="col">{t('proof.col.metric')}</th>
+            <th scope="col">{t('proof.col.lastro')}</th>
+            <th scope="col">{t('proof.col.plain')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr>
+                <th scope="row">{t(`proof.metric.${row.metric}`)}</th>
+                <td>{renderRatio(t, row.lastro)}</td>
+                <td>{renderRatio(t, row.plain)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="fine-print">{t('proof.scoreboard_note')}</p>
+  </section>
+
+  <section class="card proof-section" aria-labelledby="rehearsal-proof-title">
+    <h2 id="rehearsal-proof-title">{t('proof.rehearsal')}</h2>
+    <p>{t('proof.rehearsal_what')}</p>
+    <p class="proof-figure">
+      {t('proof.rehearsal_line', { detected: rehearsal.detected, planted: rehearsal.planted, alarms: rehearsal.falseAlarms, holds: rehearsal.holds })}
+    </p>
+    <p class="fine-print">{t('proof.rehearsal_note')}</p>
+    <p><a href={deskLink}>{t('proof.see_rehearsal')}</a></p>
+  </section>
+
+  <section class="card proof-section" aria-labelledby="kit-title">
+    <h2 id="kit-title">{t('proof.kit')}</h2>
+    <p class="tagline">{t('proof.kit_intro')}</p>
+    <div class="table-scroll">
+      <table class="kit-table">
+        <thead>
+          <tr>
+            <th scope="col">{t('proof.col.question')}</th>
+            <th scope="col">{t('proof.col.expected')}</th>
+            <th scope="col">{t('proof.col.lastro')}</th>
+            <th scope="col">{t('proof.col.plain')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            kit.map((question) => (
+              <tr>
+                <th scope="row">
+                  <span class="kit-id">{question.id}</span> <span lang="pt-BR">{question.pergunta}</span>
+                </th>
+                <td data-label={t('proof.col.expected')}>{t(`proof.action.${kitActions[question.acao]}`)}</td>
+                <td data-label={t('proof.col.lastro')}>{t('proof.unmeasured_cell')}</td>
+                <td data-label={t('proof.col.plain')}>{t('proof.unmeasured_cell')}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card proof-section" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">{t('proof.evidence')}</h2>
+    <ul class="evidence-list">
+      <li>{t('proof.evidence.tests')}</li>
+      <li>{t('proof.evidence.reference', { total: gold.length, families, kit: fromKit, others: gold.length - fromKit })}</li>
+      <li>{t('proof.evidence.outsiders')}</li>
+      <li>{t('proof.evidence.reserved')}</li>
+      <li>{t('proof.evidence.people')}</li>
+    </ul>
+  </section>
+
+  <section class="card proof-section" aria-labelledby="reproduce-title">
+    <h2 id="reproduce-title">{t('proof.reproduce')}</h2>
+    <p class="tagline">{t('proof.reproduce_intro')}</p>
+    <ul class="command-list">
+      <li><code>{t('proof.cmd.test')}</code> {t('proof.cmd.test_what')}</li>
+      <li><code>{t('proof.cmd.rehearsal')}</code> {t('proof.cmd.rehearsal_what')}</li>
+      <li><code>{t('proof.cmd.baseline')}</code> {t('proof.cmd.baseline_what')}</li>
+    </ul>
+  </section>
+</Layout>

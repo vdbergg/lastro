@@ -7,6 +7,7 @@ const views = [
   { name: 'no-closest', path: '/?a=q9m4&date=2026-09-10' },
   { name: 'unknown', path: '/?unknown=1' },
   { name: 'documents', path: '/documents?date=2026-11-29' },
+  { name: 'proof', path: '/proof' },
   { name: 'desk', path: '/desk?date=2026-10-28' },
   { name: 'rehearsal', path: '/desk?date=2026-11-30&proposal=regulamento-v3' },
   { name: 'case-file', path: '/desk/requests/L-015?date=2026-11-30' },
