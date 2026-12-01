@@ -29,6 +29,18 @@ export function openSqlite(path = ':memory:'): SqlDatabase & { exec(sql: string)
   const db = new DatabaseSync(path);
   return {
     prepare: (query) => new SqliteStatement(db, query),
+    async batch(statements) {
+      db.exec('BEGIN');
+      try {
+        const results = [];
+        for (const statement of statements) results.push(await statement.all());
+        db.exec('COMMIT');
+        return results;
+      } catch (error) {
+        db.exec('ROLLBACK');
+        throw error;
+      }
+    },
     exec: (sql) => db.exec(sql),
   };
 }
