@@ -16,8 +16,12 @@ const official = corpora.official;
 const reply = (fields: Record<string, unknown>) => JSON.stringify({ decision: 'no', summary: 'Resposta curta.', citations: [], not_covered: [], ...fields });
 const kit = { text: 'Posso pedir o resgate 20 dias depois de investir?', date: '2026-10-28' };
 const cardOf = (outcome: Outcome) => {
-  if (outcome.kind !== 'card') throw new Error(`expected a card, got ${outcome.reason}`);
+  if (outcome.kind !== 'card') throw new Error(`expected a card, got ${JSON.stringify(outcome)}`);
   return outcome.card;
+};
+const gapOf = (outcome: Outcome) => {
+  if (outcome.kind !== 'gap') throw new Error(`expected a gap, got ${JSON.stringify(outcome)}`);
+  return outcome.gap;
 };
 
 const addDays = (date: string, days: number): string => (days === 0 ? date : addDays(days > 0 ? nextDay(date) : previousDay(date), days - Math.sign(days)));
@@ -149,7 +153,7 @@ describe('answer card', () => {
   it('accepts a missing or null citation list when the documents do not answer', async () => {
     for (const citations of [null, undefined]) {
       const body = JSON.stringify({ decision: 'not-covered', summary: 'Não está nos documentos.', citations });
-      expect(cardOf(await answerQuestion(simulated([body]), official, kit, 'pt-BR')).citations).toEqual([]);
+      expect(gapOf(await answerQuestion(simulated([body]), official, kit, 'pt-BR')).closest).toBeNull();
     }
   });
 
@@ -160,8 +164,8 @@ describe('answer card', () => {
   });
 
   it('accepts no citation only when the documents do not answer', async () => {
-    const gap = cardOf(await answerQuestion(simulated([reply({ decision: 'not-covered' })]), official, kit, 'pt-BR'));
-    expect(gap.citations).toEqual([]);
+    const gap = gapOf(await answerQuestion(simulated([reply({ decision: 'not-covered' })]), official, kit, 'pt-BR'));
+    expect(gap).toMatchObject({ reason: 'no-evidence', stoppedAt: 'model', closest: null });
     const failed = await answerQuestion(simulated([reply({ decision: 'yes' }), reply({ decision: 'yes' })]), official, kit, 'pt-BR');
     expect(failed).toEqual({ kind: 'failed', reason: 'decision without a cited sentence', attempts: 2 });
   });
@@ -222,9 +226,9 @@ describe('recorded model answers on the kit', () => {
 
   it('reads every recorded answer and cites the kit source item, or abstains where the kit asks', async () => {
     for (const answer of recorded.answers) {
-      const result = cardOf(await answerQuestion(simulated([answer.text]), official, { text: answer.question, date: answer.date }, 'pt-BR'));
-      expect(result.decision === 'not-covered', answer.id).toBe(answer.action === 'abster_e_encaminhar');
-      if (answer.action === 'responder') expect(result.citations.map(({ source }) => `${source.document}-v${source.version}#${source.item}`), answer.id).toContain(`${answer.source}#${answer.item}`);
+      const outcome = await answerQuestion(simulated([answer.text]), official, { text: answer.question, date: answer.date }, 'pt-BR');
+      expect(outcome.kind, answer.id).toBe(answer.action === 'abster_e_encaminhar' ? 'gap' : 'card');
+      if (answer.action === 'responder') expect(cardOf(outcome).citations.map(({ source }) => `${source.document}-v${source.version}#${source.item}`), answer.id).toContain(`${answer.source}#${answer.item}`);
     }
   });
 
