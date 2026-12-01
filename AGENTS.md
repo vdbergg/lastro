@@ -26,6 +26,7 @@ TypeScript, Astro with server rendering, Cloudflare Workers and D1. Node version
 | `make baseline-mock` | Run the plain-chatbot baseline against a fake model, no network |
 | `make baseline PROVIDERS=cerebras,gemini` | Call the listed providers for questions not yet recorded, using keys from `.dev.vars` |
 | `make baseline-replay` | Rebuild `eval/reports/b1.md` from recorded answers only, no network |
+| `make eval-rehearsal` | Run the planted rehearsal controls and write `eval/reports/rehearsal.md`, no network |
 | `make build` | Production build |
 
 ## Layout

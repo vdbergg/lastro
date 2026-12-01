@@ -4,9 +4,11 @@ import { documentKey, formatDate, resolveLocale, translator } from '../i18n';
 import { corpus } from '../corpus';
 import { givenAnswers } from '../answers/given';
 import { isIsoDate } from '../../domain/dates';
-import type { ItemRef } from '../../domain/corpus';
 import { at } from '../../domain/validity';
-import { changesSince } from '../../rehearsal/review';
+import type { DocumentVersion, ItemRef } from '../../domain/corpus';
+import { rehearse, upcoming } from '../../rehearsal/rehearse';
+import { changesSince, type Change } from '../../rehearsal/review';
+import { controlsByProposal, referenceProbes } from '../answers/probes';
 
 const params = Astro.url.searchParams;
 const locale = resolveLocale(params.get('lang'));
@@ -27,6 +29,25 @@ const reviews = givenAnswers.map((given) => {
   const now = given.byVersion[versionOn(today)!]?.[locale];
   return { given, then, now, changes: changesSince(corpus, given.cited, given.given, today) };
 });
+
+const versionId = (version: DocumentVersion) => `${version.document}-v${version.version}`;
+const deskLink = (proposal: DocumentVersion) =>
+  `/desk?${new URLSearchParams({ date: today, proposal: versionId(proposal), ...(locale === 'en' ? { lang: locale } : {}) })}#rehearsal-title`;
+const proposals = upcoming(corpus, today);
+const proposal = proposals.find((candidate) => versionId(candidate) === params.get('proposal')) ?? null;
+const proposalLabel = (version: DocumentVersion) =>
+  t('rehearsal.proposal', { document: t(documentKey(version.document)), version: version.version, date: date_(version.validFrom!) });
+const outcomes = proposal ? rehearse(corpus, proposal, referenceProbes) : [];
+const changed = outcomes.filter((outcome) => outcome.changes.length > 0);
+const controls = proposal ? rehearse(corpus, proposal, controlsByProposal[versionId(proposal)] ?? []) : [];
+const changeLine = (change: Change) =>
+  t(change.before ? 'rehearsal.changes' : 'rehearsal.new_item', { item: itemLabel(change.ref), date: date_(proposal!.validFrom!) }) +
+  (change.link === 'indirect' ? ` ${t('rehearsal.by_reference')}` : '');
+const proposalChanges = [
+  ...new Map(
+    outcomes.flatMap((outcome) => outcome.changes).filter((change) => change.ref.document === proposal?.document).map((change) => [change.ref.item, change]),
+  ).values(),
+].toSorted((a, b) => parseFloat(a.ref.item) - parseFloat(b.ref.item));
 ---
 
 <Layout locale={locale} current="desk">
@@ -84,5 +105,85 @@ const reviews = givenAnswers.map((given) => {
         ))
       }
     </ol>
+  </section>
+  <section class="rehearsal" aria-labelledby="rehearsal-title">
+    <h2 id="rehearsal-title">{t('rehearsal.title')}</h2>
+    <p class="tagline">{t('rehearsal.intro')}</p>
+    {
+      proposals.length === 0 ? (
+        <p class="tagline">{t('rehearsal.none', { date: date_(today) })}</p>
+      ) : (
+        <ul class="proposal-list">
+          {proposals.map((candidate) => (
+            <li>
+              <a class="proposal" href={deskLink(candidate)} aria-current={candidate === proposal ? 'true' : undefined}>
+                {proposalLabel(candidate)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      proposal && (
+        <div class="card rehearsal-result">
+          <p class="rehearsal-summary">
+            {t('rehearsal.summary', { proposal: proposalLabel(proposal), total: outcomes.length, changed: changed.length, unchanged: outcomes.length - changed.length })}
+          </p>
+          {proposalChanges.map((change) => (
+            <div class="review-change">
+              {change.before && (
+                <figure class="rule-before">
+                  <figcaption>{itemLabel(change.ref)} · {t('rehearsal.rule_until', { date: date_(change.before.version.validUntil ?? proposal.validFrom!) })}</figcaption>
+                  <blockquote lang="pt-BR">
+                    <del>{change.before.item.text}</del>
+                  </blockquote>
+                </figure>
+              )}
+              {change.after && (
+                <figure class="rule-after">
+                  <figcaption>{itemLabel(change.ref)} · {t('rehearsal.rule_from', { date: date_(proposal.validFrom!) })}</figcaption>
+                  <blockquote lang="pt-BR">
+                    <mark>{change.after.item.text}</mark>
+                  </blockquote>
+                </figure>
+              )}
+            </div>
+          ))}
+          {controls.length > 0 && (
+            <>
+              <h3>{t('rehearsal.controls')}</h3>
+              <ul class="control-list">
+                {controls.map(({ probe, changes }) => (
+                  <li class:list={['control', changes.length ? 'needs-review' : 'holds']}>
+                    <span class="control-kind">{t(`rehearsal.control.${probe.kind}`)}</span>
+                    <span class="control-question">{probe.question[locale]}</span>
+                    <span class:list={['review-status', changes.length ? 'needs-review' : 'holds']}>
+                      {changes.length ? changes.map(changeLine).join(' ') : t('rehearsal.unchanged')}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {changed.length === 0 ? (
+            <p>{t('rehearsal.no_change')}</p>
+          ) : (
+            <details class="changed">
+              <summary>{t('rehearsal.changed_title', { count: changed.length })}</summary>
+              <ul class="changed-list">
+                {changed.map(({ probe, changes }) => (
+                  <li>
+                    <span class="changed-question" lang="pt-BR">{probe.question}</span>
+                    <span class="review-status needs-review">{changes.map(changeLine).join(' ')}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          <p class="review-unchanged">{t('rehearsal.nothing_applied')}</p>
+        </div>
+      )
+    }
   </section>
 </Layout>
