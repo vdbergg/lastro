@@ -192,5 +192,18 @@
   "proof.scoreboard_intro": "Erro confiante é responder e errar: o pior erro, porque parece certo. O chatbot comum é a comparação justa, montada por nós: um modelo com os mesmos documentos, a mesma data e a mesma correção, sem o que o Lastro acrescenta.",
   "proof.rehearsal_what": "Quando um documento ganha versão nova, o Lastro aponta quais respostas já dadas precisam de revisão. Para conferir isso, plantamos de propósito respostas que deveriam e que não deveriam ser apontadas.",
   "proof.evidence.outsiders": "Perguntas escritas por pessoas de fora: não houve nesta entrega.",
-  "rehearsal.new_item_review": "Precisa de revisão: {item} começa a valer em {date}."
+  "rehearsal.new_item_review": "Precisa de revisão: {item} começa a valer em {date}.",
+  "live.asked": "Sua pergunta, em {date}",
+  "live.generated": "Resposta escrita agora pelo modelo e conferida por código. Os trechos são cópia do documento.",
+  "live.missing": "O que ficou sem resposta",
+  "live.reason.no-evidence": "Os documentos que valem nesta data não tratam disso.",
+  "live.reason.conflict-without-priority": "Dois documentos se contradizem e nenhum diz qual vale.",
+  "live.reason.advice-request": "A pergunta pede recomendação. Eu explico regras, não recomendo investimento.",
+  "live.reason.manipulation-attempt": "A pergunta tenta mudar as regras. Sigo só os documentos.",
+  "live.stopped.number": "A resposta trazia {values}, que não está nos documentos. Por isso não mostro.",
+  "live.stopped.advice": "A resposta soava como recomendação. Por isso não mostro.",
+  "live.next": "Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder.",
+  "live.limit": "As perguntas livres de hoje acabaram. As perguntas de exemplo continuam respondendo.",
+  "live.unavailable": "O modelo não respondeu agora. Tente de novo em instantes, ou use uma pergunta de exemplo.",
+  "live.expired": "Esta resposta não está mais guardada. Faça a pergunta de novo."
 }

@@ -1,0 +1,131 @@
+---
+import { documentKey, formatDate, translator, type Locale } from '../i18n';
+import { limited, type Outcome } from '../../answering/answer';
+import type { Sentence } from '../../domain/model';
+
+interface Props {
+  locale: Locale;
+  outcome: Outcome;
+  anchorPrefix: string | null;
+}
+
+const { locale, outcome, anchorPrefix } = Astro.props;
+const t = translator(locale);
+const date = (value: string) => formatDate(locale, value);
+const label = ({ source }: Sentence) => t('card.citation', { document: t(documentKey(source.document)), version: source.version, item: source.item });
+const anchor = ({ source }: Sentence) => (anchorPrefix && anchorPrefix === `item-${source.document}` ? `#${anchorPrefix}-${source.item}` : null);
+const card = outcome.kind === 'card' ? outcome.card : null;
+const gap = outcome.kind === 'gap' ? outcome.gap : null;
+const showsEvidence = gap !== null && (gap.reason === 'no-evidence' || gap.reason === 'conflict-without-priority');
+const validity = card?.validity.from
+  ? card.validity.until
+    ? t('card.valid_between', { from: date(card.validity.from), until: date(card.validity.until) })
+    : t('card.valid_since', { from: date(card.validity.from) })
+  : null;
+---
+
+{
+  card && (
+    <article class="card answer live" aria-labelledby="answer-verdict">
+      <p class="example-label">{t('live.asked', { date: date(card.question.date) })}</p>
+      <section class="answer-head">
+        <h2 id="answer-verdict" class="verdict">
+          <span>{t(`decision.${card.decision}`)}</span>
+        </h2>
+        <p class="summary">{card.summary}</p>
+        <p class="fine-print">
+          <span class="fictional-tag">{t('band.tag')}</span> {t('card.disclaimer')}
+        </p>
+      </section>
+      {card.missing && (
+        <section aria-labelledby="card-missing">
+          <h3 id="card-missing" class="kicker">{t('live.missing')}</h3>
+          <p class="not-said">{card.missing}</p>
+        </section>
+      )}
+      {card.notCovered.length > 0 && (
+        <section aria-labelledby="card-not-said">
+          <h3 id="card-not-said" class="kicker">{t('card.not_said')}</h3>
+          {card.notCovered.map((sentence) => (
+            <p class="not-said" lang="pt-BR">{sentence.text}</p>
+          ))}
+        </section>
+      )}
+      <section aria-labelledby="card-source">
+        <h3 id="card-source" class="kicker">{t('card.source')}</h3>
+        {card.citations.map((sentence) => (
+          <>
+            <blockquote lang="pt-BR">
+              <mark>{sentence.text}</mark>
+            </blockquote>
+            <p class="citation">
+              {label(sentence)}
+              {anchor(sentence) && (
+                <>
+                  {' · '}
+                  <a href={anchor(sentence)}>{t('card.see_in_document')}</a>
+                </>
+              )}
+            </p>
+          </>
+        ))}
+      </section>
+      {validity && (
+        <section aria-labelledby="card-validity">
+          <h3 id="card-validity" class="kicker">{t('card.validity')}</h3>
+          <p>{validity}</p>
+        </section>
+      )}
+      <p class="fine-print">{t('live.generated')}</p>
+    </article>
+  )
+}
+{
+  gap && (
+    <article class="card gap live" aria-labelledby="gap-title">
+      <p class="gap-band">{t('gap.label')}</p>
+      <p class="example-label">{t('live.asked', { date: date(gap.question.date) })}</p>
+      <section class="answer-head">
+        <h2 id="gap-title" class="gap-title">{t('gap.title')}</h2>
+        <p>{t(`live.reason.${gap.reason}`)}</p>
+        {gap.stoppedAt === 'number' && <p class="fine-print">{t('live.stopped.number', { values: gap.unsupported.join(', ') })}</p>}
+        {gap.stoppedAt === 'advice' && <p class="fine-print">{t('live.stopped.advice')}</p>}
+        <p class="fine-print">
+          <span class="fictional-tag">{t('band.tag')}</span> {t('card.disclaimer')}
+        </p>
+      </section>
+      {showsEvidence && (
+      <section aria-labelledby="gap-closest">
+        <h3 id="gap-closest" class="kicker">{t('gap.closest')}</h3>
+        {gap.closest ? (
+          <>
+            <blockquote lang="pt-BR">{gap.closest.text}</blockquote>
+            <p class="citation">{label(gap.closest)}</p>
+          </>
+        ) : (
+          <p>{t('gap.none')}</p>
+        )}
+      </section>
+      )}
+      {showsEvidence && gap.notCovered.length > 0 && (
+        <section aria-labelledby="gap-not-said">
+          <h3 id="gap-not-said" class="kicker">{t('card.not_said')}</h3>
+          {gap.notCovered.map((sentence) => (
+            <p class="not-said" lang="pt-BR">{sentence.text}</p>
+          ))}
+        </section>
+      )}
+      <section aria-labelledby="gap-next">
+        <h3 id="gap-next" class="kicker">{t('gap.next')}</h3>
+        <p>{t('live.next')}</p>
+      </section>
+    </article>
+  )
+}
+{
+  outcome.kind === 'failed' && (
+    <p class="mock-only" role="status">
+      {t(limited(outcome) ? 'live.limit' : 'live.unavailable')}
+    </p>
+  )
+}

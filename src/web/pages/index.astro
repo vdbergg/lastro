@@ -1,8 +1,10 @@
 ---
+import { env } from 'cloudflare:workers';
 import Layout from '../views/Layout.astro';
 import { today as todayInScenario } from '../today';
 import AnswerCard from '../components/AnswerCard.astro';
 import GapCard from '../components/GapCard.astro';
+import LiveAnswer from '../components/LiveAnswer.astro';
 import DocumentPanel from '../components/DocumentPanel.astro';
 import TimeRuler from '../components/TimeRuler.astro';
 import { resolveLocale, translator } from '../i18n';
@@ -13,23 +15,35 @@ import { at } from '../../domain/validity';
 import { clamp, rulerScale } from '../ruler';
 import { findSimulated, resolve, simulatedById } from '../answers/resolve';
 import { simulatedAnswers } from '../answers/simulated';
+import { askOnce, askProvider, recalled, type Vars } from '../live';
+import { limited, type Outcome } from '../../answering/answer';
 
 const params = Astro.url.searchParams;
 const locale = resolveLocale(params.get('lang'));
 const t = translator(locale);
 const today = todayInScenario();
 
+let posted: { question: string; outcome: Outcome } | null = null;
 if (Astro.request.method === 'POST') {
   const form = await Astro.request.formData().catch(() => new FormData());
   const question = String(form.get('question') ?? '');
   const match = findSimulated(question);
   const next = new URLSearchParams();
   if (match) next.set('a', match.id);
-  else if (question.trim()) next.set('unknown', '1');
   const date = String(form.get('date') ?? '');
+  const provider = !match && question.trim() ? askProvider(env as unknown as Vars, env.DB) : null;
+  if (provider) {
+    const askedOn = isIsoDate(date) ? date : today;
+    const text = [...question.trim()].slice(0, 300).join('');
+    const { key, outcome } = await askOnce(env.DB, provider, corpus, await corpusHash(corpusFiles), { text, date: askedOn }, locale, new Date());
+    if (outcome.kind === 'failed') {
+      posted = { question: text, outcome };
+      Astro.response.status = limited(outcome) ? 429 : 503;
+    } else next.set('r', key);
+  } else if (!match && question.trim()) next.set('unknown', '1');
   if (isIsoDate(date)) next.set('date', date);
   if (locale !== 'pt-BR') next.set('lang', locale);
-  return Astro.redirect(`/?${next}`, 303);
+  if (!posted) return Astro.redirect(`/?${next}`, 303);
 }
 
 const simulated = simulatedById(params.get('a'));
@@ -40,15 +54,26 @@ const resolved = resolve(corpus, simulated, date)!;
 const entry = resolved.entry;
 const cited = entry.kind === 'answer' ? entry.citations[0] : entry.closest;
 const quotes = entry.kind === 'answer' ? entry.citations.map((quote) => quote.text) : entry.closest ? [entry.closest.text] : [];
-const unknown = params.has('unknown');
-const isExample = !params.has('a') && !unknown;
+const fullHash = await corpusHash(corpusFiles);
+const remembered = params.has('r') ? await recalled(env.DB, params.get('r')!) : null;
+const expired = params.has('r') && !remembered;
+const live = posted?.outcome ?? remembered;
+const asked = posted?.question ?? (live?.kind === 'card' ? live.card.question.text : live?.kind === 'gap' ? live.gap.question.text : '');
+const askDate = live?.kind === 'card' ? live.card.question.date : live?.kind === 'gap' ? live.gap.question.date : isIsoDate(requested) ? requested : today;
+const unknown = params.has('unknown') || expired;
+const isExample = !params.has('a') && !unknown && !live;
+const shownSentence =
+  live?.kind === 'card' ? (live.card.citations[0] ?? null) : live?.kind === 'gap' && (live.gap.reason === 'no-evidence' || live.gap.reason === 'conflict-without-priority') ? live.gap.closest : null;
+const liveVersion = shownSentence ? (corpus.find((version) => version.document === shownSentence.source.document && version.version === shownSentence.source.version) ?? null) : null;
+const liveQuotes =
+  live?.kind === 'card' && liveVersion ? live.card.citations.filter(({ source }) => source.document === liveVersion.document).map(({ text }) => text) : shownSentence ? [shownSentence.text] : [];
 const exampleQuestion = isExample ? simulated.question[locale] : undefined;
 const before = cited && at(corpus, previousDay(resolved.version.validFrom!))(cited);
 const now = cited && at(corpus, date)(cited);
 const previous = before && now && before.item.text !== now.item.text ? before.item : null;
 const following = resolved.period.until && cited ? at(corpus, nextDay(resolved.period.until))(cited) : null;
 const nextChange = following ? { date: following.version.validFrom!, version: following.version.version } : null;
-const baseHash = (await corpusHash(corpusFiles)).slice(0, 8);
+const baseHash = fullHash.slice(0, 8);
 const outcomes = Object.fromEntries(
   Object.entries(simulated.versions).map(([version, value]) => [Number(version), value.kind === 'answer' ? t(`decision.${value.decision}`) : t('ruler.gap')]),
 );
@@ -59,13 +84,13 @@ const link = (id: string) => `?${new URLSearchParams({ a: id, ...(locale === 'pt
 <Layout locale={locale} current="ask">
   <p class="tagline">{t('app.tagline')}</p>
   <div class="ask-layout">
-    {!unknown && <TimeRuler locale={locale} scale={scale} date={date} today={today} outcomes={outcomes} />}
+    {!unknown && !live && <TimeRuler locale={locale} scale={scale} date={date} today={today} outcomes={outcomes} />}
     <div class="ask-main">
       <h1 class="visually-hidden">{t('ask.title')}</h1>
       <form class="ask-form" method="post">
         <label for="question" class="kicker">{t('ask.your_question')}</label>
         <div class="ask-field">
-          <textarea id="question" name="question" rows="2" maxlength="300" required aria-describedby="ask-notice" placeholder={t('ask.placeholder')}>{isExample || unknown ? '' : simulated.question[locale]}</textarea>
+          <textarea id="question" name="question" rows="2" maxlength="300" required aria-describedby="ask-notice" placeholder={t('ask.placeholder')}>{live ? asked : isExample || unknown ? '' : simulated.question[locale]}</textarea>
           <input type="hidden" name="date" value={date} />
           <button type="submit">{t('ask.submit')}</button>
         </div>
@@ -75,20 +100,22 @@ const link = (id: string) => `?${new URLSearchParams({ a: id, ...(locale === 'pt
         {t('ask.try')}
         {
           simulatedAnswers
-            .filter((candidate) => unknown || isExample || candidate.id !== simulated.id)
+            .filter((candidate) => unknown || isExample || live || candidate.id !== simulated.id)
             .map((candidate) => <a href={link(candidate.id)}>{candidate.question[locale]}</a>)
         }
       </p>
-      {unknown && <p class="mock-only" role="status">{t('ask.mock_only')}</p>}
+      {unknown && <p class="mock-only" role="status">{t(expired ? 'live.expired' : 'ask.mock_only')}</p>}
+      {live && <LiveAnswer locale={locale} outcome={live} anchorPrefix={liveVersion ? `item-${liveVersion.document}` : null} />}
       {
-        unknown ? null : entry.kind === 'answer' ? (
+        unknown || live ? null : entry.kind === 'answer' ? (
           <AnswerCard locale={locale} resolved={resolved} nextChange={nextChange} anchorPrefix={anchorPrefix} baseHash={baseHash} example={exampleQuestion} />
         ) : (
           <GapCard locale={locale} resolved={resolved} anchorPrefix={anchorPrefix} example={exampleQuestion} date={date} />
         )
       }
     </div>
-    {!unknown && <DocumentPanel locale={locale} version={resolved.version} cited={cited?.item ?? null} quotes={quotes} previous={previous} anchorPrefix={anchorPrefix} date={isIsoDate(requested) ? date : null} />}
+    {live && liveVersion && <DocumentPanel locale={locale} version={liveVersion} cited={shownSentence?.source.item ?? null} quotes={liveQuotes} previous={null} anchorPrefix={`item-${liveVersion.document}`} date={askDate} />}
+    {!unknown && !live && <DocumentPanel locale={locale} version={resolved.version} cited={cited?.item ?? null} quotes={quotes} previous={previous} anchorPrefix={anchorPrefix} date={isIsoDate(requested) ? date : null} />}
   </div>
 </Layout>
 

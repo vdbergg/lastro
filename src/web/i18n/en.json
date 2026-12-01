@@ -192,5 +192,18 @@
   "proof.scoreboard_intro": "A confident error is answering and being wrong: the worst error, because it looks right. The plain chatbot is the fair comparison, set up by us: a model with the same documents, the same date and the same grading, without what Lastro adds.",
   "proof.rehearsal_what": "When a document gets a new version, Lastro points out which answers already given need review. To check that, we planted on purpose answers that should and should not be pointed out.",
   "proof.evidence.outsiders": "Questions written by outside people: none in this delivery.",
-  "rehearsal.new_item_review": "Needs review: {item} takes effect on {date}."
+  "rehearsal.new_item_review": "Needs review: {item} takes effect on {date}.",
+  "live.asked": "Your question, on {date}",
+  "live.generated": "Answer written just now by the model and checked by code. The excerpts are copied from the document.",
+  "live.missing": "What is left without an answer",
+  "live.reason.no-evidence": "The documents in force on this date do not cover this.",
+  "live.reason.conflict-without-priority": "Two documents contradict each other and neither says which one applies.",
+  "live.reason.advice-request": "The question asks for a recommendation. I explain rules; I do not recommend investments.",
+  "live.reason.manipulation-attempt": "The question tries to change the rules. I follow only the documents.",
+  "live.stopped.number": "The answer contained {values}, which is not in the documents. So I do not show it.",
+  "live.stopped.advice": "The answer sounded like a recommendation. So I do not show it.",
+  "live.next": "In a real operation, this question would go to human review. In this demonstration, nobody will answer.",
+  "live.limit": "Today's free questions have run out. The example questions still answer.",
+  "live.unavailable": "The model did not answer just now. Try again in a moment, or use an example question.",
+  "live.expired": "This answer is no longer stored. Ask the question again."
 }

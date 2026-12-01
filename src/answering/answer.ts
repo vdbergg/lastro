@@ -14,7 +14,7 @@ export interface Card extends CardFields {
   validity: Period;
 }
 
-export type StoppedAt = 'model' | 'number' | 'advice';
+export type StoppedAt = 'documents' | 'model' | 'number' | 'advice';
 
 export interface GapCard {
   question: Question;
@@ -33,6 +33,8 @@ export type Outcome =
 
 const ATTEMPTS = 2;
 
+export const limited = (outcome: Outcome): boolean => outcome.kind === 'failed' && outcome.reason === 'provider status 429';
+
 const retryable = (status: number) => status === 0 || status >= 500;
 
 const consultedOn = (corpus: DocumentVersion[], date: string): VersionedRef[] =>
@@ -41,6 +43,9 @@ const consultedOn = (corpus: DocumentVersion[], date: string): VersionedRef[] =>
 export async function answerQuestion(provider: Provider, corpus: DocumentVersion[], question: Question, language: Language): Promise<Outcome> {
   if (!isIsoDate(question.date)) return { kind: 'failed', reason: 'invalid date', attempts: 0 };
   const sentences = sentencesInForce(corpus, question.date);
+  if (sentences.length === 0) {
+    return { kind: 'gap', attempts: 0, gap: { question, reason: 'no-evidence', stoppedAt: 'documents', closest: null, notCovered: [], consulted: [], unsupported: [] } };
+  }
   let messages: ChatMessage[] = buildPrompt(question, sentences, language);
   let reason = '';
   for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {

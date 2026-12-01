@@ -11,5 +11,5 @@ test('home shows the fictional notice and switches language', async ({ page }) =
 test('health reads the schema from the local database', async ({ request }) => {
   const response = await request.get('/health');
   expect(response.ok()).toBe(true);
-  expect(await response.json()).toEqual({ schema: '3' });
+  expect(await response.json()).toEqual({ schema: '4' });
 });

@@ -16,6 +16,9 @@
 			"migrations_dir": "migrations"
 		}
 	],
+	"vars": {
+		"ASK_PROVIDER": "cerebras"
+	},
 	"observability": {
 		"enabled": true
 	}
