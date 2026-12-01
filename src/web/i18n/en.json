@@ -76,5 +76,19 @@
   "docs.title": "Documents",
   "docs.intro": "These are the fictional documents Lastro answers from. A document can have several versions, and each version applies for a period. The answer to a question uses the version that applies on the date you are asking about.",
   "docs.timeline": "When each version applies. Highlighted: the one valid on {date}.",
-  "doc.all_versions": "See every version of this document"
+  "doc.all_versions": "See every version of this document",
+  "nav.desk": "Desk",
+  "desk.title": "Compliance desk",
+  "desk.intro": "Internal screen of the compliance team, the people in charge of the rules. Here they compare answers already given with the rules of each date.",
+  "review.title": "Answers already given",
+  "review.intro": "Predicted impact: each answer is compared with the rules valid on {date}. Nothing changes on its own.",
+  "review.given_on": "Answer given on {date}",
+  "review.answer_then": "Answer given: {answer}",
+  "review.needs": "Needs review: {item} changed on {date}.",
+  "review.holds": "Still valid: {item} has not changed.",
+  "review.item": "{document}, item {item}",
+  "review.by_reference": "The answer depends on this item through a reference.",
+  "review.rule_on": "Rule valid on {date}",
+  "review.would_be": "If it were answered under the rule valid on {date}, the answer would read: {answer}",
+  "review.unchanged": "Nothing was changed or sent. The answer of {date} stays on record as it was given. A person on the team decides on the review."
 }

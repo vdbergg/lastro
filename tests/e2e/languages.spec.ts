@@ -7,6 +7,7 @@ const views = [
   { name: 'no-closest', path: '/?a=q9m4&date=2026-09-10' },
   { name: 'unknown', path: '/?unknown=1' },
   { name: 'documents', path: '/documents?date=2026-11-29' },
+  { name: 'desk', path: '/desk?date=2026-10-28' },
 ];
 
 const otherLanguage = {

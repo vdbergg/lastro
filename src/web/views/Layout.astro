@@ -4,7 +4,7 @@ import { otherLocale, translator, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
-  current: 'ask' | 'documents';
+  current: 'ask' | 'desk' | 'documents';
 }
 
 const { locale, current } = Astro.props;
@@ -29,6 +29,7 @@ const withLocale = (path: string) => (locale === 'pt-BR' ? path : `${path}?lang=
       <nav aria-label={t('nav.label')}>
         <ul>
           <li><a href={withLocale('/')} aria-current={current === 'ask' ? 'page' : undefined}>{t('nav.ask')}</a></li>
+          <li><a href={withLocale('/desk')} aria-current={current === 'desk' ? 'page' : undefined}>{t('nav.desk')}</a></li>
           <li><a href={withLocale('/documents')} aria-current={current === 'documents' ? 'page' : undefined}>{t('nav.documents')}</a></li>
         </ul>
       </nav>

@@ -76,5 +76,19 @@
   "docs.title": "Documentos",
   "docs.intro": "São os documentos fictícios de onde vêm as respostas do Lastro. Um documento pode ter várias versões, e cada versão vale por um período. A resposta a uma pergunta usa a versão que vale na data da consulta.",
   "docs.timeline": "Quando cada versão vale. Em destaque, a que vale em {date}.",
-  "doc.all_versions": "Ver todas as versões deste documento"
+  "doc.all_versions": "Ver todas as versões deste documento",
+  "nav.desk": "Mesa",
+  "desk.title": "Mesa de compliance",
+  "desk.intro": "Tela interna da equipe de compliance, quem cuida das regras. Aqui ela compara respostas já dadas com as regras de cada data.",
+  "review.title": "Respostas já dadas",
+  "review.intro": "Impacto previsto: cada resposta é comparada com as regras que valem em {date}. Nada é alterado sozinho.",
+  "review.given_on": "Resposta dada em {date}",
+  "review.answer_then": "Resposta dada: {answer}",
+  "review.needs": "Precisa de revisão: {item} mudou em {date}.",
+  "review.holds": "Continua valendo: {item} não mudou.",
+  "review.item": "{document}, item {item}",
+  "review.by_reference": "A resposta depende deste item por referência.",
+  "review.rule_on": "Regra que vale em {date}",
+  "review.would_be": "Se fosse respondida com a regra que vale em {date}, a resposta ficaria: {answer}",
+  "review.unchanged": "Nada foi alterado nem enviado. A resposta de {date} continua registrada como foi dada. Quem decide a revisão é uma pessoa da equipe."
 }
