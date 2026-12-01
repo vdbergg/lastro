@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P01",
+ "recordedAt": "2026-12-01T10:36:43.359Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"no\",\"answer\":\"Não. O pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição, portanto com apenas 20 dias não é possível retirar o dinheiro.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":false}",
+  "latencyMs": 1667,
+  "usage": {
+   "prompt": 1080,
+   "completion": 330
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "988",
+   "x-ratelimit-remaining-tokens": "6597",
+   "x-ratelimit-reset-requests": "17m16.8s",
+   "x-ratelimit-reset-tokens": "10.522s"
+  }
+ }
+}

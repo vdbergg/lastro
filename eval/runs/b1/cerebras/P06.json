@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "P06",
+ "recordedAt": "2026-12-01T10:30:09.570Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"not-covered\",\n  \"answer\": \"Não há informação nos documentos disponíveis sobre qual câmbio é utilizado na conversão para dólar. Como a base não contém essa regra, a consulta deve ser encaminhada a um responsável humano.\",\n  \"citations\": [\n    {\n      \"document\": \"taxas-v1\",\n      \"item\": \"2.2\"\n    }\n  ],\n  \"routed_to_human\": true\n}",
+  "latencyMs": 495,
+  "usage": {
+   "prompt": 1070,
+   "completion": 265
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2387",
+   "x-ratelimit-remaining-requests-hour": "140",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "977437",
+   "x-ratelimit-remaining-tokens-hour": "2982681",
+   "x-ratelimit-remaining-tokens-minute": "12681"
+  }
+ }
+}

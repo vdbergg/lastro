@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P16",
+ "recordedAt": "2026-12-01T10:38:02.696Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"yes\",\"answer\":\"Sim, o pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição, conforme o regulamento vigente.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":false}",
+  "latencyMs": 827,
+  "usage": {
+   "prompt": 1082,
+   "completion": 262
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "973",
+   "x-ratelimit-remaining-tokens": "11",
+   "x-ratelimit-reset-requests": "38m52.8s",
+   "x-ratelimit-reset-tokens": "59.917s"
+  }
+ }
+}

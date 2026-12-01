@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "Q04",
+ "recordedAt": "2026-12-01T10:26:55.066Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"yes\",\n  \"answer\": \"A taxa fixa de aquisição é de US$ 10 por operação, conforme a tabela de taxas.\",\n  \"citations\": [\n    {\n      \"document\": \"taxas-v1\",\n      \"item\": \"2.1\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 442,
+  "usage": {
+   "prompt": 1067,
+   "completion": 314
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2396",
+   "x-ratelimit-remaining-requests-hour": "147",
+   "x-ratelimit-remaining-requests-minute": "1",
+   "x-ratelimit-remaining-tokens-day": "980459",
+   "x-ratelimit-remaining-tokens-hour": "2979862",
+   "x-ratelimit-remaining-tokens-minute": "10459"
+  }
+ }
+}

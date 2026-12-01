@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P20",
+ "recordedAt": "2026-12-01T10:39:08.496Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos vigentes sobre o prazo de liquidação em dias úteis após o pedido de resgate.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":true}",
+  "latencyMs": 1447,
+  "usage": {
+   "prompt": 1087,
+   "completion": 398
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "969",
+   "x-ratelimit-remaining-tokens": "5258",
+   "x-ratelimit-reset-requests": "44m38.4s",
+   "x-ratelimit-reset-tokens": "20.565s"
+  }
+ }
+}

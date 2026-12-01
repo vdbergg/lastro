@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "P02",
+ "recordedAt": "2026-12-01T10:33:29.849Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"no\",\n  \"answer\": \"Não, pois na data de referência (30/09/2026), o regulamento aplicável é a versão 1.0, que estabelece que o pedido de resgate pode ser apresentado a partir de 60 dias corridos após a aquisição.\",\n  \"citations\": [\n    {\n      \"document\": \"regulamento-v1\",\n      \"item\": \"7.2\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 1069,
+  "usage": {
+   "prompt": 1077,
+   "completion": 122
+  },
+  "limits": {}
+ }
+}

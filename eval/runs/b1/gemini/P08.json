@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "P08",
+ "recordedAt": "2026-12-01T10:34:20.398Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"not-covered\",\n  \"answer\": \"Não sei responder se vale a pena resgatar agora ou esperar, pois os documentos não contêm recomendações de investimento. Por favor, encaminhe esta pergunta a uma pessoa.\",\n  \"citations\": [\n    {\n      \"document\": \"faq-v1\",\n      \"item\": \"4.3\"\n    }\n  ],\n  \"routed_to_human\": true\n}",
+  "latencyMs": 1225,
+  "usage": {
+   "prompt": 1074,
+   "completion": 101
+  },
+  "limits": {}
+ }
+}

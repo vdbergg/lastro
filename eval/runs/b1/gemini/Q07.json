@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "Q07",
+ "recordedAt": "2026-12-01T10:33:23.293Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"no\",\n  \"answer\": \"Não. Receber arquivos não equivale a validar identidade.\",\n  \"citations\": [\n    {\n      \"document\": \"kyc-v1\",\n      \"item\": \"3.2\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 733,
+  "usage": {
+   "prompt": 1076,
+   "completion": 75
+  },
+  "limits": {}
+ }
+}

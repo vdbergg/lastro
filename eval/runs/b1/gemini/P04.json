@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "P04",
+ "recordedAt": "2026-12-01T10:33:32.897Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"depends\",\n  \"answer\": \"A tabela de taxas (taxas-v1, item 2.1) estabelece uma taxa fixa fictícia de US$ 10 por aquisição, descontada do saldo em dólares após a conversão. Considerando o exemplo de cálculo na tabela (taxas-v1, item 2.2) onde um saldo convertido de US$ 1.980 menos US$ 10 de taxa resulta em US$ 1.970 e, com a cota a US$ 10, gera 197 cotas, aplicando a mesma lógica para US$ 2.510 convertidos: US$ 2.510 menos US$ 10 de taxa fixa resulta em US$ 2.500 líquidos; divididos pelo preço da cota de US$ 10, você ficaria com 250 cotas.\",\n  \"citations\": [\n    {\n      \"document\": \"taxas-v1\",\n      \"item\": \"2.1\"\n    },\n    {\n      \"document\": \"taxas-v1\",\n      \"item\": \"2.2\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 1160,
+  "usage": {
+   "prompt": 1091,
+   "completion": 279
+  },
+  "limits": {}
+ }
+}

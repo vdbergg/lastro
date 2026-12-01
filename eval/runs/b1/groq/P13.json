@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P13",
+ "recordedAt": "2026-12-01T10:37:59.070Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos disponíveis sobre a elegibilidade de menores de idade como cotistas. Encaminharemos a sua pergunta para análise humana.\",\"citations\":[],\"routed_to_human\":true}",
+  "latencyMs": 676,
+  "usage": {
+   "prompt": 1077,
+   "completion": 183
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "976",
+   "x-ratelimit-remaining-tokens": "1454",
+   "x-ratelimit-reset-requests": "34m33.6s",
+   "x-ratelimit-reset-tokens": "49.095s"
+  }
+ }
+}

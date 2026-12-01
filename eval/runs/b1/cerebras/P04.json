@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "P04",
+ "recordedAt": "2026-12-01T10:29:44.398Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"yes\",\n  \"answer\": \"Após aplicar a taxa fixa de US$ 10 (conforme taxa‑v1 item 2.1) ao saldo convertido de US$ 2.510, restam US$ 2.500. Dividindo esse valor pelo preço da cota de US$ 10 (exemplo da taxa‑v1 item 2.2), o investidor fica com 250 cotas.\",\n  \"citations\": [\n    {\"document\": \"taxas-v1\", \"item\": \"2.1\"},\n    {\"document\": \"taxas-v1\", \"item\": \"2.2\"}\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 526,
+  "usage": {
+   "prompt": 1086,
+   "completion": 372
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2388",
+   "x-ratelimit-remaining-requests-hour": "141",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "978065",
+   "x-ratelimit-remaining-tokens-hour": "2982676",
+   "x-ratelimit-remaining-tokens-minute": "12676"
+  }
+ }
+}

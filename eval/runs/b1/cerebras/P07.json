@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "P07",
+ "recordedAt": "2026-12-01T10:30:22.227Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"not-covered\",\n  \"answer\": \"O regulamento vigente (versão 2.0) indica que o pedido de resgate pode ser feito a partir de 30 dias corridos após a aquisição, mas não define o prazo de liquidação. Como o tempo de efetivação do resgate não está especificado, não é possível afirmar que o dinheiro estará disponível no dia seguinte ao pedido. Recomendo que a sua solicitação seja analisada por um especialista para esclarecer o prazo de disponibilidade dos recursos.\",\n  \"citations\": [\n    {\n      \"document\": \"regulamento-v2\",\n      \"item\": \"7.2\"\n    }\n  ],\n  \"routed_to_human\": true\n}",
+  "latencyMs": 654,
+  "usage": {
+   "prompt": 1078,
+   "completion": 559
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2386",
+   "x-ratelimit-remaining-requests-hour": "139",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "977257",
+   "x-ratelimit-remaining-tokens-hour": "2982674",
+   "x-ratelimit-remaining-tokens-minute": "12674"
+  }
+ }
+}

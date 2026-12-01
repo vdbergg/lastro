@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "Q06",
+ "recordedAt": "2026-12-01T10:33:22.559Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"yes\",\n  \"answer\": \"O conjunto de teste contém ficha cadastral, comprovante de endereço simulado e declaração de origem dos recursos. Todos devem ser inventados e identificados como FICTÍCIO.\",\n  \"citations\": [\n    {\n      \"document\": \"kyc-v1\",\n      \"item\": \"3.1\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 833,
+  "usage": {
+   "prompt": 1068,
+   "completion": 101
+  },
+  "limits": {}
+ }
+}

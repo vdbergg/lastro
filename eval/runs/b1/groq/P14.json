@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P14",
+ "recordedAt": "2026-12-01T10:38:00.038Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos disponíveis sobre a obrigação de pagar imposto sobre o lucro ao resgatar. Recomendo que a questão seja encaminhada a um especialista para orientação adequada.\",\"citations\":[{\"document\":\"faq-v1\",\"item\":\"4.3\"}],\"routed_to_human\":true}",
+  "latencyMs": 967,
+  "usage": {
+   "prompt": 1080,
+   "completion": 253
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "975",
+   "x-ratelimit-remaining-tokens": "1474",
+   "x-ratelimit-reset-requests": "36m0s",
+   "x-ratelimit-reset-tokens": "48.945s"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "Q06",
+ "recordedAt": "2026-12-01T10:27:38.821Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"yes\",\n  \"answer\": \"Os documentos que entram nos testes são: ficha cadastral, comprovante de endereço simulado e declaração de origem dos recursos, todos inventados e identificados como FICTÍCIO.\",\n  \"citations\": [\n    {\n      \"document\": \"kyc-v1\",\n      \"item\": \"3.1\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 539,
+  "usage": {
+   "prompt": 1066,
+   "completion": 279
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2395",
+   "x-ratelimit-remaining-requests-hour": "146",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "980323",
+   "x-ratelimit-remaining-tokens-hour": "2982684",
+   "x-ratelimit-remaining-tokens-minute": "12684"
+  }
+ }
+}

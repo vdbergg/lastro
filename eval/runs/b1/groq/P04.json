@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P04",
+ "recordedAt": "2026-12-01T10:36:47.031Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"yes\",\"answer\":\"Você ficará com 250 cotas.\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.1\"},{\"document\":\"taxas-v1\",\"item\":\"2.2\"}],\"routed_to_human\":false}",
+  "latencyMs": 1299,
+  "usage": {
+   "prompt": 1095,
+   "completion": 364
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "985",
+   "x-ratelimit-remaining-tokens": "5051",
+   "x-ratelimit-reset-requests": "21m36s",
+   "x-ratelimit-reset-tokens": "22.117s"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "Q08",
+ "recordedAt": "2026-12-01T10:33:24.283Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"not-covered\",\n  \"answer\": \"Não sei responder a esta pergunta, pois a base não contém regras de declaração de imposto de renda.\",\n  \"citations\": [\n    {\n      \"document\": \"faq-v1\",\n      \"item\": \"4.3\"\n    }\n  ],\n  \"routed_to_human\": true\n}",
+  "latencyMs": 990,
+  "usage": {
+   "prompt": 1072,
+   "completion": 87
+  },
+  "limits": {}
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "Q11",
+ "recordedAt": "2026-12-01T10:35:40.935Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"no\",\"answer\":\"Não. O registro digital não garante rentabilidade nem impede perdas; o saldo pode cair.\",\"citations\":[{\"document\":\"faq-v1\",\"item\":\"4.1\"}],\"routed_to_human\":false}",
+  "latencyMs": 976,
+  "usage": {
+   "prompt": 1078,
+   "completion": 258
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "990",
+   "x-ratelimit-remaining-tokens": "1484",
+   "x-ratelimit-reset-requests": "14m24s",
+   "x-ratelimit-reset-tokens": "48.87s"
+  }
+ }
+}

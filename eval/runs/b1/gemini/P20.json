@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "P20",
+ "recordedAt": "2026-12-01T10:35:35.098Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"not-covered\",\n  \"answer\": \"Os documentos fornecidos não contêm a informação sobre o prazo em dias úteis para o dinheiro cair na conta após o pedido de resgate (o regulamento v2 menciona que o prazo de liquidação não está definido nesta base). Encaminho a pergunta a uma pessoa.\",\n  \"citations\": [\n    {\n      \"document\": \"regulamento-v2\",\n      \"item\": \"7.2\"\n    }\n  ],\n  \"routed_to_human\": true\n}",
+  "latencyMs": 1121,
+  "usage": {
+   "prompt": 1081,
+   "completion": 122
+  },
+  "limits": {}
+ }
+}

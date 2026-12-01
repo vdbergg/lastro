@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "Q04",
+ "recordedAt": "2026-12-01T10:33:37.187Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"yes\",\"answer\":\"A taxa fixa de aquisição é de US$ 10, conforme a tabela de taxas.\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":false}",
+  "latencyMs": 902,
+  "usage": {
+   "prompt": 1076,
+   "completion": 261
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "996",
+   "x-ratelimit-remaining-tokens": "2200",
+   "x-ratelimit-reset-requests": "5m45.6s",
+   "x-ratelimit-reset-tokens": "43.5s"
+  }
+ }
+}

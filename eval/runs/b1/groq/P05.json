@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P05",
+ "recordedAt": "2026-12-01T10:36:48.351Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"no\",\"answer\":\"Existe uma taxa fixa de US$ 10 por aquisição, conforme a Tabela de Taxas (item 2.1). Não há nenhuma taxa de US$ 10 para retirada prevista nos documentos vigentes; o regulamento não define taxa de liquidação. Portanto, apenas a taxa de compra existe.\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":false}",
+  "latencyMs": 1317,
+  "usage": {
+   "prompt": 1085,
+   "completion": 441
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "984",
+   "x-ratelimit-remaining-tokens": "4504",
+   "x-ratelimit-reset-requests": "23m2.4s",
+   "x-ratelimit-reset-tokens": "26.22s"
+  }
+ }
+}

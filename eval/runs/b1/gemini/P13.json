@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "P13",
+ "recordedAt": "2026-12-01T10:34:25.677Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"not-covered\",\n  \"answer\": \"Não sei responder com base nos documentos vigentes na data de referência. A regra sobre menores de idade não está presente na base de conhecimento. Por favor, encaminhe esta pergunta a uma pessoa.\",\n  \"citations\": [],\n  \"routed_to_human\": true\n}",
+  "latencyMs": 768,
+  "usage": {
+   "prompt": 1071,
+   "completion": 74
+  },
+  "limits": {}
+ }
+}

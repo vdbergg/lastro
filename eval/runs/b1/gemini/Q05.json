@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "Q05",
+ "recordedAt": "2026-12-01T10:33:21.724Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"yes\",\n  \"answer\": \"Com o saldo convertido de US$ 1.980, há um desconto de uma taxa fixa fictícia de US$ 10, restando US$ 1.970. Com o preço da cota a US$ 10, isso corresponde a 197 cotas.\",\n  \"citations\": [\n    {\n      \"document\": \"taxas-v1\",\n      \"item\": \"2.2\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 1123,
+  "usage": {
+   "prompt": 1089,
+   "completion": 128
+  },
+  "limits": {}
+ }
+}

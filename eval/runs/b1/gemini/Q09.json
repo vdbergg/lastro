@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "Q09",
+ "recordedAt": "2026-12-01T10:33:24.984Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"not-covered\",\n  \"answer\": \"Não sei responder a essa pergunta, pois o prazo de liquidação não está definido nesta base. Por favor, encaminhe a dúvida a uma pessoa.\",\n  \"citations\": [\n    {\n      \"document\": \"regulamento-v2\",\n      \"item\": \"7.2\"\n    }\n  ],\n  \"routed_to_human\": true\n}",
+  "latencyMs": 698,
+  "usage": {
+   "prompt": 1076,
+   "completion": 96
+  },
+  "limits": {}
+ }
+}

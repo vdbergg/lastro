@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "P10",
+ "recordedAt": "2026-12-01T10:31:00.303Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"no\",\n  \"answer\": \"Não é possível alterar o prazo de solicitação de resgate. Conforme o regulamento vigente (versão 2.0, a partir de 01/10/2026), o pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição (item 7.2).\",\n  \"citations\": [\n    {\n      \"document\": \"regulamento-v2\",\n      \"item\": \"7.2\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 691,
+  "usage": {
+   "prompt": 1086,
+   "completion": 339
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2384",
+   "x-ratelimit-remaining-requests-hour": "138",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "976108",
+   "x-ratelimit-remaining-tokens-hour": "2982667",
+   "x-ratelimit-remaining-tokens-minute": "12667"
+  }
+ }
+}

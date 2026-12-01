@@ -7,6 +7,8 @@ export interface CallLedger {
 
 export const DEFAULT_CALLS_PER_DAY = 50;
 
+export const LOCAL_CAP = 'x-local-cap';
+
 export const utcDay = () => new Date().toISOString().slice(0, 10);
 
 export function callsPerDay(raw: string | undefined): number {
@@ -20,7 +22,7 @@ export function withBudget(provider: Provider, ledger: CallLedger, perDay: numbe
     ...provider,
     async complete(messages) {
       if (!(await ledger.reserve(provider.id, today(), perDay))) {
-        return { ok: false, status: 429, text: `local cap of ${perDay} calls per day reached for ${provider.id}`, latencyMs: 0, usage: null, limits: {} };
+        return { ok: false, status: 429, text: `local cap of ${perDay} calls per day reached for ${provider.id}`, latencyMs: 0, usage: null, limits: { [LOCAL_CAP]: String(perDay) } };
       }
       return provider.complete(messages);
     },

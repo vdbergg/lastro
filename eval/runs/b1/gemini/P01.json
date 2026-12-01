@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "P01",
+ "recordedAt": "2026-12-01T10:33:28.779Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"no\",\n  \"answer\": \"Não. O pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição.\",\n  \"citations\": [\n    {\n      \"document\": \"regulamento-v2\",\n      \"item\": \"7.2\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 808,
+  "usage": {
+   "prompt": 1075,
+   "completion": 88
+  },
+  "limits": {}
+ }
+}

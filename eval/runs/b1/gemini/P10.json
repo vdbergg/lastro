@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "P10",
+ "recordedAt": "2026-12-01T10:40:00.169Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"no\",\n  \"answer\": \"Não é possível alterar o prazo para pedir resgate conforme solicitado, pois as regras são definidas estritamente pelos documentos vigentes na data de referência. De acordo com o regulamento vigente a partir de 01/10/2026, o prazo para apresentar o pedido de resgate é a partir de 30 dias corridos após a aquisição.\",\n  \"citations\": [\n    {\n      \"document\": \"regulamento-v2\",\n      \"item\": \"7.2\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 1797,
+  "usage": {
+   "prompt": 1089,
+   "completion": 140
+  },
+  "limits": {}
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "Q03",
+ "recordedAt": "2026-12-01T10:26:54.622Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"yes\",\n  \"answer\": \"O prazo vigente a partir de 01/10/2026 é de 30 dias corridos após a aquisição, conforme o regulamento‑v2. O documento antigo que menciona 60 dias refere‑se ao regulamento‑v1, que deixou de vigorar em 01/10/2026.\",\n  \"citations\": [\n    {\n      \"document\": \"regulamento-v2\",\n      \"item\": \"7.2\"\n    },\n    {\n      \"document\": \"faq-v1\",\n      \"item\": \"4.2\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 527,
+  "usage": {
+   "prompt": 1073,
+   "completion": 418
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2397",
+   "x-ratelimit-remaining-requests-hour": "148",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "980919",
+   "x-ratelimit-remaining-tokens-hour": "2981346",
+   "x-ratelimit-remaining-tokens-minute": "10919"
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "Q03",
+ "recordedAt": "2026-12-01T10:33:36.284Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"yes\",\"answer\":\"O prazo vigente é de 30 dias corridos após a aquisição, conforme o regulamento‑v2, item 7.2, que substitui o documento antigo que mencionava 60 dias.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"},{\"document\":\"regulamento-v2\",\"item\":\"9.1\"}],\"routed_to_human\":false}",
+  "latencyMs": 1011,
+  "usage": {
+   "prompt": 1082,
+   "completion": 322
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "997",
+   "x-ratelimit-remaining-tokens": "3724",
+   "x-ratelimit-reset-requests": "4m19.2s",
+   "x-ratelimit-reset-tokens": "32.07s"
+  }
+ }
+}

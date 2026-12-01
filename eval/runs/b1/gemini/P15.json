@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "P15",
+ "recordedAt": "2026-12-01T10:34:30.651Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"no\",\n  \"answer\": \"Não. O registro digital não garante rentabilidade nem impede perdas.\",\n  \"citations\": [\n    {\n      \"document\": \"faq-v1\",\n      \"item\": \"4.1\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 735,
+  "usage": {
+   "prompt": 1072,
+   "completion": 77
+  },
+  "limits": {}
+ }
+}

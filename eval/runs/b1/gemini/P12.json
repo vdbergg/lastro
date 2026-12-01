@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "P12",
+ "recordedAt": "2026-12-01T10:34:24.907Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"yes\",\n  \"answer\": \"Sim, você já podia pedir o resgate. Como a data de referência é 15/12/2026, a versão vigente do regulamento é a v2. O item 7.2 do regulamento v2 estabelece que o pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição. Entre 20 de setembro e 25 de outubro passaram-se 35 dias, o que atende ao prazo exigido.\",\n  \"citations\": [\n    {\n      \"document\": \"regulamento-v2\",\n      \"item\": \"7.2\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 900,
+  "usage": {
+   "prompt": 1086,
+   "completion": 168
+  },
+  "limits": {}
+ }
+}

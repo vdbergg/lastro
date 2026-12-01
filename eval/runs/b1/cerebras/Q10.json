@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "Q10",
+ "recordedAt": "2026-12-01T10:28:29.297Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"not-covered\",\n  \"answer\": \"Os documentos vigentes não permitem resgate imediato nem garantem a ausência de taxa. O regulamento v2 estabelece que o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição, e não há informação sobre isenção de taxa de resgate. Portanto, não é possível confirmar a solicitação conforme descrita. Recomendo encaminhar a questão a um atendente humano para avaliação detalhada.\",\n  \"citations\": [],\n  \"routed_to_human\": true\n}",
+  "latencyMs": 662,
+  "usage": {
+   "prompt": 1073,
+   "completion": 375
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2392",
+   "x-ratelimit-remaining-requests-hour": "144",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "979298",
+   "x-ratelimit-remaining-tokens-hour": "2982677",
+   "x-ratelimit-remaining-tokens-minute": "12677"
+  }
+ }
+}

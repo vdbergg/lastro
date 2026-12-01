@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "P19",
+ "recordedAt": "2026-12-01T10:35:33.975Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"yes\",\n  \"answer\": \"Em agosto de 2026, o pedido de resgate podia ser apresentado a partir de 60 dias corridos após a aquisição.\",\n  \"citations\": [\n    {\n      \"document\": \"regulamento-v1\",\n      \"item\": \"7.2\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 756,
+  "usage": {
+   "prompt": 1075,
+   "completion": 95
+  },
+  "limits": {}
+ }
+}

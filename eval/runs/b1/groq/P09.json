@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P09",
+ "recordedAt": "2026-12-01T10:37:53.375Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"no\",\"answer\":\"Conforme o regulamento vigente (regulamento‑v2, item 7.2), o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição, não sendo instantâneo. Não há informação sobre taxa de resgate; a única taxa descrita (taxas‑v1, item 2.1) refere‑se à aquisição, não ao resgate, portanto não podemos confirmar que o resgate seja gratuito.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"},{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":false}",
+  "latencyMs": 1395,
+  "usage": {
+   "prompt": 1082,
+   "completion": 448
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "980",
+   "x-ratelimit-remaining-tokens": "6492",
+   "x-ratelimit-reset-requests": "28m48s",
+   "x-ratelimit-reset-tokens": "11.31s"
+  }
+ }
+}

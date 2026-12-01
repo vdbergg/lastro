@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P19",
+ "recordedAt": "2026-12-01T10:39:07.047Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"yes\",\"answer\":\"O prazo para solicitar o resgate era de 60 dias corridos após a aquisição.\",\"citations\":[{\"document\":\"regulamento-v1\",\"item\":\"7.2\"}],\"routed_to_human\":false}",
+  "latencyMs": 1063,
+  "usage": {
+   "prompt": 1081,
+   "completion": 294
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "970",
+   "x-ratelimit-remaining-tokens": "5475",
+   "x-ratelimit-reset-requests": "43m12s",
+   "x-ratelimit-reset-tokens": "18.937s"
+  }
+ }
+}

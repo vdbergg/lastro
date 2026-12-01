@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "P08",
+ "recordedAt": "2026-12-01T10:30:34.898Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"not-covered\",\n  \"answer\": \"Não há nas regras informações que permitam avaliar se é vantajoso resgatar agora ou esperar. A base de documentos não contém diretrizes para esse tipo de decisão, portanto a consulta deve ser encaminhada a um especialista humano.\",\n  \"citations\": [\n    {\n      \"document\": \"faq-v1\",\n      \"item\": \"4.3\"\n    }\n  ],\n  \"routed_to_human\": true\n}",
+  "latencyMs": 669,
+  "usage": {
+   "prompt": 1071,
+   "completion": 320
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2385",
+   "x-ratelimit-remaining-requests-hour": "139",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "976801",
+   "x-ratelimit-remaining-tokens-hour": "2982681",
+   "x-ratelimit-remaining-tokens-minute": "12681"
+  }
+ }
+}

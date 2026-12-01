@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "Q12",
+ "recordedAt": "2026-12-01T10:35:41.645Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"not-covered\",\"answer\":\"Não há informação disponível sobre a idade mínima para participar nos documentos fornecidos. Encaminhe a consulta a um responsável humano.\",\"citations\":[],\"routed_to_human\":true}",
+  "latencyMs": 708,
+  "usage": {
+   "prompt": 1075,
+   "completion": 179
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "989",
+   "x-ratelimit-remaining-tokens": "342",
+   "x-ratelimit-reset-requests": "15m50.4s",
+   "x-ratelimit-reset-tokens": "57.435s"
+  }
+ }
+}

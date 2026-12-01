@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "Q11",
+ "recordedAt": "2026-12-01T10:33:26.938Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"no\",\n  \"answer\": \"Não. O saldo pode cair, pois o registro digital não garante rentabilidade nem impede perdas.\",\n  \"citations\": [\n    {\n      \"document\": \"faq-v1\",\n      \"item\": \"4.1\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 1171,
+  "usage": {
+   "prompt": 1072,
+   "completion": 83
+  },
+  "limits": {}
+ }
+}

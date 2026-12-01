@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "P13",
+ "recordedAt": "2026-12-01T10:31:38.210Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"not-covered\",\n  \"answer\": \"Não há informação nos documentos vigentes que trate da elegibilidade de menores de idade como cotistas. Recomendo encaminhar a pergunta a um responsável para análise.\",\n  \"citations\": [],\n  \"routed_to_human\": true\n}",
+  "latencyMs": 472,
+  "usage": {
+   "prompt": 1068,
+   "completion": 233
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2382",
+   "x-ratelimit-remaining-requests-hour": "136",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "974720",
+   "x-ratelimit-remaining-tokens-hour": "2982685",
+   "x-ratelimit-remaining-tokens-minute": "12685"
+  }
+ }
+}

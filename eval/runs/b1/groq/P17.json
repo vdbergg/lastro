@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P17",
+ "recordedAt": "2026-12-01T10:39:03.928Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"no\",\"answer\":\"Não, a ficha cadastral sozinha não basta; são necessários também o comprovante de endereço e a declaração de origem dos recursos, conforme a política de documentos de teste.\",\"citations\":[{\"document\":\"kyc-v1\",\"item\":\"3.1\"},{\"document\":\"kyc-v1\",\"item\":\"3.2\"}],\"routed_to_human\":false}",
+  "latencyMs": 1183,
+  "usage": {
+   "prompt": 1080,
+   "completion": 325
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "972",
+   "x-ratelimit-remaining-tokens": "6472",
+   "x-ratelimit-reset-requests": "40m19.2s",
+   "x-ratelimit-reset-tokens": "11.46s"
+  }
+ }
+}

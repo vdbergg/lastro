@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "P02",
+ "recordedAt": "2026-12-01T10:29:19.364Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"no\",\n  \"answer\": \"Não. De acordo com o regulamento vigente (versão 1.0), o pedido de resgate só pode ser apresentado a partir de 60 dias corridos após a aquisição.\",\n  \"citations\": [\n    {\n      \"document\": \"regulamento-v1\",\n      \"item\": \"7.2\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 503,
+  "usage": {
+   "prompt": 1074,
+   "completion": 345
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2389",
+   "x-ratelimit-remaining-requests-hour": "142",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "978504",
+   "x-ratelimit-remaining-tokens-hour": "2982682",
+   "x-ratelimit-remaining-tokens-minute": "12682"
+  }
+ }
+}

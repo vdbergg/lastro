@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "P05",
+ "recordedAt": "2026-12-01T10:29:57.074Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"depends\",\n  \"answer\": \"Existe uma taxa fixa de US$ 10 por aquisição, conforme a Tabela de Taxas (taxas-v1, item 2.1). Não há nenhuma taxa de retirada especificada no Regulamento vigente (regulamento-v2, item 7.2), que afirma que o prazo de liquidação não está definido e não menciona cobrança adicional.\",\n  \"citations\": [\n    {\"document\": \"taxas-v1\", \"item\": \"2.1\"},\n    {\"document\": \"regulamento-v2\", \"item\": \"7.2\"}\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 673,
+  "usage": {
+   "prompt": 1076,
+   "completion": 435
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2387",
+   "x-ratelimit-remaining-requests-hour": "140",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "977773",
+   "x-ratelimit-remaining-tokens-hour": "2982680",
+   "x-ratelimit-remaining-tokens-minute": "12680"
+  }
+ }
+}

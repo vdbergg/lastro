@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P03",
+ "recordedAt": "2026-12-01T10:36:45.730Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"yes\",\"answer\":\"Sim, pode solicitar o resgate, pois o pedido pode ser apresentado a partir de 30 dias corridos após a aquisição.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":false}",
+  "latencyMs": 1446,
+  "usage": {
+   "prompt": 1083,
+   "completion": 261
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "986",
+   "x-ratelimit-remaining-tokens": "5191",
+   "x-ratelimit-reset-requests": "20m9.6s",
+   "x-ratelimit-reset-tokens": "21.067s"
+  }
+ }
+}

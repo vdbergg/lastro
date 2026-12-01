@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "P05",
+ "recordedAt": "2026-12-01T10:34:17.278Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"not-covered\",\n  \"answer\": \"Não sei responder com base nos documentos vigentes. A regra sobre o valor cobrado para retirar não está presente na base. Por favor, encaminhe esta pergunta a uma pessoa.\",\n  \"citations\": [],\n  \"routed_to_human\": true\n}",
+  "latencyMs": 1048,
+  "usage": {
+   "prompt": 1081,
+   "completion": 71
+  },
+  "limits": {}
+ }
+}

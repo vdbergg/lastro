@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "Q05",
+ "recordedAt": "2026-12-01T10:26:55.481Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"yes\",\n  \"answer\": \"Você poderá adquirir 197 cotas.\",\n  \"citations\": [\n    {\n      \"document\": \"taxas-v1\",\n      \"item\": \"2.2\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 413,
+  "usage": {
+   "prompt": 1084,
+   "completion": 238
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2395",
+   "x-ratelimit-remaining-requests-hour": "146",
+   "x-ratelimit-remaining-requests-minute": "0",
+   "x-ratelimit-remaining-tokens-day": "980116",
+   "x-ratelimit-remaining-tokens-hour": "2980138",
+   "x-ratelimit-remaining-tokens-minute": "11093"
+  }
+ }
+}

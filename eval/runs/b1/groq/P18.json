@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P18",
+ "recordedAt": "2026-12-01T10:39:05.983Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"depends\",\"answer\":\"Se houver divergência entre as informações dos documentos, será necessária uma revisão humana antes de prosseguir.\",\"citations\":[{\"document\":\"kyc-v1\",\"item\":\"3.2\"}],\"routed_to_human\":false}",
+  "latencyMs": 2053,
+  "usage": {
+   "prompt": 1080,
+   "completion": 596
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "971",
+   "x-ratelimit-remaining-tokens": "5852",
+   "x-ratelimit-reset-requests": "41m45.6s",
+   "x-ratelimit-reset-tokens": "16.11s"
+  }
+ }
+}

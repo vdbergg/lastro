@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "P06",
+ "recordedAt": "2026-12-01T10:34:18.201Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"not-covered\",\n  \"answer\": \"A regra não está presente nos documentos vigentes na data de referência. Esta base não define câmbio, spread ou tributos reais. Encaminhe a pergunta a uma pessoa.\",\n  \"citations\": [\n    {\n      \"document\": \"taxas-v1\",\n      \"item\": \"2.1\"\n    }\n  ],\n  \"routed_to_human\": true\n}",
+  "latencyMs": 922,
+  "usage": {
+   "prompt": 1076,
+   "completion": 103
+  },
+  "limits": {}
+ }
+}

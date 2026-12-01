@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "Q06",
+ "recordedAt": "2026-12-01T10:33:39.866Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"yes\",\"answer\":\"Os documentos de teste são: ficha cadastral, comprovante de endereço simulado e declaração de origem dos recursos, todos inventados e identificados como FICTÍCIO.\",\"citations\":[{\"document\":\"kyc-v1\",\"item\":\"3.1\"}],\"routed_to_human\":false}",
+  "latencyMs": 1092,
+  "usage": {
+   "prompt": 1075,
+   "completion": 299
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "994",
+   "x-ratelimit-remaining-tokens": "80",
+   "x-ratelimit-reset-requests": "8m38.4s",
+   "x-ratelimit-reset-tokens": "59.4s"
+  }
+ }
+}

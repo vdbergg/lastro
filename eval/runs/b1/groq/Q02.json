@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "Q02",
+ "recordedAt": "2026-12-01T10:33:35.272Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"yes\",\"answer\":\"O prazo mínimo para solicitar o resgate é de 60 dias corridos após a aquisição.\",\"citations\":[{\"document\":\"regulamento-v1\",\"item\":\"7.2\"}],\"routed_to_human\":false}",
+  "latencyMs": 994,
+  "usage": {
+   "prompt": 1077,
+   "completion": 327
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "998",
+   "x-ratelimit-remaining-tokens": "5001",
+   "x-ratelimit-reset-requests": "2m52.8s",
+   "x-ratelimit-reset-tokens": "22.492s"
+  }
+ }
+}

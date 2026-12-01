@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "Q05",
+ "recordedAt": "2026-12-01T10:33:38.774Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"yes\",\"answer\":\"Com US$ 1.980, após a taxa fixa de US$ 10 restam US$ 1.970, o que permite comprar 197 cotas ao preço de US$ 10 cada.\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.2\"}],\"routed_to_human\":false}",
+  "latencyMs": 1582,
+  "usage": {
+   "prompt": 1093,
+   "completion": 618
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "995",
+   "x-ratelimit-remaining-tokens": "1224",
+   "x-ratelimit-reset-requests": "7m12s",
+   "x-ratelimit-reset-tokens": "50.82s"
+  }
+ }
+}

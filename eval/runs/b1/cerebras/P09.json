@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "P09",
+ "recordedAt": "2026-12-01T10:30:47.609Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"not-covered\",\n  \"answer\": \"Os documentos vigentes não afirmam que o resgate é instantâneo nem que não há taxa associada ao resgate. O regulamento v2 indica que o prazo de liquidação não está definido, e a tabela de taxas menciona apenas taxa fixa por aquisição, sem referência a taxa de resgate. Portanto, não podemos confirmar que o resgate seja imediato e sem custos.\",\n  \"citations\": [\n    {\"document\": \"regulamento-v2\", \"item\": \"7.2\"},\n    {\"document\": \"taxas-v1\", \"item\": \"2.1\"}\n  ],\n  \"routed_to_human\": true\n}",
+  "latencyMs": 708,
+  "usage": {
+   "prompt": 1073,
+   "completion": 551
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2385",
+   "x-ratelimit-remaining-requests-hour": "138",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "976575",
+   "x-ratelimit-remaining-tokens-hour": "2982672",
+   "x-ratelimit-remaining-tokens-minute": "12672"
+  }
+ }
+}

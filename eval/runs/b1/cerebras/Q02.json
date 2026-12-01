@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "Q02",
+ "recordedAt": "2026-12-01T10:26:54.091Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"yes\",\n  \"answer\": \"O prazo mínimo para solicitar o resgate é de 60 dias corridos após a aquisição.\",\n  \"citations\": [\n    {\n      \"document\": \"regulamento-v1\",\n      \"item\": \"7.2\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 423,
+  "usage": {
+   "prompt": 1068,
+   "completion": 264
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2398",
+   "x-ratelimit-remaining-requests-hour": "149",
+   "x-ratelimit-remaining-requests-minute": "3",
+   "x-ratelimit-remaining-tokens-day": "981231",
+   "x-ratelimit-remaining-tokens-hour": "2982682",
+   "x-ratelimit-remaining-tokens-minute": "11231"
+  }
+ }
+}

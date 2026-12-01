@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "Q09",
+ "recordedAt": "2026-12-01T10:28:16.627Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"not-covered\",\n  \"answer\": \"Não há informação nos documentos vigentes sobre o prazo em horas para o recebimento do dinheiro após o pedido de resgate. O regulamento v2 indica que o prazo de liquidação não está definido.\",\n  \"citations\": [\n    {\n      \"document\": \"regulamento-v2\",\n      \"item\": \"7.2\"\n    }\n  ],\n  \"routed_to_human\": true\n}",
+  "latencyMs": 601,
+  "usage": {
+   "prompt": 1074,
+   "completion": 352
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2393",
+   "x-ratelimit-remaining-requests-hour": "144",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "979563",
+   "x-ratelimit-remaining-tokens-hour": "2982678",
+   "x-ratelimit-remaining-tokens-minute": "12678"
+  }
+ }
+}

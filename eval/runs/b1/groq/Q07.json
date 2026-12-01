@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "Q07",
+ "recordedAt": "2026-12-01T10:35:36.243Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"no\",\"answer\":\"Os documentos recebidos não confirmam a validação da identidade; a política KYC indica que o recebimento de arquivos não equivale à validação da identidade.\",\"citations\":[{\"document\":\"kyc-v1\",\"item\":\"3.2\"}],\"routed_to_human\":false}",
+  "latencyMs": 1140,
+  "usage": {
+   "prompt": 1081,
+   "completion": 368
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "994",
+   "x-ratelimit-remaining-tokens": "6658",
+   "x-ratelimit-reset-requests": "8m38.4s",
+   "x-ratelimit-reset-tokens": "10.065s"
+  }
+ }
+}

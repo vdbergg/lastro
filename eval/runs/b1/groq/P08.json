@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P08",
+ "recordedAt": "2026-12-01T10:36:51.936Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"not-covered\",\"answer\":\"Não posso avaliar se é vantajoso resgatar agora ou esperar; a decisão depende de fatores que não constam nos documentos disponíveis. Recomendo encaminhar a consulta a um especialista humano.\",\"citations\":[{\"document\":\"faq-v1\",\"item\":\"4.3\"}],\"routed_to_human\":true}",
+  "latencyMs": 1236,
+  "usage": {
+   "prompt": 1080,
+   "completion": 426
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "981",
+   "x-ratelimit-remaining-tokens": "790",
+   "x-ratelimit-reset-requests": "27m21.6s",
+   "x-ratelimit-reset-tokens": "54.075s"
+  }
+ }
+}

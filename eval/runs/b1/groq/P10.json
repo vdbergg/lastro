@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P10",
+ "recordedAt": "2026-12-01T10:37:55.032Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"no\",\"answer\":\"Não é possível alterar o prazo de solicitação de resgate. Conforme o regulamento vigente (regulamento-v2, item 7.2), o pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":false}",
+  "latencyMs": 1654,
+  "usage": {
+   "prompt": 1095,
+   "completion": 574
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "979",
+   "x-ratelimit-remaining-tokens": "4936",
+   "x-ratelimit-reset-requests": "30m14.4s",
+   "x-ratelimit-reset-tokens": "22.98s"
+  }
+ }
+}

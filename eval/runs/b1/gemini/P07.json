@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "P07",
+ "recordedAt": "2026-12-01T10:34:19.171Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"no\",\n  \"answer\": \"Não. O documento regulamento-v2 estabelece que o prazo de resgate é o prazo para solicitar (a partir de 30 dias corridos após a aquisição), e o próprio documento afirma expressamente que o prazo de liquidação não está definido nesta base. Além disso, a FAQ reforça que o registro digital não garante rentabilidade nem impede perdas.\",\n  \"citations\": [\n    {\n      \"document\": \"regulamento-v2\",\n      \"item\": \"7.2\"\n    },\n    {\n      \"document\": \"faq-v1\",\n      \"item\": \"4.1\"\n    }\n  ],\n  \"routed_to_human\": true\n}",
+  "latencyMs": 967,
+  "usage": {
+   "prompt": 1083,
+   "completion": 167
+  },
+  "limits": {}
+ }
+}

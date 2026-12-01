@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "Q11",
+ "recordedAt": "2026-12-01T10:28:41.866Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"no\",\n  \"answer\": \"Não. O registro digital não garante rentabilidade nem impede perdas; portanto, a tokenização não assegura que o saldo nunca cairá.\",\n  \"citations\": [\n    {\n      \"document\": \"faq-v1\",\n      \"item\": \"4.1\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 567,
+  "usage": {
+   "prompt": 1069,
+   "completion": 337
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2391",
+   "x-ratelimit-remaining-requests-hour": "143",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "979029",
+   "x-ratelimit-remaining-tokens-hour": "2982682",
+   "x-ratelimit-remaining-tokens-minute": "12682"
+  }
+ }
+}

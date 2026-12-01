@@ -7,6 +7,7 @@ import { diskLedger } from './call-ledger';
 import { renderReport, type Grade, type ProviderRun } from '../src/evaluation/report';
 import { callsPerDay as capFrom, utcDay, withBudget } from '../src/llm/budget';
 import { providerConfig } from '../src/llm/catalog';
+import { paced } from '../src/llm/pace';
 import { openAiCompatible, type Provider } from '../src/llm/provider';
 
 const { values } = parseArgs({
@@ -72,7 +73,7 @@ const runs: ProviderRun[] = [];
 const callsPerDay = capFrom(env.LLM_CALLS_PER_DAY);
 const providers = values.mock
   ? [mockProvider]
-  : providerIds.map((id) => (values.live ? withBudget(openAiCompatible(providerConfig(id, env)), diskLedger, callsPerDay) : { id, model: id, complete: () => Promise.reject(new Error('replay only')) }));
+  : providerIds.map((id) => (values.live ? paced(withBudget(openAiCompatible(providerConfig(id, env)), diskLedger, callsPerDay)) : { id, model: id, complete: () => Promise.reject(new Error('replay only')) }));
 
 for (const provider of providers) {
   const results = await run(provider, questions, documents, values.mock ? memoryStore : diskStore, values.live || values.mock);

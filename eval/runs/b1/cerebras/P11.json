@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "P11",
+ "recordedAt": "2026-12-01T10:31:13.102Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"no\",\n  \"answer\": \"Não, há uma taxa fixa de US$ 10 por aquisição, conforme a Tabela de Taxas da Estrutura Horizonte.\",\n  \"citations\": [\n    {\n      \"document\": \"taxas-v1\",\n      \"item\": \"2.1\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 796,
+  "usage": {
+   "prompt": 1112,
+   "completion": 747
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2383",
+   "x-ratelimit-remaining-requests-hour": "137",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "975855",
+   "x-ratelimit-remaining-tokens-hour": "2982665",
+   "x-ratelimit-remaining-tokens-minute": "12665"
+  }
+ }
+}

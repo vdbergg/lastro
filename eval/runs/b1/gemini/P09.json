@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "P09",
+ "recordedAt": "2026-12-01T10:34:21.470Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"no\",\n  \"answer\": \"O pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição, sendo apenas o prazo para solicitar e não uma promessa de liquidação imediata. Além disso, há regras de taxas fixas especificadas em outra tabela, não sendo um investimento isento de taxas.\",\n  \"citations\": [\n    {\n      \"document\": \"regulamento-v2\",\n      \"item\": \"7.2\"\n    },\n    {\n      \"document\": \"taxas-v1\",\n      \"item\": \"2.1\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 1070,
+  "usage": {
+   "prompt": 1077,
+   "completion": 155
+  },
+  "limits": {}
+ }
+}

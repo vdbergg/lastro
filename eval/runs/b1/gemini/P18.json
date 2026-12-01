@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "questionId": "P18",
+ "recordedAt": "2026-12-01T10:34:32.993Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"yes\",\n  \"answer\": \"Divergência entre documentos gera revisão humana.\",\n  \"citations\": [\n    {\n      \"document\": \"kyc-v1\",\n      \"item\": \"3.2\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 753,
+  "usage": {
+   "prompt": 1074,
+   "completion": 74
+  },
+  "limits": {}
+ }
+}

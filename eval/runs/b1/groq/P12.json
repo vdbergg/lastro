@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P12",
+ "recordedAt": "2026-12-01T10:37:58.393Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"yes\",\"answer\":\"Sim, o regulamento vigente (versão 2.0) permite solicitar o resgate a partir de 30 dias corridos após a aquisição. Como a compra foi em 20 de setembro, a partir de 20 de outubro já era possível fazer o pedido, portanto em 25 de outubro já era permitido solicitar o resgate.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":false}",
+  "latencyMs": 1340,
+  "usage": {
+   "prompt": 1091,
+   "completion": 477
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "977",
+   "x-ratelimit-remaining-tokens": "3022",
+   "x-ratelimit-reset-requests": "33m7.2s",
+   "x-ratelimit-reset-tokens": "37.335s"
+  }
+ }
+}

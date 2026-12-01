@@ -1,0 +1,30 @@
+{
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "questionId": "P18",
+ "recordedAt": "2026-12-01T10:32:41.525Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\n  \"decision\": \"depends\",\n  \"answer\": \"Se houver divergência entre as informações dos documentos, isso gera uma revisão humana.\",\n  \"citations\": [\n    {\n      \"document\": \"kyc-v1\",\n      \"item\": \"3.2\"\n    },\n    {\n      \"document\": \"regulamento-v2\",\n      \"item\": \"1.1\"\n    }\n  ],\n  \"routed_to_human\": false\n}",
+  "latencyMs": 747,
+  "usage": {
+   "prompt": 1071,
+   "completion": 688
+  },
+  "limits": {
+   "x-ratelimit-limit-requests-day": "2400",
+   "x-ratelimit-limit-requests-hour": "150",
+   "x-ratelimit-limit-requests-minute": "5",
+   "x-ratelimit-limit-tokens-day": "1000000",
+   "x-ratelimit-limit-tokens-hour": "1000000",
+   "x-ratelimit-limit-tokens-minute": "30000",
+   "x-ratelimit-remaining-requests-day": "2379",
+   "x-ratelimit-remaining-requests-hour": "134",
+   "x-ratelimit-remaining-requests-minute": "2",
+   "x-ratelimit-remaining-tokens-day": "973805",
+   "x-ratelimit-remaining-tokens-hour": "2982677",
+   "x-ratelimit-remaining-tokens-minute": "12677"
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "Q10",
+ "recordedAt": "2026-12-01T10:35:39.955Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"no\",\"answer\":\"De acordo com o regulamento vigente (regulamento‑v2, item 7.2), o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição; não há previsão de resgate imediato. Além disso, a tabela de taxas (taxas‑v1, item 2.1) estabelece uma taxa fixa de US$ 10 por aquisição, que será descontada do saldo. Portanto, não é possível resgatar imediatamente nem sem a cobrança da taxa prevista.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"},{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":false}",
+  "latencyMs": 1538,
+  "usage": {
+   "prompt": 1082,
+   "completion": 432
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "991",
+   "x-ratelimit-remaining-tokens": "2850",
+   "x-ratelimit-reset-requests": "12m57.599s",
+   "x-ratelimit-reset-tokens": "38.625s"
+  }
+ }
+}

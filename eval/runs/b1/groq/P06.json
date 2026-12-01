@@ -1,0 +1,24 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "questionId": "P06",
+ "recordedAt": "2026-12-01T10:36:49.411Z",
+ "completion": {
+  "ok": true,
+  "status": 200,
+  "text": "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos disponíveis sobre qual câmbio é utilizado na conversão para dólar. Conforme indicado na tabela de taxas, o câmbio não é definido, e a base recomenda encaminhar a questão para revisão humana.\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.2\"},{\"document\":\"faq-v1\",\"item\":\"4.3\"}],\"routed_to_human\":true}",
+  "latencyMs": 1058,
+  "usage": {
+   "prompt": 1079,
+   "completion": 339
+  },
+  "limits": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "983",
+   "x-ratelimit-remaining-tokens": "3449",
+   "x-ratelimit-reset-requests": "24m28.8s",
+   "x-ratelimit-reset-tokens": "34.132s"
+  }
+ }
+}
