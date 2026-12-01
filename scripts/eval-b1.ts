@@ -3,7 +3,9 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fromKit, fromPilot, run, type KitDocument, type Recorded, type Store } from '../src/evaluation/b1';
 import type { GoldQuestion } from '../src/evaluation/gold';
+import { diskLedger } from './call-ledger';
 import { renderReport, type Grade, type ProviderRun } from '../src/evaluation/report';
+import { callsPerDay as capFrom, utcDay, withBudget } from '../src/llm/budget';
 import { providerConfig } from '../src/llm/catalog';
 import { openAiCompatible, type Provider } from '../src/llm/provider';
 
@@ -67,7 +69,10 @@ if (!values.mock && providerIds.length === 0) {
 
 const grades = existsSync(join(RUNS, 'grades.json')) ? readJson<Record<string, Record<string, Grade>>>(join(RUNS, 'grades.json')) : {};
 const runs: ProviderRun[] = [];
-const providers = values.mock ? [mockProvider] : providerIds.map((id) => (values.live ? openAiCompatible(providerConfig(id, env)) : { id, model: id, complete: () => Promise.reject(new Error('replay only')) }));
+const callsPerDay = capFrom(env.LLM_CALLS_PER_DAY);
+const providers = values.mock
+  ? [mockProvider]
+  : providerIds.map((id) => (values.live ? withBudget(openAiCompatible(providerConfig(id, env)), diskLedger, callsPerDay) : { id, model: id, complete: () => Promise.reject(new Error('replay only')) }));
 
 for (const provider of providers) {
   const results = await run(provider, questions, documents, values.mock ? memoryStore : diskStore, values.live || values.mock);
@@ -75,6 +80,7 @@ for (const provider of providers) {
   runs.push({ provider: provider.id, model, results, grades: grades[provider.id] ?? {} });
   const missing = results.filter((entry) => !entry.record?.completion.ok);
   console.log(`${provider.id}: ${results.length - missing.length}/${results.length} recorded${missing.length ? `, missing ${missing.map((entry) => entry.question.id).join(' ')}` : ''}`);
+  if (values.live) console.log(`${provider.id}: ${await diskLedger.spent(provider.id, utcDay())}/${callsPerDay} calls spent today`);
 }
 
 const report = renderReport(runs);

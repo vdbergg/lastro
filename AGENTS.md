@@ -61,3 +61,4 @@ tests/               unit, integration, e2e
 - Unmeasured numbers are written as `__`, never estimated.
 - Dependencies: permissive licenses only; `package.json` and `package-lock.json` change in the same commit.
 - Secrets never enter the repository. Local keys go in `.dev.vars`, which is ignored. gitleaks runs in CI.
+- Every live model call from a script goes through `withBudget` (`src/llm/budget.ts`), capped by `LLM_CALLS_PER_DAY`.
