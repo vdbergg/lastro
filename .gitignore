@@ -15,3 +15,7 @@ test-results/
 worker-configuration.d.ts
 .llm-calls.json*
 recordings/
+
+eval/reserved/*
+!eval/reserved/MANIFEST.sha256
+!eval/reserved/MANIFEST.sha256.ots
