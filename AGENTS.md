@@ -22,6 +22,7 @@ TypeScript, Astro with server rendering, Cloudflare Workers and D1. Node version
 | `make lint` | ESLint and `astro check` |
 | `make test` | Unit and integration tests, no network |
 | `make e2e` | Browser tests against a local dev server |
+| `make record` | Record the 30-second kit case from a browser script into `recordings/kit-case.webm` |
 | `make validate-corpus` | Validate the official base and each test copy |
 | `make baseline-mock` | Run the plain-chatbot baseline against a fake model, no network |
 | `make baseline PROVIDERS=cerebras,gemini` | Call the listed providers for questions not yet recorded, using keys from `.dev.vars` |

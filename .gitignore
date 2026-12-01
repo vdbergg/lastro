@@ -14,3 +14,4 @@ playwright-report/
 test-results/
 worker-configuration.d.ts
 .llm-calls.json*
+recordings/

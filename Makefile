@@ -1,4 +1,4 @@
-.PHONY: setup dev build lint test e2e validate-corpus baseline baseline-mock baseline-replay eval-rehearsal eval eval-replay deploy
+.PHONY: setup dev build lint test e2e record validate-corpus baseline baseline-mock baseline-replay eval-rehearsal eval eval-replay deploy
 
 setup:
 	npm ci
@@ -23,6 +23,9 @@ validate-corpus:
 
 e2e:
 	npm run e2e
+
+record:
+	npx playwright test -c playwright.record.config.ts
 
 baseline:
 	npx tsx scripts/eval-b1.ts --live --providers $(PROVIDERS)
