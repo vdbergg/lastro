@@ -1,0 +1,54 @@
+import { refKey } from '../domain/corpus';
+import type { Decision, Sentence } from '../domain/model';
+import { isLimit, type Numbered } from './sentences';
+
+export interface CardFields {
+  decision: Decision;
+  summary: string;
+  citations: Sentence[];
+  notCovered: Sentence[];
+}
+
+export type Read = { ok: true; card: CardFields } | { ok: false; reason: string };
+
+const DECISIONS = new Set<string>(['yes', 'no', 'depends', 'not-covered']);
+const SUMMARY_MAX = 400;
+const SENTENCE_END = /[.!?](?=\s|$)/g;
+
+const fail = (reason: string): Read => ({ ok: false, reason });
+const copy = ({ source, text }: Sentence): Sentence => ({ source, text });
+
+function parse(text: string): Record<string, unknown> | null {
+  const trimmed = text.trim();
+  try {
+    const value: unknown = JSON.parse(trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i)?.[1] ?? trimmed);
+    return typeof value === 'object' && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function readCard(text: string, sentences: Numbered[]): Read {
+  const fields = parse(text);
+  if (!fields) return fail('not a JSON object');
+  const { decision, summary, citations, not_covered: notCovered } = fields;
+  if (typeof decision !== 'string' || !DECISIONS.has(decision)) return fail('decision outside the enumeration');
+  if (typeof summary !== 'string' || summary.trim() === '' || summary.length > SUMMARY_MAX) return fail('summary missing or too long');
+  if ((summary.trim().match(SENTENCE_END) ?? []).length > 2) return fail('summary longer than two sentences');
+  const byId = new Map(sentences.map((sentence) => [sentence.id, sentence]));
+  const resolve = (ids: unknown): Numbered[] | null => {
+    if (!Array.isArray(ids) || !ids.every((id) => typeof id === 'string' && byId.has(id))) return null;
+    return [...new Set(ids as string[])].map((id) => byId.get(id)!);
+  };
+  const cited = resolve(citations ?? []);
+  const limits = resolve(notCovered ?? []);
+  if (!cited || !limits) return fail('a cited id is not a sentence in force');
+  if (decision !== 'not-covered' && cited.length === 0) return fail('decision without a cited sentence');
+  const citedItems = new Set(cited.map(({ source }) => refKey(source)));
+  const sameItems = sentences.filter((sentence) => citedItems.has(refKey(sentence.source)) && !cited.includes(sentence));
+  const notCoveredSentences = sentences.filter((sentence) => (limits.includes(sentence) || sameItems.includes(sentence)) && !cited.includes(sentence) && isLimit(sentence));
+  return {
+    ok: true,
+    card: { decision: decision as Decision, summary: summary.trim(), citations: cited.map(copy), notCovered: notCoveredSentences.map(copy) },
+  };
+}
