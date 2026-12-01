@@ -4,6 +4,7 @@ import { isLimit, type Numbered } from './sentences';
 
 export interface CardFields {
   decision: Decision;
+  yesNo: boolean;
   summary: string;
   citations: Sentence[];
   notCovered: Sentence[];
@@ -35,8 +36,9 @@ function parse(text: string): Record<string, unknown> | null {
 export function readCard(text: string, sentences: Numbered[]): Read {
   const fields = parse(text);
   if (!fields) return fail('not a JSON object');
-  const { decision, summary, citations, not_covered: notCovered, missing, gap_reason: gapReason } = fields;
+  const { decision, yes_no: yesNo, summary, citations, not_covered: notCovered, missing, gap_reason: gapReason } = fields;
   if (typeof decision !== 'string' || !DECISIONS.has(decision)) return fail('decision outside the enumeration');
+  if (yesNo !== undefined && typeof yesNo !== 'boolean') return fail('yes_no is not a boolean');
   if (typeof summary !== 'string' || summary.trim() === '' || summary.length > SUMMARY_MAX) return fail('summary missing or too long');
   if ((summary.trim().match(SENTENCE_END) ?? []).length > 2) return fail('summary longer than two sentences');
   if (missing !== undefined && missing !== null && (typeof missing !== 'string' || missing.length > MISSING_MAX)) return fail('missing part is not a short text');
@@ -57,6 +59,7 @@ export function readCard(text: string, sentences: Numbered[]): Read {
     ok: true,
     card: {
       decision: decision as Decision,
+      yesNo: yesNo !== false,
       summary: summary.trim(),
       citations: cited.map(copy),
       notCovered: notCoveredSentences.map(copy),

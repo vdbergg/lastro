@@ -29,9 +29,15 @@ const validity = card?.validity.from
     <article class="card answer live" aria-labelledby="answer-verdict">
       <p class="example-label">{t('live.asked', { date: date(card.question.date) })}</p>
       <section class="answer-head">
-        <h2 id="answer-verdict" class="verdict">
-          <span>{t(`decision.${card.decision}`)}</span>
-        </h2>
+        {card.yesNo || card.decision === 'depends' ? (
+          <h2 id="answer-verdict" class="verdict">
+            <span>{t(`decision.${card.decision}`)}</span>
+          </h2>
+        ) : (
+          <h2 id="answer-verdict" class="visually-hidden">
+            {t('live.answer')}
+          </h2>
+        )}
         <p class="summary">{card.summary}</p>
         <p class="fine-print">
           <span class="fictional-tag">{t('band.tag')}</span> {t('card.disclaimer')}
