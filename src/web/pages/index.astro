@@ -1,5 +1,6 @@
 ---
 import Layout from '../views/Layout.astro';
+import { today as todayInScenario } from '../today';
 import AnswerCard from '../components/AnswerCard.astro';
 import GapCard from '../components/GapCard.astro';
 import DocumentPanel from '../components/DocumentPanel.astro';
@@ -16,14 +17,15 @@ import { simulatedAnswers } from '../answers/simulated';
 const params = Astro.url.searchParams;
 const locale = resolveLocale(params.get('lang'));
 const t = translator(locale);
-const today = new Date().toISOString().slice(0, 10);
+const today = todayInScenario();
 
 if (Astro.request.method === 'POST') {
   const form = await Astro.request.formData().catch(() => new FormData());
-  const match = findSimulated(String(form.get('question') ?? ''));
+  const question = String(form.get('question') ?? '');
+  const match = findSimulated(question);
   const next = new URLSearchParams();
   if (match) next.set('a', match.id);
-  else next.set('unknown', '1');
+  else if (question.trim()) next.set('unknown', '1');
   const date = String(form.get('date') ?? '');
   if (isIsoDate(date)) next.set('date', date);
   if (locale !== 'pt-BR') next.set('lang', locale);

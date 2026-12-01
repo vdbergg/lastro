@@ -170,3 +170,11 @@ describe('corpus hash', () => {
     expect(await corpusHash([{ name: 'a', content: 'b' }, { name: 'c', content: 'd' }])).not.toBe(await corpusHash([{ name: 'a', content: 'b\0c\0d' }]));
   });
 });
+
+describe('scenario day', () => {
+  it('is the date in the given time zone, not in UTC', async () => {
+    const { dayIn } = await import('../../src/domain/dates');
+    expect(dayIn('America/Sao_Paulo', new Date('2026-12-01T00:53:00Z'))).toBe('2026-11-30');
+    expect(dayIn('America/Sao_Paulo', new Date('2026-12-01T03:00:00Z'))).toBe('2026-12-01');
+  });
+});

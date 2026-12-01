@@ -1,5 +1,6 @@
 ---
 import Layout from '../views/Layout.astro';
+import { today as todayInScenario } from '../today';
 import { documentKey, formatDate, resolveLocale, translator } from '../i18n';
 import { corpus } from '../corpus';
 import { givenAnswers } from '../answers/given';
@@ -17,7 +18,7 @@ const locale = resolveLocale(params.get('lang'));
 const t = translator(locale);
 const requested = params.get('date') ?? '';
 const latestGiven = givenAnswers.map((given) => given.given).toSorted().at(-1)!;
-const asked = isIsoDate(requested) ? requested : new Date().toISOString().slice(0, 10);
+const asked = isIsoDate(requested) ? requested : todayInScenario();
 const today = asked < latestGiven ? latestGiven : asked;
 const date_ = (value: string) => formatDate(locale, value);
 const itemLabel = (ref: ItemRef) => t('review.item', { document: t(documentKey(ref.document)), item: ref.item });

@@ -1,5 +1,6 @@
 ---
 import Layout from '../views/Layout.astro';
+import { today as todayInScenario } from '../today';
 import { documentKey, formatDate, resolveLocale, translator } from '../i18n';
 import { corpus } from '../corpus';
 import { isIsoDate } from '../../domain/dates';
@@ -19,7 +20,7 @@ const axis: RulerScale = {
   max: Object.values(scales).reduce((max, scale) => (scale.max > max ? scale.max : max), '0000-01-01'),
   bands: [],
 };
-const date = clamp(axis, isIsoDate(requested) ? requested : new Date().toISOString().slice(0, 10));
+const date = clamp(axis, isIsoDate(requested) ? requested : todayInScenario());
 const last = dayIndex(axis, axis.max);
 const left = (band: Band) => `${(dayIndex(axis, band.from) / (last + 1)) * 100}%`;
 const width = (band: Band) => `${((dayIndex(axis, band.until ?? axis.max) - dayIndex(axis, band.from) + 1) / (last + 1)) * 100}%`;

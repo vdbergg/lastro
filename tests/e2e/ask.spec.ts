@@ -72,3 +72,9 @@ test('keeps the date when switching language', async ({ page }) => {
   await expect(page.getByRole('complementary').getByRole('heading', { level: 2 })).toHaveText('Rules · version 1 · FICTIONAL');
   await expect(page.getByRole('complementary')).toContainText('The documents are in Portuguese, as published.');
 });
+
+test('an empty question returns to the form with the same date', async ({ request }) => {
+  const response = await request.post('/', { form: { question: '   ', date: '2026-10-28' }, maxRedirects: 0 });
+  expect(response.status()).toBe(303);
+  expect(response.headers().location).toBe('/?date=2026-10-28');
+});
