@@ -15,7 +15,9 @@ import { at } from '../../domain/validity';
 import { clamp, rulerScale } from '../ruler';
 import { findSimulated, resolve, simulatedById } from '../answers/resolve';
 import { simulatedAnswers } from '../answers/simulated';
-import { askOnce, askProvider, recalled, type Vars } from '../live';
+import { askOnce, askProvider, held, questionsPerHour, recalled, type Vars } from '../live';
+import { visitorId } from '../visitor';
+import { addressKey, gate, type Allowance } from '../../storage/quota';
 import { limited, type Outcome } from '../../answering/answer';
 
 const params = Astro.url.searchParams;
@@ -31,14 +33,27 @@ if (Astro.request.method === 'POST') {
   const next = new URLSearchParams();
   if (match) next.set('a', match.id);
   const date = String(form.get('date') ?? '');
-  const provider = !match && question.trim() ? askProvider(env as unknown as Vars, env.DB) : null;
+  const vars = env as unknown as Vars;
+  const provider = !match && question.trim() ? askProvider(vars, env.DB) : null;
   if (provider) {
     const askedOn = isIsoDate(date) ? date : today;
     const text = [...question.trim()].slice(0, 300).join('');
-    const { key, outcome } = await askOnce(env.DB, provider, corpus, await corpusHash(corpusFiles), { text, date: askedOn }, locale, new Date());
+    const now = new Date();
+    const address = Astro.request.headers.get('cf-connecting-ip');
+    const visitor = { key: `visitor:${visitorId(Astro.cookies, Astro.url.protocol === 'https:')}`, perHour: questionsPerHour(vars.QUESTIONS_PER_HOUR, 10) };
+    let allowances: Allowance[] | null = null;
+    const quota = gate(
+      env.DB,
+      async () =>
+        (allowances ??= address
+          ? [{ key: await addressKey(env.DB, address, now), perHour: questionsPerHour(vars.QUESTIONS_PER_HOUR_PER_ADDRESS, 40) }, visitor]
+          : [visitor]),
+      now,
+    );
+    const { key, outcome } = await askOnce(env.DB, provider, corpus, await corpusHash(corpusFiles), { text, date: askedOn }, locale, now, quota);
     if (outcome.kind === 'failed') {
       posted = { question: text, outcome };
-      Astro.response.status = limited(outcome) ? 429 : 503;
+      Astro.response.status = limited(outcome) || held(outcome) ? 429 : 503;
     } else next.set('r', key);
   } else if (!match && question.trim()) next.set('unknown', '1');
   if (isIsoDate(date)) next.set('date', date);

@@ -1,6 +1,8 @@
 ---
-import { documentKey, formatDate, translator, type Locale } from '../i18n';
+import { documentKey, formatDate, formatMoment, translator, type Locale } from '../i18n';
 import { limited, type Outcome } from '../../answering/answer';
+import { held } from '../live';
+import { nextHour } from '../../storage/quota';
 import type { Sentence } from '../../domain/model';
 
 interface Props {
@@ -16,6 +18,15 @@ const label = ({ source }: Sentence) => t('card.citation', { document: t(documen
 const anchor = ({ source }: Sentence) => (anchorPrefix && anchorPrefix === `item-${source.document}` ? `#${anchorPrefix}-${source.item}` : null);
 const card = outcome.kind === 'card' ? outcome.card : null;
 const gap = outcome.kind === 'gap' ? outcome.gap : null;
+const now = new Date();
+const failure =
+  outcome.kind !== 'failed'
+    ? null
+    : held(outcome)
+      ? t('live.held', { when: formatMoment(locale, nextHour(now)) })
+      : limited(outcome)
+        ? t('live.limit', { when: formatMoment(locale, new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1))) })
+        : t('live.unavailable');
 const showsEvidence = gap !== null && (gap.reason === 'no-evidence' || gap.reason === 'conflict-without-priority');
 const validity = card?.validity.from
   ? card.validity.until
@@ -129,9 +140,9 @@ const validity = card?.validity.from
   )
 }
 {
-  outcome.kind === 'failed' && (
+  failure && (
     <p class="mock-only" role="status">
-      {t(limited(outcome) ? 'live.limit' : 'live.unavailable')}
+      {failure}
     </p>
   )
 }

@@ -24,6 +24,9 @@ export function documentKey(document: string): MessageKey {
   return `document.${document}` as MessageKey;
 }
 
+export const formatMoment = (locale: Locale, instant: Date): string =>
+  new Intl.DateTimeFormat(locale, { day: '2-digit', month: locale === 'pt-BR' ? '2-digit' : 'short', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }).format(instant);
+
 export function formatDate(locale: Locale, isoDate: string): string {
   const style = locale === 'pt-BR' ? 'short' : 'medium';
   return new Intl.DateTimeFormat(locale, { dateStyle: style, timeZone: 'UTC' }).format(new Date(`${isoDate}T00:00:00Z`));

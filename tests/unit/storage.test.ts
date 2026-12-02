@@ -4,6 +4,6 @@ import { migratedDatabase } from '../support/database';
 
 describe('storage', () => {
   it('applies the migrations to a local SQLite database', async () => {
-    expect(await schemaVersion(migratedDatabase())).toBe('4');
+    expect(await schemaVersion(migratedDatabase())).toBe('5');
   });
 });

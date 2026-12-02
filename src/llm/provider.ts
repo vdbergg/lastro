@@ -23,6 +23,7 @@ export interface ProviderConfig {
   baseUrl: string;
   model: string;
   key: string;
+  timeoutMs?: number;
 }
 
 const LIMIT_HEADER = /ratelimit|retry-after/i;
@@ -56,7 +57,7 @@ export function openAiCompatible(config: ProviderConfig, fetcher: typeof fetch =
           method: 'POST',
           headers: { authorization: `Bearer ${config.key}`, 'content-type': 'application/json' },
           body: JSON.stringify({ model: config.model, messages, temperature: 0, response_format: { type: 'json_object' } }),
-          signal: AbortSignal.timeout(TIMEOUT_MS),
+          signal: AbortSignal.timeout(config.timeoutMs ?? TIMEOUT_MS),
         });
         const limits = Object.fromEntries([...response.headers].filter(([name]) => LIMIT_HEADER.test(name)));
         const body = await response.text();

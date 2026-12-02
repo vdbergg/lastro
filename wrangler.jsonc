@@ -17,9 +17,42 @@
 		}
 	],
 	"vars": {
-		"ASK_PROVIDER": "cerebras"
+		"ASK_PROVIDER": "cerebras,groq",
+		"QUESTIONS_PER_HOUR": "10",
+		"QUESTIONS_PER_HOUR_PER_ADDRESS": "40"
 	},
 	"observability": {
 		"enabled": true
+	},
+	"env": {
+		"e2e": {
+			"vars": {
+				"ASK_PROVIDER": "cerebras,groq",
+				"AI_OFF": "1"
+			},
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "lastro",
+					"database_id": "00000000-0000-0000-0000-000000000000",
+					"migrations_dir": "migrations"
+				}
+			]
+		},
+		"e2e-limits": {
+			"vars": {
+				"ASK_PROVIDER": "cerebras",
+				"CEREBRAS_API_KEY": "not-called",
+				"QUESTIONS_PER_HOUR": "0"
+			},
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "lastro",
+					"database_id": "00000000-0000-0000-0000-000000000000",
+					"migrations_dir": "migrations"
+				}
+			]
+		}
 	}
 }
