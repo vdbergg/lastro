@@ -908,6 +908,11 @@ footer.disclaimer {
   font-size: 0.8125rem;
 }
 
+footer.disclaimer .commit {
+  margin-left: 0.5em;
+  font-family: var(--mono);
+}
+
 @media (max-width: 40rem) {
   .card {
     padding: 1.25rem;

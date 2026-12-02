@@ -21,8 +21,27 @@ test('with free questions off, an unknown question says so and the ruler, docume
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
 
-test.describe('past the hourly limit', () => {
+test.describe('protected preview', () => {
   test.use({ baseURL: `http://localhost:${limitsPort}` });
+
+  test('refuses access without the password and admits it with the password', async ({ request, playwright }) => {
+    const refused = await request.get('/');
+    expect(refused.status()).toBe(401);
+    expect(refused.headers()['www-authenticate']).toContain('Basic');
+    expect(await refused.text()).toContain('Prévia protegida por senha.');
+    const withPassword = await playwright.request.newContext({ baseURL: `http://localhost:${limitsPort}`, httpCredentials: { username: 'demo', password: 'e2e-password' } });
+    expect((await withPassword.get('/')).status()).toBe(200);
+    await withPassword.dispose();
+  });
+});
+
+test.describe('past the hourly limit', () => {
+  test.use({ baseURL: `http://localhost:${limitsPort}`, httpCredentials: { username: 'demo', password: 'e2e-password' } });
+
+  test('shows the version in the footer', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('footer.disclaimer')).toContainText('Versão e2e0000.');
+  });
 
   test('shows when free questions resume, with no error page, and examples still answer', async ({ page }) => {
     await page.goto('/?date=2026-10-28');

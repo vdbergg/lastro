@@ -43,7 +43,9 @@
 			"vars": {
 				"ASK_PROVIDER": "cerebras",
 				"CEREBRAS_API_KEY": "not-called",
-				"QUESTIONS_PER_HOUR": "0"
+				"QUESTIONS_PER_HOUR": "0",
+				"DEMO_PASSWORD": "e2e-password",
+				"COMMIT": "e2e0000"
 			},
 			"d1_databases": [
 				{

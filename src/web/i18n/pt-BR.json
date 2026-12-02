@@ -2,6 +2,8 @@
   "app.name": "Lastro",
   "app.fictional": "Empresa, pessoas, documentos e regras foram inventados.",
   "app.disclaimer": "Explicamos as regras de documentos fictícios. Isto não é recomendação de investimento.",
+  "access.required": "Prévia protegida por senha. Recarregue a página para digitar a senha.",
+  "app.commit": "Versão {commit}.",
   "app.tagline": "Lastro responde dúvidas sobre as regras de uma estrutura de investimento fictícia. Cada resposta mostra o trecho do documento que a sustenta e a data em que a regra vale.",
   "lang.switch": "English",
   "nav.label": "Seções",

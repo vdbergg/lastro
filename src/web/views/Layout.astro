@@ -1,4 +1,5 @@
 ---
+import { env } from 'cloudflare:workers';
 import '../styles/app.css';
 import { otherLocale, translator, type Locale } from '../i18n';
 
@@ -12,6 +13,7 @@ const t = translator(locale);
 const switchTo = otherLocale(locale);
 const switchParams = new URLSearchParams(Astro.url.searchParams);
 switchParams.set('lang', switchTo);
+const commit = (env as unknown as Record<string, string | undefined>).COMMIT;
 const withLocale = (path: string) => (locale === 'pt-BR' ? path : `${path}?lang=${locale}`);
 ---
 
@@ -39,6 +41,9 @@ const withLocale = (path: string) => (locale === 'pt-BR' ? path : `${path}?lang=
     <main>
       <slot />
     </main>
-    <footer class="disclaimer">{t('app.disclaimer')}</footer>
+    <footer class="disclaimer">
+      {t('app.disclaimer')}
+      {commit && <span class="commit">{t('app.commit', { commit })}</span>}
+    </footer>
   </body>
 </html>

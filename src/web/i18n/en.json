@@ -2,6 +2,8 @@
   "app.name": "Lastro",
   "app.fictional": "Company, people, documents and rules are made up.",
   "app.disclaimer": "We explain the rules of fictional documents. This is not investment advice.",
+  "access.required": "Password-protected preview. Reload the page to enter the password.",
+  "app.commit": "Version {commit}.",
   "app.tagline": "Lastro answers questions about the rules of a fictional investment structure. Each answer shows the passage of the document that supports it and the date on which the rule holds.",
   "lang.switch": "Português",
   "nav.label": "Sections",
