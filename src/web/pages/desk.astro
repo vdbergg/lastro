@@ -93,7 +93,7 @@ const proposalChanges = [
         reviews.map(({ given, then, now, changes }) => (
           <li class:list={['card', 'review-card', changes.length ? 'needs-review' : 'holds']}>
             <p class="example-label">
-              <span>{t('card.simulated')}</span> {t('review.given_on', { date: date_(given.given) })}
+              <span>{t('review.example')}</span> {t('review.given_on', { date: date_(given.given) })}
             </p>
             <h3>{given.question[locale]}</h3>
             <p class="review-then">{t('review.answer_then', { answer: then })}</p>

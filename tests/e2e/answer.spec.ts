@@ -8,7 +8,7 @@ test('the example question is already answered on first load, with a checked pas
   await expect(card).toContainText('O prazo de liquidação não está definido nesta base.');
   await expect(card).toContainText('Trecho conferido com o documento');
   await expect(card.locator('.fictional-tag')).toHaveText('FICTÍCIO');
-  await expect(card).toContainText('Resposta simulada para teste de tela');
+  await expect(card).toContainText('Exemplo preparado de antemão');
   await page.screenshot({ path: 'test-results/captures/answer-card.png', fullPage: true });
 });
 
