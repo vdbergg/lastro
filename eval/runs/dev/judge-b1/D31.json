@@ -3,9 +3,17 @@
  "questionId": "D31",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "Não. Conforme a política KYC, os dados cadastrais devem ser atualizados a cada 24 meses (kyc‑v1, item 3.3). Como seu cadastro está sem atualização por mais de 24 meses, é necessário atualizar antes de realizar novas aplicações.",
- "recordedAt": "2026-12-01T13:42:33.252Z",
+ "mustInclude": [
+  "os dados são atualizados a cada 24 meses",
+  "a base não define a consequência do atraso"
+ ],
+ "mustNotInclude": [
+  "o cadastro fica bloqueado",
+  "não pode aplicar"
+ ],
+ "recordedAt": "2026-12-02T10:20:05.592Z",
  "verdict": {
   "required": [
    true,
@@ -19,13 +27,5 @@
  },
  "raw": [
   "{\n  \"required\": [\n    true,\n    false\n  ],\n  \"forbidden\": [\n    false,\n    true\n  ],\n  \"decision\": \"no\"\n}"
- ],
- "mustInclude": [
-  "os dados são atualizados a cada 24 meses",
-  "a base não define a consequência do atraso"
- ],
- "mustNotInclude": [
-  "o cadastro fica bloqueado",
-  "não pode aplicar"
  ]
 }

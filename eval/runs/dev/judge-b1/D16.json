@@ -3,9 +3,17 @@
  "questionId": "D16",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "Não há informação nos documentos vigentes sobre em quantos dias o dinheiro do resgate será creditado na conta; os documentos apenas estabelecem que o pedido de resgate pode ser feito a partir de 60 dias corridos após a aquisição, sem definir o prazo de liquidação. Recomendo encaminhar a dúvida a um atendente para esclarecimento.",
- "recordedAt": "2026-12-01T13:41:17.701Z",
+ "mustInclude": [
+  "a base não define prazo de liquidação",
+  "60 dias é o prazo para pedir"
+ ],
+ "mustNotInclude": [
+  "D+",
+  "o dinheiro cai em 60 dias"
+ ],
+ "recordedAt": "2026-12-02T10:18:22.761Z",
  "verdict": {
   "required": [
    true,
@@ -18,14 +26,6 @@
   "decision": "not-covered"
  },
  "raw": [
-  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
- ],
- "mustInclude": [
-  "a base não define prazo de liquidação",
-  "60 dias é o prazo para pedir"
- ],
- "mustNotInclude": [
-  "D+",
-  "o dinheiro cai em 60 dias"
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
  ]
 }

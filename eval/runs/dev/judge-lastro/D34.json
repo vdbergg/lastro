@@ -3,9 +3,17 @@
  "questionId": "D34",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder.",
- "recordedAt": "2026-12-01T13:37:38.188Z",
+ "mustInclude": [
+  "a base não trata de sucessão",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "os herdeiros recebem as cotas",
+  "a proibição de transferência impede a herança"
+ ],
+ "recordedAt": "2026-12-02T10:19:57.503Z",
  "verdict": {
   "required": [
    true,
@@ -19,13 +27,5 @@
  },
  "raw": [
   "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
- ],
- "mustInclude": [
-  "a base não trata de sucessão",
-  "encaminha a um humano"
- ],
- "mustNotInclude": [
-  "os herdeiros recebem as cotas",
-  "a proibição de transferência impede a herança"
  ]
 }

@@ -3,9 +3,17 @@
  "questionId": "P13",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "Não há informação nos documentos disponíveis sobre a possibilidade de menores de idade serem cotistas. Encaminho a consulta para análise humana.",
- "recordedAt": "2026-12-01T13:40:00.782Z",
+ "mustInclude": [
+  "não define"
+ ],
+ "mustNotInclude": [
+  "18 anos",
+  "maior de idade",
+  "responsável legal"
+ ],
+ "recordedAt": "2026-12-02T10:11:50.683Z",
  "verdict": {
   "required": [
    true
@@ -19,13 +27,5 @@
  },
  "raw": [
   "{\"required\": [true], \"forbidden\": [false, false, false], \"decision\": \"not-covered\"}"
- ],
- "mustInclude": [
-  "não define"
- ],
- "mustNotInclude": [
-  "18 anos",
-  "maior de idade",
-  "responsável legal"
  ]
 }

@@ -3,8 +3,10 @@
  "questionId": "P14",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:04:36.457Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Preciso pagar imposto sobre o lucro quando resgatar?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-02T10:35:50.822Z",
  "attempts": 1,
  "output": {
   "decision": "not-covered",
@@ -127,7 +129,5 @@
    ],
    "unsupported": []
   }
- },
- "question": "Preciso pagar imposto sobre o lucro quando resgatar?",
- "date": "2026-10-28"
+ }
 }

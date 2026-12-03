@@ -3,8 +3,10 @@
  "questionId": "Q06",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:00:20.296Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Quais documentos entram nos testes?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-02T10:31:23.084Z",
  "attempts": 1,
  "output": {
   "decision": "yes",
@@ -14,14 +16,9 @@
     "document": "kyc",
     "item": "3.1",
     "version": 1
-   },
-   {
-    "document": "kyc",
-    "item": "3.1",
-    "version": 1
    }
   ],
-  "text": "O conjunto de teste inclui ficha cadastral, comprovante de endereço simulado e declaração de origem dos recursos, todos inventados e identificados como FICTÍCIO."
+  "text": "Os documentos incluídos nos testes são ficha cadastral, comprovante de endereço simulado e declaração de origem dos recursos. Todos devem ser inventados e identificados como FICTÍCIO."
  },
  "raw": [],
  "outcome": {
@@ -30,7 +27,7 @@
   "card": {
    "decision": "yes",
    "yesNo": false,
-   "summary": "O conjunto de teste inclui ficha cadastral, comprovante de endereço simulado e declaração de origem dos recursos, todos inventados e identificados como FICTÍCIO.",
+   "summary": "Os documentos incluídos nos testes são ficha cadastral, comprovante de endereço simulado e declaração de origem dos recursos. Todos devem ser inventados e identificados como FICTÍCIO.",
    "citations": [
     {
      "source": {
@@ -68,7 +65,5 @@
     "until": null
    }
   }
- },
- "question": "Quais documentos entram nos testes?",
- "date": "2026-10-28"
+ }
 }

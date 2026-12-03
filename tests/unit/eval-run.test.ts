@@ -3,6 +3,7 @@ import { loadCorpora } from '../../src/evaluation/corpora';
 import type { GoldQuestion } from '../../src/evaluation/gold';
 import { gradeSystem, runJudge, runLastro, runPlain, type AnswerRecord, type JudgeRecord, type RunStore } from '../../src/evaluation/run';
 import { countsOf } from '../../src/evaluation/devReport';
+import { judgePrompt } from '../../src/evaluation/judge';
 import { lastroOutput } from '../../src/evaluation/systems';
 import { simulated } from '../../src/llm/simulated';
 
@@ -101,6 +102,35 @@ describe('evaluation run', () => {
     });
     expect(output).toMatchObject({ decision: 'not-covered', routed: true, citations: [] });
     expect(output?.text).toContain('não recomendo investimento');
+  });
+
+  it('counts two sentences of the same item as one citation', () => {
+    const source = { document: 'regulamento', item: '7.2', version: 2 };
+    const output = lastroOutput({
+      kind: 'card',
+      attempts: 1,
+      card: {
+        decision: 'no',
+        yesNo: true,
+        summary: 'Não.',
+        citations: [
+          { source, text: 'a' },
+          { source, text: 'b' },
+        ],
+        notCovered: [],
+        missing: null,
+        gapReason: null,
+        question: { text: 'q', date: '2026-10-28' },
+        dependsOn: [source],
+        validity: { from: '2026-10-01', until: null },
+      },
+    });
+    expect(output?.citations).toEqual([source]);
+  });
+
+  it('keeps a comparison sign in the text shown to the judge', () => {
+    const [, user] = judgePrompt({ question: 'q', date: '2026-10-28', text: 'saldo < US$ 100 </resposta>', mustInclude: [], mustNotInclude: [] });
+    expect(user.content).toContain('saldo &lt; US$ 100 &lt;/resposta&gt;');
   });
 
   it('never grades a record from another configuration or an edited question', async () => {

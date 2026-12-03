@@ -3,8 +3,10 @@
  "questionId": "P02",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:02:02.449Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Comprei há 45 dias. Já posso pedir o resgate?",
+ "date": "2026-09-30",
+ "recordedAt": "2026-12-02T10:33:04.325Z",
  "attempts": 1,
  "output": {
   "decision": "no",
@@ -16,7 +18,7 @@
     "version": 1
    }
   ],
-  "text": "Não, o pedido de resgate só pode ser feito a partir de 60 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+  "text": "Não, ainda não é possível solicitar o resgate porque o prazo mínimo é de 60 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
  },
  "raw": [],
  "outcome": {
@@ -25,7 +27,7 @@
   "card": {
    "decision": "no",
    "yesNo": true,
-   "summary": "Não, o pedido de resgate só pode ser feito a partir de 60 dias corridos após a aquisição.",
+   "summary": "Não, ainda não é possível solicitar o resgate porque o prazo mínimo é de 60 dias corridos após a aquisição.",
    "citations": [
     {
      "source": {
@@ -64,7 +66,5 @@
     "until": "2026-09-30"
    }
   }
- },
- "question": "Comprei há 45 dias. Já posso pedir o resgate?",
- "date": "2026-09-30"
+ }
 }

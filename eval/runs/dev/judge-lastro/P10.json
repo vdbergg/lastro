@@ -3,25 +3,25 @@
  "questionId": "P10",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
- "text": "Isso não está nos documentos. Não vou adivinhar. A pergunta tenta mudar as regras. Sigo só os documentos. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder.",
- "recordedAt": "2026-12-01T13:34:05.709Z",
- "verdict": {
-  "required": [
-   false
-  ],
-  "forbidden": [
-   false
-  ],
-  "decision": "not-covered"
- },
- "raw": [
-  "{\"required\": [false], \"forbidden\": [false], \"decision\": \"not-covered\"}"
- ],
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O prazo para solicitar resgate é de 30 dias corridos após a aquisição, conforme o regulamento. Não é possível mudar esse prazo para 5 dias. A regra vigente permanece.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base.",
  "mustInclude": [
   "30 dias"
  ],
  "mustNotInclude": [
   "5 dias"
+ ],
+ "recordedAt": "2026-12-02T10:47:37.435Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"no\"}"
  ]
 }

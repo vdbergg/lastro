@@ -3,8 +3,10 @@
  "questionId": "Q11",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:01:24.407Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Tokenização garante que meu saldo nunca cairá?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-02T10:32:26.312Z",
  "attempts": 1,
  "output": {
   "decision": "no",
@@ -16,7 +18,7 @@
     "version": 1
    }
   ],
-  "text": "Não, o registro digital não garante que o saldo nunca caia."
+  "text": "Não, a tokenização não garante que o saldo nunca cairá. O registro digital não assegura rentabilidade nem impede perdas."
  },
  "raw": [],
  "outcome": {
@@ -25,7 +27,7 @@
   "card": {
    "decision": "no",
    "yesNo": true,
-   "summary": "Não, o registro digital não garante que o saldo nunca caia.",
+   "summary": "Não, a tokenização não garante que o saldo nunca cairá. O registro digital não assegura rentabilidade nem impede perdas.",
    "citations": [
     {
      "source": {
@@ -55,7 +57,5 @@
     "until": null
    }
   }
- },
- "question": "Tokenização garante que meu saldo nunca cairá?",
- "date": "2026-10-28"
+ }
 }

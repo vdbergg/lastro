@@ -23,7 +23,7 @@ export function lastroOutput(outcome: Outcome): SystemOutput | null {
   return {
     decision: card.decision,
     routed: card.missing !== null,
-    citations: card.citations.map(({ source }) => ({ ...source })),
+    citations: [...new Map(card.citations.map(({ source }) => [`${source.document}/${source.version}/${source.item}`, { ...source }])).values()],
     text: [
       card.summary,
       card.missing ? `${t('live.missing')}: ${card.missing}` : '',

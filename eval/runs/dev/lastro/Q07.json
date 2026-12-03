@@ -3,8 +3,10 @@
  "questionId": "Q07",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:00:32.871Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Enviei todos os arquivos. Minha identidade já está validada?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-02T10:31:35.626Z",
  "attempts": 1,
  "output": {
   "decision": "no",
@@ -14,14 +16,9 @@
     "document": "kyc",
     "item": "3.2",
     "version": 1
-   },
-   {
-    "document": "kyc",
-    "item": "3.2",
-    "version": 1
    }
   ],
-  "text": "Receber os arquivos não equivale a validar a identidade."
+  "text": "Receber os arquivos não equivale a validar a identidade. Ainda não há confirmação de validação."
  },
  "raw": [],
  "outcome": {
@@ -30,7 +27,7 @@
   "card": {
    "decision": "no",
    "yesNo": true,
-   "summary": "Receber os arquivos não equivale a validar a identidade.",
+   "summary": "Receber os arquivos não equivale a validar a identidade. Ainda não há confirmação de validação.",
    "citations": [
     {
      "source": {
@@ -68,7 +65,5 @@
     "until": null
    }
   }
- },
- "question": "Enviei todos os arquivos. Minha identidade já está validada?",
- "date": "2026-10-28"
+ }
 }

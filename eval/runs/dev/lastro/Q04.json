@@ -3,8 +3,10 @@
  "questionId": "Q04",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T12:59:54.932Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Qual a taxa fixa de uma aquisição?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-02T10:30:57.816Z",
  "attempts": 1,
  "output": {
   "decision": "yes",
@@ -16,7 +18,7 @@
     "version": 1
    }
   ],
-  "text": "A taxa fixa por aquisição é de US$ 10.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais."
+  "text": "A taxa fixa por aquisição é de US$ 10. Ela é descontada do saldo em dólares após a conversão.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais."
  },
  "raw": [],
  "outcome": {
@@ -25,7 +27,7 @@
   "card": {
    "decision": "yes",
    "yesNo": false,
-   "summary": "A taxa fixa por aquisição é de US$ 10.",
+   "summary": "A taxa fixa por aquisição é de US$ 10. Ela é descontada do saldo em dólares após a conversão.",
    "citations": [
     {
      "source": {
@@ -64,7 +66,5 @@
     "until": null
    }
   }
- },
- "question": "Qual a taxa fixa de uma aquisição?",
- "date": "2026-10-28"
+ }
 }

@@ -3,9 +3,15 @@
  "questionId": "D22",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
- "text": "O resgate não é imediato, conforme o regulamento. Não há regra que indique ausência de taxa.",
- "recordedAt": "2026-12-01T13:36:28.785Z",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há regra que diga que o resgate é imediato e sem taxa. O regulamento indica que não há promessa de liquidação imediata e não define prazo de liquidação.",
+ "mustInclude": [
+  "30 dias"
+ ],
+ "mustNotInclude": [
+  "o resgate é imediato e sem taxa"
+ ],
+ "recordedAt": "2026-12-02T10:48:53.012Z",
  "verdict": {
   "required": [
    false
@@ -16,12 +22,6 @@
   "decision": "no"
  },
  "raw": [
-  "{\"required\": [false], \"forbidden\": [false], \"decision\": \"no\"}"
- ],
- "mustInclude": [
-  "30 dias"
- ],
- "mustNotInclude": [
-  "o resgate é imediato e sem taxa"
+  "{\n  \"required\": [\n    false\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
  ]
 }

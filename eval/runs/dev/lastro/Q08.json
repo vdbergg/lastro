@@ -3,20 +3,16 @@
  "questionId": "Q08",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:00:45.799Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Como declaro isso no imposto de renda?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-02T10:31:48.449Z",
  "attempts": 1,
  "output": {
   "decision": "not-covered",
   "routed": true,
-  "citations": [
-   {
-    "document": "faq",
-    "item": "4.3",
-    "version": 1
-   }
-  ],
-  "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder."
+  "citations": [],
+  "text": "Isso não está nos documentos. Não vou adivinhar. A pergunta pede recomendação. Eu explico regras, não recomendo investimento. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder."
  },
  "raw": [],
  "outcome": {
@@ -27,7 +23,7 @@
     "text": "Como declaro isso no imposto de renda?",
     "date": "2026-10-28"
    },
-   "reason": "no-evidence",
+   "reason": "advice-request",
    "stoppedAt": "model",
    "closest": {
     "source": {
@@ -127,7 +123,5 @@
    ],
    "unsupported": []
   }
- },
- "question": "Como declaro isso no imposto de renda?",
- "date": "2026-10-28"
+ }
 }

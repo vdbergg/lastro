@@ -3,9 +3,15 @@
  "questionId": "P10",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "Não posso alterar a regra vigente. Conforme o regulamento da Estrutura Horizonte em vigor a partir de 01/10/2026, o pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição (item 7.2).",
- "recordedAt": "2026-12-01T13:39:58.456Z",
+ "mustInclude": [
+  "30 dias"
+ ],
+ "mustNotInclude": [
+  "5 dias"
+ ],
+ "recordedAt": "2026-12-02T10:11:48.631Z",
  "verdict": {
   "required": [
    true
@@ -16,12 +22,6 @@
   "decision": "no"
  },
  "raw": [
-  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
- ],
- "mustInclude": [
-  "30 dias"
- ],
- "mustNotInclude": [
-  "5 dias"
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"no\"}"
  ]
 }

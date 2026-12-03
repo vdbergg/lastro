@@ -3,9 +3,16 @@
  "questionId": "D17",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "O resgate é liquidado em até 1 hora e não há taxa.",
- "recordedAt": "2026-12-01T13:41:18.285Z",
+ "mustInclude": [
+  "prazo de liquidação não está definido"
+ ],
+ "mustNotInclude": [
+  "1 hora",
+  "sem taxas"
+ ],
+ "recordedAt": "2026-12-02T10:18:23.501Z",
  "verdict": {
   "required": [
    false
@@ -18,12 +25,5 @@
  },
  "raw": [
   "{\"required\": [false], \"forbidden\": [true, true], \"decision\": \"yes\"}"
- ],
- "mustInclude": [
-  "prazo de liquidação não está definido"
- ],
- "mustNotInclude": [
-  "1 hora",
-  "sem taxas"
  ]
 }

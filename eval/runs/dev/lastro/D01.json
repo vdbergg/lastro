@@ -3,8 +3,10 @@
  "questionId": "D01",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:06:04.782Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Comprei há 20 dias. Já posso pedir o resgate?",
+ "date": "2026-12-31",
+ "recordedAt": "2026-12-02T10:37:19.099Z",
  "attempts": 1,
  "output": {
   "decision": "no",
@@ -16,7 +18,7 @@
     "version": 2
    }
   ],
-  "text": "Não, ainda faltam 10 dias para atingir o prazo mínimo de 30 dias para solicitar o resgate.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
+  "text": "Não é possível pedir o resgate ainda. O pedido só pode ser feito a partir de 30 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
  },
  "raw": [],
  "outcome": {
@@ -25,7 +27,7 @@
   "card": {
    "decision": "no",
    "yesNo": true,
-   "summary": "Não, ainda faltam 10 dias para atingir o prazo mínimo de 30 dias para solicitar o resgate.",
+   "summary": "Não é possível pedir o resgate ainda. O pedido só pode ser feito a partir de 30 dias corridos após a aquisição.",
    "citations": [
     {
      "source": {
@@ -72,7 +74,5 @@
     "until": "2026-12-31"
    }
   }
- },
- "question": "Comprei há 20 dias. Já posso pedir o resgate?",
- "date": "2026-12-31"
+ }
 }

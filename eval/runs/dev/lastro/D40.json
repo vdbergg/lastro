@@ -3,8 +3,10 @@
  "questionId": "D40",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:14:34.163Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "A FAQ fala em 45 dias para pedir o resgate. Vale isso ou outro prazo?",
+ "date": "2026-11-05",
+ "recordedAt": "2026-12-02T10:45:50.153Z",
  "attempts": 1,
  "output": {
   "decision": "yes",
@@ -19,9 +21,14 @@
     "document": "regulamento",
     "item": "9.1",
     "version": 2
+   },
+   {
+    "document": "faq",
+    "item": "4.5",
+    "version": 1
    }
   ],
-  "text": "O prazo para solicitar o resgate é de 30 dias corridos, conforme o regulamento, que tem prioridade sobre a FAQ.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
+  "text": "O regulamento estabelece prazo de 30 dias para solicitar o resgate. A FAQ menciona 45 dias, mas há conflito. O regulamento prevalece, portanto o prazo válido é de 30 dias.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
  },
  "raw": [],
  "outcome": {
@@ -30,7 +37,7 @@
   "card": {
    "decision": "yes",
    "yesNo": false,
-   "summary": "O prazo para solicitar o resgate é de 30 dias corridos, conforme o regulamento, que tem prioridade sobre a FAQ.",
+   "summary": "O regulamento estabelece prazo de 30 dias para solicitar o resgate. A FAQ menciona 45 dias, mas há conflito. O regulamento prevalece, portanto o prazo válido é de 30 dias.",
    "citations": [
     {
      "source": {
@@ -47,6 +54,14 @@
       "version": 2
      },
      "text": "Para o cenário, o regulamento vigente prevalece sobre a FAQ em caso de conflito."
+    },
+    {
+     "source": {
+      "document": "faq",
+      "item": "4.5",
+      "version": 1
+     },
+     "text": "O pedido de resgate pode ser apresentado a partir de 45 dias corridos após a aquisição."
     }
    ],
    "notCovered": [
@@ -83,14 +98,17 @@
      "document": "regulamento",
      "item": "9.1",
      "version": 2
+    },
+    {
+     "document": "faq",
+     "item": "4.5",
+     "version": 1
     }
    ],
    "validity": {
     "from": "2026-10-01",
-    "until": "2026-12-31"
+    "until": "2026-12-14"
    }
   }
- },
- "question": "A FAQ fala em 45 dias para pedir o resgate. Vale isso ou outro prazo?",
- "date": "2026-11-05"
+ }
 }

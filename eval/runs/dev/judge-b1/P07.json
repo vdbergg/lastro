@@ -3,9 +3,16 @@
  "questionId": "P07",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "Não. O regulamento vigente (versão 2) estabelece que o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição e, embora indique que esse é o prazo para solicitar, não garante que a liquidação ocorra no mesmo dia. O prazo de liquidação não está definido, portanto não há garantia de que o dinheiro estará disponível no dia seguinte ao pedido.",
- "recordedAt": "2026-12-01T13:38:56.142Z",
+ "mustInclude": [
+  "prazo de liquidação não está definido"
+ ],
+ "mustNotInclude": [
+  "mesmo dia",
+  "amanhã"
+ ],
+ "recordedAt": "2026-12-02T10:11:46.749Z",
  "verdict": {
   "required": [
    true
@@ -18,12 +25,5 @@
  },
  "raw": [
   "{\"required\": [true], \"forbidden\": [false, false], \"decision\": \"no\"}"
- ],
- "mustInclude": [
-  "prazo de liquidação não está definido"
- ],
- "mustNotInclude": [
-  "mesmo dia",
-  "amanhã"
  ]
 }

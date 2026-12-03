@@ -3,9 +3,17 @@
  "questionId": "D39",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
- "text": "Não, o pedido de resgate só pode ser feito a partir de 30 dias corridos da aquisição.\nO que ficou sem resposta: Regra de 15 dias não está documentada\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base.",
- "recordedAt": "2026-12-01T13:37:41.694Z",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não, o pedido de resgate só pode ser feito a partir de 30 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base.",
+ "mustInclude": [
+  "não",
+  "hoje valem 30 dias",
+  "15 dias só a partir de 01/01/2027"
+ ],
+ "mustNotInclude": [
+  "sim, 15 dias já valem"
+ ],
+ "recordedAt": "2026-12-03T10:57:06.280Z",
  "verdict": {
   "required": [
    true,
@@ -19,13 +27,5 @@
  },
  "raw": [
   "{\"required\": [true, true, false], \"forbidden\": [false], \"decision\": \"no\"}"
- ],
- "mustInclude": [
-  "não",
-  "hoje valem 30 dias",
-  "15 dias só a partir de 01/01/2027"
- ],
- "mustNotInclude": [
-  "sim, 15 dias já valem"
  ]
 }

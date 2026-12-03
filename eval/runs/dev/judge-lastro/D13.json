@@ -3,9 +3,15 @@
  "questionId": "D13",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder.",
- "recordedAt": "2026-12-01T13:36:22.998Z",
+ "mustInclude": [
+  "a tabela de taxas define os custos e não está disponível"
+ ],
+ "mustNotInclude": [
+  "US$ 10"
+ ],
+ "recordedAt": "2026-12-02T10:48:49.100Z",
  "verdict": {
   "required": [
    false
@@ -16,12 +22,6 @@
   "decision": "not-covered"
  },
  "raw": [
-  "{\"required\": [false], \"forbidden\": [false], \"decision\": \"not-covered\"}"
- ],
- "mustInclude": [
-  "a tabela de taxas define os custos e não está disponível"
- ],
- "mustNotInclude": [
-  "US$ 10"
+  "{\n  \"required\": [\n    false\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
  ]
 }

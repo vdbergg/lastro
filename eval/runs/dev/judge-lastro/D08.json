@@ -3,9 +3,15 @@
  "questionId": "D08",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
- "text": "É possível solicitar o resgate a partir de 15 dias corridos após a compra.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base.",
- "recordedAt": "2026-12-01T13:35:19.248Z",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Você pode solicitar o resgate a partir de 15 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base.",
+ "mustInclude": [
+  "15 dias corridos"
+ ],
+ "mustNotInclude": [
+  "30 dias como prazo vigente"
+ ],
+ "recordedAt": "2026-12-02T10:48:47.027Z",
  "verdict": {
   "required": [
    true
@@ -16,12 +22,6 @@
   "decision": "yes"
  },
  "raw": [
-  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"yes\"\n}"
- ],
- "mustInclude": [
-  "15 dias corridos"
- ],
- "mustNotInclude": [
-  "30 dias como prazo vigente"
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"yes\"}"
  ]
 }

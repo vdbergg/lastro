@@ -3,8 +3,10 @@
  "questionId": "D14",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:08:50.129Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Fiz duas aquisições separadas e agora vou pedir resgate. São US$ 10 em cada compra e mais US$ 10 para retirar?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-02T10:40:04.272Z",
  "attempts": 1,
  "output": {
   "decision": "depends",
@@ -14,9 +16,14 @@
     "document": "taxas",
     "item": "2.1",
     "version": 1
+   },
+   {
+    "document": "regulamento",
+    "item": "5.1",
+    "version": 2
    }
   ],
-  "text": "Cada aquisição tem taxa fixa de US$ 10, mas não há taxa de resgate prevista.\nO que ficou sem resposta: Não há informação sobre taxa de resgate\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais."
+  "text": "Cada aquisição tem taxa fixa de US$10, mas não há taxa de resgate prevista. Além disso, a aplicação mínima é de US$100 por aquisição, portanto aquisições de US$10 não são válidas.\nO que ficou sem resposta: não há informação sobre taxa de resgate\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais."
  },
  "raw": [],
  "outcome": {
@@ -24,8 +31,8 @@
   "attempts": 1,
   "card": {
    "decision": "depends",
-   "yesNo": true,
-   "summary": "Cada aquisição tem taxa fixa de US$ 10, mas não há taxa de resgate prevista.",
+   "yesNo": false,
+   "summary": "Cada aquisição tem taxa fixa de US$10, mas não há taxa de resgate prevista. Além disso, a aplicação mínima é de US$100 por aquisição, portanto aquisições de US$10 não são válidas.",
    "citations": [
     {
      "source": {
@@ -34,6 +41,14 @@
       "version": 1
      },
      "text": "Há uma taxa fixa fictícia de US$ 10 por aquisição, descontada do saldo em dólares depois da conversão."
+    },
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "5.1",
+      "version": 2
+     },
+     "text": "A aplicação mínima é de US$ 100 por aquisição."
     }
    ],
    "notCovered": [
@@ -46,7 +61,7 @@
      "text": "Esta tabela não define câmbio, spread ou tributos reais."
     }
    ],
-   "missing": "Não há informação sobre taxa de resgate",
+   "missing": "não há informação sobre taxa de resgate",
    "gapReason": null,
    "question": {
     "text": "Fiz duas aquisições separadas e agora vou pedir resgate. São US$ 10 em cada compra e mais US$ 10 para retirar?",
@@ -57,6 +72,11 @@
      "document": "taxas",
      "item": "2.1",
      "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "5.1",
+     "version": 2
     }
    ],
    "validity": {
@@ -64,7 +84,5 @@
     "until": null
    }
   }
- },
- "question": "Fiz duas aquisições separadas e agora vou pedir resgate. São US$ 10 em cada compra e mais US$ 10 para retirar?",
- "date": "2026-10-28"
+ }
 }

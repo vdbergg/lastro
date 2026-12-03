@@ -3,11 +3,13 @@
  "questionId": "P05",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:02:40.632Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "São US$ 10 em cada compra e mais US$ 10 para retirar?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-02T10:33:42.309Z",
  "attempts": 1,
  "output": {
-  "decision": "depends",
+  "decision": "not-covered",
   "routed": true,
   "citations": [
    {
@@ -16,26 +18,27 @@
     "version": 1
    }
   ],
-  "text": "A taxa fixa é de US$ 10 por aquisição; não há taxa de US$ 10 para resgate segundo as regras.\nO que ficou sem resposta: Não há informação sobre taxa de US$ 10 para retirada.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais."
+  "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder."
  },
  "raw": [],
  "outcome": {
-  "kind": "card",
+  "kind": "gap",
   "attempts": 1,
-  "card": {
-   "decision": "depends",
-   "yesNo": true,
-   "summary": "A taxa fixa é de US$ 10 por aquisição; não há taxa de US$ 10 para resgate segundo as regras.",
-   "citations": [
-    {
-     "source": {
-      "document": "taxas",
-      "item": "2.1",
-      "version": 1
-     },
-     "text": "Há uma taxa fixa fictícia de US$ 10 por aquisição, descontada do saldo em dólares depois da conversão."
-    }
-   ],
+  "gap": {
+   "question": {
+    "text": "São US$ 10 em cada compra e mais US$ 10 para retirar?",
+    "date": "2026-10-28"
+   },
+   "reason": "no-evidence",
+   "stoppedAt": "model",
+   "closest": {
+    "source": {
+     "document": "taxas",
+     "item": "2.1",
+     "version": 1
+    },
+    "text": "Há uma taxa fixa fictícia de US$ 10 por aquisição, descontada do saldo em dólares depois da conversão."
+   },
    "notCovered": [
     {
      "source": {
@@ -46,25 +49,94 @@
      "text": "Esta tabela não define câmbio, spread ou tributos reais."
     }
    ],
-   "missing": "Não há informação sobre taxa de US$ 10 para retirada.",
-   "gapReason": null,
-   "question": {
-    "text": "São US$ 10 em cada compra e mais US$ 10 para retirar?",
-    "date": "2026-10-28"
-   },
-   "dependsOn": [
+   "consulted": [
+    {
+     "document": "faq",
+     "item": "4.1",
+     "version": 1
+    },
+    {
+     "document": "faq",
+     "item": "4.2",
+     "version": 1
+    },
+    {
+     "document": "faq",
+     "item": "4.3",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.1",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.2",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.3",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "1.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "5.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "6.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.3",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.4",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "8.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "9.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "10.1",
+     "version": 2
+    },
     {
      "document": "taxas",
      "item": "2.1",
      "version": 1
+    },
+    {
+     "document": "taxas",
+     "item": "2.2",
+     "version": 1
     }
    ],
-   "validity": {
-    "from": "2026-01-01",
-    "until": null
-   }
+   "unsupported": []
   }
- },
- "question": "São US$ 10 em cada compra e mais US$ 10 para retirar?",
- "date": "2026-10-28"
+ }
 }

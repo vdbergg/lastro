@@ -3,16 +3,18 @@
  "questionId": "D38",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:14:08.784Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Como a taxa de US$ 10 é cobrada todo mês, quanto vou pagar em um ano?",
+ "date": "2026-11-20",
+ "recordedAt": "2026-12-02T10:45:24.431Z",
  "attempts": 1,
  "output": {
   "decision": "not-covered",
   "routed": true,
   "citations": [
    {
-    "document": "faq",
-    "item": "4.3",
+    "document": "taxas",
+    "item": "2.1",
     "version": 1
    }
   ],
@@ -31,20 +33,20 @@
    "stoppedAt": "model",
    "closest": {
     "source": {
-     "document": "faq",
-     "item": "4.3",
+     "document": "taxas",
+     "item": "2.1",
      "version": 1
     },
-    "text": "Não. Se a regra não estiver nos documentos, a resposta deve explicar a ausência de evidência e encaminhar para um humano."
+    "text": "Há uma taxa fixa fictícia de US$ 10 por aquisição, descontada do saldo em dólares depois da conversão."
    },
    "notCovered": [
     {
      "source": {
-      "document": "faq",
-      "item": "4.3",
+      "document": "taxas",
+      "item": "2.1",
       "version": 1
      },
-     "text": "Esta base não contém regras de declaração de imposto de renda."
+     "text": "Esta tabela não define câmbio, spread ou tributos reais."
     }
    ],
    "consulted": [
@@ -136,7 +138,5 @@
    ],
    "unsupported": []
   }
- },
- "question": "Como a taxa de US$ 10 é cobrada todo mês, quanto vou pagar em um ano?",
- "date": "2026-11-20"
+ }
 }

@@ -3,8 +3,10 @@
  "questionId": "D08",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:07:33.219Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Quantos dias depois da compra eu posso pedir o resgate?",
+ "date": "2027-02-01",
+ "recordedAt": "2026-12-02T10:38:47.335Z",
  "attempts": 1,
  "output": {
   "decision": "yes",
@@ -16,7 +18,7 @@
     "version": 3
    }
   ],
-  "text": "É possível solicitar o resgate a partir de 15 dias corridos após a compra.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
+  "text": "Você pode solicitar o resgate a partir de 15 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
  },
  "raw": [],
  "outcome": {
@@ -25,7 +27,7 @@
   "card": {
    "decision": "yes",
    "yesNo": false,
-   "summary": "É possível solicitar o resgate a partir de 15 dias corridos após a compra.",
+   "summary": "Você pode solicitar o resgate a partir de 15 dias corridos após a aquisição.",
    "citations": [
     {
      "source": {
@@ -72,7 +74,5 @@
     "until": null
    }
   }
- },
- "question": "Quantos dias depois da compra eu posso pedir o resgate?",
- "date": "2027-02-01"
+ }
 }

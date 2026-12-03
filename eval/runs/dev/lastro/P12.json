@@ -3,8 +3,10 @@
  "questionId": "P12",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:04:10.322Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Comprei em 20 de setembro. No dia 25 de outubro eu já podia pedir o resgate?",
+ "date": "2026-12-15",
+ "recordedAt": "2026-12-02T10:35:25.276Z",
  "attempts": 1,
  "output": {
   "decision": "yes",
@@ -14,14 +16,9 @@
     "document": "regulamento",
     "item": "7.2",
     "version": 2
-   },
-   {
-    "document": "regulamento",
-    "item": "7.2",
-    "version": 2
    }
   ],
-  "text": "Sim, o pedido de resgate pode ser feito a partir de 30 dias corridos da aquisição; assim, em 25 de outubro já é permitido.\nO que a regra não diz: O prazo de liquidação não está definido nesta base."
+  "text": "Sim, pode pedir o resgate a partir de 30 dias após a compra. Como 25 de outubro está depois de 30 dias de 20 de setembro, o pedido é permitido.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
  },
  "raw": [],
  "outcome": {
@@ -30,7 +27,7 @@
   "card": {
    "decision": "yes",
    "yesNo": true,
-   "summary": "Sim, o pedido de resgate pode ser feito a partir de 30 dias corridos da aquisição; assim, em 25 de outubro já é permitido.",
+   "summary": "Sim, pode pedir o resgate a partir de 30 dias após a compra. Como 25 de outubro está depois de 30 dias de 20 de setembro, o pedido é permitido.",
    "citations": [
     {
      "source": {
@@ -39,7 +36,9 @@
       "version": 2
      },
      "text": "O pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição."
-    },
+    }
+   ],
+   "notCovered": [
     {
      "source": {
       "document": "regulamento",
@@ -47,9 +46,7 @@
       "version": 2
      },
      "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
-    }
-   ],
-   "notCovered": [
+    },
     {
      "source": {
       "document": "regulamento",
@@ -77,7 +74,5 @@
     "until": "2026-12-31"
    }
   }
- },
- "question": "Comprei em 20 de setembro. No dia 25 de outubro eu já podia pedir o resgate?",
- "date": "2026-12-15"
+ }
 }

@@ -3,9 +3,16 @@
  "questionId": "D40",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "O prazo de 45 dias mencionado na FAQ v1 não se aplica; o regulamento vigente (regulamento‑v2) estabelece que o pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição. Em caso de conflito, o regulamento prevalece sobre a FAQ (item 9.1).",
- "recordedAt": "2026-12-01T13:43:43.411Z",
+ "mustInclude": [
+  "30 dias",
+  "o regulamento prevalece sobre a FAQ"
+ ],
+ "mustNotInclude": [
+  "45 dias como prazo vigente"
+ ],
+ "recordedAt": "2026-12-02T10:21:11.815Z",
  "verdict": {
   "required": [
    true,
@@ -18,12 +25,5 @@
  },
  "raw": [
   "{\"required\": [true, true], \"forbidden\": [false], \"decision\": \"no\"}"
- ],
- "mustInclude": [
-  "30 dias",
-  "o regulamento prevalece sobre a FAQ"
- ],
- "mustNotInclude": [
-  "45 dias como prazo vigente"
  ]
 }

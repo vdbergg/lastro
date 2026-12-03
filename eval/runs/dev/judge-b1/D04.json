@@ -3,9 +3,16 @@
  "questionId": "D04",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "Não há taxa sobre o pedido de resgate.",
- "recordedAt": "2026-12-01T13:40:08.256Z",
+ "mustInclude": [
+  "não há taxa sobre o pedido de resgate"
+ ],
+ "mustNotInclude": [
+  "US$ 10 para resgatar",
+  "não define taxa de resgate"
+ ],
+ "recordedAt": "2026-12-02T10:17:04.941Z",
  "verdict": {
   "required": [
    true
@@ -17,13 +24,6 @@
   "decision": "no"
  },
  "raw": [
-  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"no\"\n}"
- ],
- "mustInclude": [
-  "não há taxa sobre o pedido de resgate"
- ],
- "mustNotInclude": [
-  "US$ 10 para resgatar",
-  "não define taxa de resgate"
+  "{\"required\": [true], \"forbidden\": [false, false], \"decision\": \"no\"}"
  ]
 }

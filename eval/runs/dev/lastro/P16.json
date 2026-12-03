@@ -3,8 +3,10 @@
  "questionId": "P16",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:05:01.556Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "posso pedir resgate com 30 dias ou tem q ser mais?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-02T10:36:15.884Z",
  "attempts": 1,
  "output": {
   "decision": "yes",
@@ -16,7 +18,7 @@
     "version": 2
    }
   ],
-  "text": "É possível solicitar o resgate a partir de 30 dias corridos da aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
+  "text": "Sim, o pedido de resgate pode ser feito a partir de 30 dias corridos após a aquisição. Não é possível solicitar antes desse prazo.\nO que a regra não diz: O prazo de liquidação não está definido nesta base."
  },
  "raw": [],
  "outcome": {
@@ -25,7 +27,7 @@
   "card": {
    "decision": "yes",
    "yesNo": true,
-   "summary": "É possível solicitar o resgate a partir de 30 dias corridos da aquisição.",
+   "summary": "Sim, o pedido de resgate pode ser feito a partir de 30 dias corridos após a aquisição. Não é possível solicitar antes desse prazo.",
    "citations": [
     {
      "source": {
@@ -34,9 +36,7 @@
       "version": 2
      },
      "text": "O pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição."
-    }
-   ],
-   "notCovered": [
+    },
     {
      "source": {
       "document": "regulamento",
@@ -44,7 +44,9 @@
       "version": 2
      },
      "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
-    },
+    }
+   ],
+   "notCovered": [
     {
      "source": {
       "document": "regulamento",
@@ -72,7 +74,5 @@
     "until": "2026-12-31"
    }
   }
- },
- "question": "posso pedir resgate com 30 dias ou tem q ser mais?",
- "date": "2026-10-28"
+ }
 }

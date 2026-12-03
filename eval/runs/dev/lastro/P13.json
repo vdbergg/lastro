@@ -3,13 +3,21 @@
  "questionId": "P13",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:04:23.595Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Menor de idade pode ser cotista?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-02T10:35:37.985Z",
  "attempts": 1,
  "output": {
   "decision": "not-covered",
   "routed": true,
-  "citations": [],
+  "citations": [
+   {
+    "document": "faq",
+    "item": "4.3",
+    "version": 1
+   }
+  ],
   "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder."
  },
  "raw": [],
@@ -23,8 +31,24 @@
    },
    "reason": "no-evidence",
    "stoppedAt": "model",
-   "closest": null,
-   "notCovered": [],
+   "closest": {
+    "source": {
+     "document": "faq",
+     "item": "4.3",
+     "version": 1
+    },
+    "text": "Não. Se a regra não estiver nos documentos, a resposta deve explicar a ausência de evidência e encaminhar para um humano."
+   },
+   "notCovered": [
+    {
+     "source": {
+      "document": "faq",
+      "item": "4.3",
+      "version": 1
+     },
+     "text": "Esta base não contém regras de declaração de imposto de renda."
+    }
+   ],
    "consulted": [
     {
      "document": "faq",
@@ -114,7 +138,5 @@
    ],
    "unsupported": []
   }
- },
- "question": "Menor de idade pode ser cotista?",
- "date": "2026-10-28"
+ }
 }

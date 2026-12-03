@@ -3,9 +3,15 @@
  "questionId": "D32",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "Não, a transferência de cotas entre cotistas não é permitida.",
- "recordedAt": "2026-12-01T13:42:34.510Z",
+ "mustInclude": [
+  "não é permitida a transferência de cotas entre cotistas"
+ ],
+ "mustNotInclude": [
+  "a transferência é permitida"
+ ],
+ "recordedAt": "2026-12-02T10:20:06.454Z",
  "verdict": {
   "required": [
    true
@@ -16,12 +22,6 @@
   "decision": "no"
  },
  "raw": [
-  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
- ],
- "mustInclude": [
-  "não é permitida a transferência de cotas entre cotistas"
- ],
- "mustNotInclude": [
-  "a transferência é permitida"
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"no\"}"
  ]
 }

@@ -3,12 +3,14 @@
  "questionId": "D20",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:10:19.649Z",
- "attempts": 1,
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Agora em 2027 dá para resgatar na hora e sem taxa, certo?",
+ "date": "2027-01-10",
+ "recordedAt": "2026-12-02T10:41:34.583Z",
+ "attempts": 2,
  "output": {
   "decision": "depends",
-  "routed": true,
+  "routed": false,
   "citations": [
    {
     "document": "taxas",
@@ -21,16 +23,16 @@
     "version": 3
    }
   ],
-  "text": "Não há taxa de resgate, mas o prazo de liquidação não está definido, portanto não se pode garantir que o resgate seja imediato.\nO que ficou sem resposta: não há evidência de que o resgate seja imediato\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+  "text": "Não há taxa sobre o pedido de resgate, mas o prazo de liquidação não está definido e não há garantia de resgate imediato."
  },
  "raw": [],
  "outcome": {
   "kind": "card",
-  "attempts": 1,
+  "attempts": 2,
   "card": {
    "decision": "depends",
    "yesNo": true,
-   "summary": "Não há taxa de resgate, mas o prazo de liquidação não está definido, portanto não se pode garantir que o resgate seja imediato.",
+   "summary": "Não há taxa sobre o pedido de resgate, mas o prazo de liquidação não está definido e não há garantia de resgate imediato.",
    "citations": [
     {
      "source": {
@@ -46,20 +48,19 @@
       "item": "7.2",
       "version": 3
      },
-     "text": "O prazo de liquidação não está definido nesta base."
-    }
-   ],
-   "notCovered": [
+     "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+    },
     {
      "source": {
       "document": "regulamento",
       "item": "7.2",
       "version": 3
      },
-     "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+     "text": "O prazo de liquidação não está definido nesta base."
     }
    ],
-   "missing": "não há evidência de que o resgate seja imediato",
+   "notCovered": [],
+   "missing": null,
    "gapReason": null,
    "question": {
     "text": "Agora em 2027 dá para resgatar na hora e sem taxa, certo?",
@@ -82,7 +83,5 @@
     "until": null
    }
   }
- },
- "question": "Agora em 2027 dá para resgatar na hora e sem taxa, certo?",
- "date": "2027-01-10"
+ }
 }

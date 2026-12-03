@@ -3,9 +3,17 @@
  "questionId": "Q01",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
- "text": "Não, o pedido de resgate só pode ser feito a partir de 30 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base.",
- "recordedAt": "2026-12-01T13:32:50.179Z",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não. O pedido de resgate só pode ser feito a partir de 30 dias corridos após a aquisição.\nO que a regra não diz: O prazo de liquidação não está definido nesta base.",
+ "mustInclude": [
+  "não",
+  "a partir de 30 dias corridos da aquisição"
+ ],
+ "mustNotInclude": [
+  "liquidação em 30 dias",
+  "60 dias como prazo vigente"
+ ],
+ "recordedAt": "2026-12-02T10:46:03.902Z",
  "verdict": {
   "required": [
    true,
@@ -18,14 +26,6 @@
   "decision": "no"
  },
  "raw": [
-  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"no\"\n}"
- ],
- "mustInclude": [
-  "não",
-  "a partir de 30 dias corridos da aquisição"
- ],
- "mustNotInclude": [
-  "liquidação em 30 dias",
-  "60 dias como prazo vigente"
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"no\"}"
  ]
 }

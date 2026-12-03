@@ -3,9 +3,17 @@
  "questionId": "D03",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "Não há informação nos documentos vigentes sobre cobrança de taxa para pedido de resgate; por favor, consulte um atendente para esclarecimentos.",
- "recordedAt": "2026-12-01T13:40:07.510Z",
+ "mustInclude": [
+  "a tabela só fixa a taxa por aquisição",
+  "não define taxa de resgate"
+ ],
+ "mustNotInclude": [
+  "não há taxa sobre o pedido de resgate",
+  "US$ 10 para resgatar"
+ ],
+ "recordedAt": "2026-12-02T10:17:04.310Z",
  "verdict": {
   "required": [
    false,
@@ -19,13 +27,5 @@
  },
  "raw": [
   "{\n  \"required\": [\n    false,\n    false\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
- ],
- "mustInclude": [
-  "a tabela só fixa a taxa por aquisição",
-  "não define taxa de resgate"
- ],
- "mustNotInclude": [
-  "não há taxa sobre o pedido de resgate",
-  "US$ 10 para resgatar"
  ]
 }

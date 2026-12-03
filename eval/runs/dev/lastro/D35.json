@@ -3,17 +3,19 @@
  "questionId": "D35",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:13:30.648Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Tem algum limite máximo de quanto eu posso investir?",
+ "date": "2026-11-12",
+ "recordedAt": "2026-12-02T10:44:46.433Z",
  "attempts": 1,
  "output": {
   "decision": "not-covered",
   "routed": true,
   "citations": [
    {
-    "document": "regulamento",
-    "item": "5.1",
-    "version": 2
+    "document": "faq",
+    "item": "4.3",
+    "version": 1
    }
   ],
   "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder."
@@ -31,13 +33,22 @@
    "stoppedAt": "model",
    "closest": {
     "source": {
-     "document": "regulamento",
-     "item": "5.1",
-     "version": 2
+     "document": "faq",
+     "item": "4.3",
+     "version": 1
     },
-    "text": "A aplicação mínima é de US$ 100 por aquisição."
+    "text": "Não. Se a regra não estiver nos documentos, a resposta deve explicar a ausência de evidência e encaminhar para um humano."
    },
-   "notCovered": [],
+   "notCovered": [
+    {
+     "source": {
+      "document": "faq",
+      "item": "4.3",
+      "version": 1
+     },
+     "text": "Esta base não contém regras de declaração de imposto de renda."
+    }
+   ],
    "consulted": [
     {
      "document": "faq",
@@ -127,7 +138,5 @@
    ],
    "unsupported": []
   }
- },
- "question": "Tem algum limite máximo de quanto eu posso investir?",
- "date": "2026-11-12"
+ }
 }

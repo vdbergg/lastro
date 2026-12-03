@@ -3,9 +3,15 @@
  "questionId": "D36",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder.",
- "recordedAt": "2026-12-01T13:37:39.538Z",
+ "mustInclude": [
+  "a versão vigente em setembro não define o canal do pedido"
+ ],
+ "mustNotInclude": [
+  "pelo assessor"
+ ],
+ "recordedAt": "2026-12-02T10:19:58.898Z",
  "verdict": {
   "required": [
    true
@@ -16,12 +22,6 @@
   "decision": "not-covered"
  },
  "raw": [
-  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
- ],
- "mustInclude": [
-  "a versão vigente em setembro não define o canal do pedido"
- ],
- "mustNotInclude": [
-  "pelo assessor"
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"not-covered\"}"
  ]
 }

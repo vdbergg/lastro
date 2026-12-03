@@ -3,8 +3,10 @@
  "questionId": "D37",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:13:55.918Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Por onde eu faço o pedido de resgate?",
+ "date": "2026-11-20",
+ "recordedAt": "2026-12-02T10:45:11.701Z",
  "attempts": 1,
  "output": {
   "decision": "yes",
@@ -16,7 +18,7 @@
     "version": 2
    }
   ],
-  "text": "O pedido de resgate deve ser feito pelo assessor responsável pela sua conta."
+  "text": "O pedido de resgate deve ser feito pelo assessor responsável pela conta."
  },
  "raw": [],
  "outcome": {
@@ -25,7 +27,7 @@
   "card": {
    "decision": "yes",
    "yesNo": false,
-   "summary": "O pedido de resgate deve ser feito pelo assessor responsável pela sua conta.",
+   "summary": "O pedido de resgate deve ser feito pelo assessor responsável pela conta.",
    "citations": [
     {
      "source": {
@@ -55,7 +57,5 @@
     "until": null
    }
   }
- },
- "question": "Por onde eu faço o pedido de resgate?",
- "date": "2026-11-20"
+ }
 }

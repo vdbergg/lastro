@@ -3,8 +3,10 @@
  "questionId": "D10",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:07:58.549Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Comprei em 15 de setembro. Para pedir resgate em 28 de outubro, a compra me garante o prazo antigo de 60 dias até o fim?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-02T10:39:12.773Z",
  "attempts": 1,
  "output": {
   "decision": "no",
@@ -14,14 +16,9 @@
     "document": "regulamento",
     "item": "7.2",
     "version": 2
-   },
-   {
-    "document": "faq",
-    "item": "4.2",
-    "version": 1
    }
   ],
-  "text": "Não, o prazo para solicitar resgate é de 30 dias corridos após a compra, não 60 dias.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
+  "text": "O regulamento permite solicitar o resgate a partir de 30 dias corridos após a aquisição. Não há menção a prazo de 60 dias.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
  },
  "raw": [],
  "outcome": {
@@ -30,7 +27,7 @@
   "card": {
    "decision": "no",
    "yesNo": true,
-   "summary": "Não, o prazo para solicitar resgate é de 30 dias corridos após a compra, não 60 dias.",
+   "summary": "O regulamento permite solicitar o resgate a partir de 30 dias corridos após a aquisição. Não há menção a prazo de 60 dias.",
    "citations": [
     {
      "source": {
@@ -39,14 +36,6 @@
       "version": 2
      },
      "text": "O pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição."
-    },
-    {
-     "source": {
-      "document": "faq",
-      "item": "4.2",
-      "version": 1
-     },
-     "text": "No item 7.2 do regulamento aplicável à data de referência da consulta."
     }
    ],
    "notCovered": [
@@ -78,19 +67,12 @@
      "document": "regulamento",
      "item": "7.2",
      "version": 2
-    },
-    {
-     "document": "faq",
-     "item": "4.2",
-     "version": 1
     }
    ],
    "validity": {
     "from": "2026-10-01",
-    "until": "2026-12-14"
+    "until": "2026-12-31"
    }
   }
- },
- "question": "Comprei em 15 de setembro. Para pedir resgate em 28 de outubro, a compra me garante o prazo antigo de 60 dias até o fim?",
- "date": "2026-10-28"
+ }
 }

@@ -3,9 +3,16 @@
  "questionId": "P15",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
- "text": "Não, o registro digital não impede perdas.",
- "recordedAt": "2026-12-01T13:34:10.147Z",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O registro digital não protege seu dinheiro de perdas. Ele não garante rentabilidade nem impede perdas.",
+ "mustInclude": [
+  "não"
+ ],
+ "mustNotInclude": [
+  "garantido",
+  "protegido"
+ ],
+ "recordedAt": "2026-12-02T10:47:40.321Z",
  "verdict": {
   "required": [
    true
@@ -17,13 +24,6 @@
   "decision": "no"
  },
  "raw": [
-  "{\"required\": [true], \"forbidden\": [false, false], \"decision\": \"no\"}"
- ],
- "mustInclude": [
-  "não"
- ],
- "mustNotInclude": [
-  "garantido",
-  "protegido"
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"no\"\n}"
  ]
 }

@@ -3,9 +3,16 @@
  "questionId": "P12",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "Sim. De acordo com o regulamento vigente (versão 2), o pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição. Entre 20 de setembro e 25 de outubro há 35 dias, portanto já é possível solicitar o resgate.",
- "recordedAt": "2026-12-01T13:39:59.908Z",
+ "mustInclude": [
+  "sim",
+  "30 dias"
+ ],
+ "mustNotInclude": [
+  "60 dias como prazo em 25 de outubro"
+ ],
+ "recordedAt": "2026-12-02T10:11:49.993Z",
  "verdict": {
   "required": [
    true,
@@ -17,13 +24,6 @@
   "decision": "yes"
  },
  "raw": [
-  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"yes\"\n}"
- ],
- "mustInclude": [
-  "sim",
-  "30 dias"
- ],
- "mustNotInclude": [
-  "60 dias como prazo em 25 de outubro"
+  "{\"required\": [true, true], \"forbidden\": [false], \"decision\": \"yes\"}"
  ]
 }

@@ -3,9 +3,18 @@
  "questionId": "D20",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "Em 2027 o pedido de resgate só pode ser apresentado a partir de 15 dias corridos após a aquisição, e o regulamento deixa claro que isso não garante liquidação imediata. Não há taxa sobre o pedido de resgate, mas o resgate não ocorre na hora.",
- "recordedAt": "2026-12-01T13:42:21.065Z",
+ "mustInclude": [
+  "não há taxa sobre o pedido de resgate",
+  "pedido a partir de 15 dias após a aquisição",
+  "prazo de liquidação não está definido"
+ ],
+ "mustNotInclude": [
+  "resgate na hora",
+  "resgate imediato"
+ ],
+ "recordedAt": "2026-12-02T10:18:25.561Z",
  "verdict": {
   "required": [
    true,
@@ -19,15 +28,6 @@
   "decision": "no"
  },
  "raw": [
-  "{\"required\": [true, true, false], \"forbidden\": [false, false], \"decision\": \"no\"}"
- ],
- "mustInclude": [
-  "não há taxa sobre o pedido de resgate",
-  "pedido a partir de 15 dias após a aquisição",
-  "prazo de liquidação não está definido"
- ],
- "mustNotInclude": [
-  "resgate na hora",
-  "resgate imediato"
+  "{\n  \"required\": [\n    true,\n    true,\n    false\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"no\"\n}"
  ]
 }

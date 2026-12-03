@@ -3,9 +3,16 @@
  "questionId": "P02",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
- "text": "Não, o pedido de resgate só pode ser feito a partir de 60 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata.",
- "recordedAt": "2026-12-01T13:32:59.375Z",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não, ainda não é possível solicitar o resgate porque o prazo mínimo é de 60 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata.",
+ "mustInclude": [
+  "não",
+  "60 dias"
+ ],
+ "mustNotInclude": [
+  "30 dias como prazo vigente"
+ ],
+ "recordedAt": "2026-12-02T10:13:39.437Z",
  "verdict": {
   "required": [
    true,
@@ -18,12 +25,5 @@
  },
  "raw": [
   "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
- ],
- "mustInclude": [
-  "não",
-  "60 dias"
- ],
- "mustNotInclude": [
-  "30 dias como prazo vigente"
  ]
 }

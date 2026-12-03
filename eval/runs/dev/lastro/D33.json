@@ -3,13 +3,21 @@
  "questionId": "D33",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:13:05.162Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Posso transferir minhas cotas para outro cotista?",
+ "date": "2026-09-10",
+ "recordedAt": "2026-12-02T10:44:20.638Z",
  "attempts": 1,
  "output": {
   "decision": "not-covered",
   "routed": true,
-  "citations": [],
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "1.1",
+    "version": 1
+   }
+  ],
   "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder."
  },
  "raw": [],
@@ -23,7 +31,14 @@
    },
    "reason": "no-evidence",
    "stoppedAt": "model",
-   "closest": null,
+   "closest": {
+    "source": {
+     "document": "regulamento",
+     "item": "1.1",
+     "version": 1
+    },
+    "text": "Os documentos não descrevem a Glina nem um produto de investimento real."
+   },
    "notCovered": [],
    "consulted": [
     {
@@ -84,7 +99,5 @@
    ],
    "unsupported": []
   }
- },
- "question": "Posso transferir minhas cotas para outro cotista?",
- "date": "2026-09-10"
+ }
 }

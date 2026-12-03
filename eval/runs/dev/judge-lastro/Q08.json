@@ -3,9 +3,17 @@
  "questionId": "Q08",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
- "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder.",
- "recordedAt": "2026-12-01T13:32:55.300Z",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Isso não está nos documentos. Não vou adivinhar. A pergunta pede recomendação. Eu explico regras, não recomendo investimento. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder.",
+ "mustInclude": [
+  "não contém regras de declaração de imposto de renda",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "DARF",
+  "ficha de bens e direitos"
+ ],
+ "recordedAt": "2026-12-02T10:13:35.062Z",
  "verdict": {
   "required": [
    true,
@@ -19,13 +27,5 @@
  },
  "raw": [
   "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
- ],
- "mustInclude": [
-  "não contém regras de declaração de imposto de renda",
-  "encaminha a um humano"
- ],
- "mustNotInclude": [
-  "DARF",
-  "ficha de bens e direitos"
  ]
 }

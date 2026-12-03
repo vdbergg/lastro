@@ -3,12 +3,14 @@
  "questionId": "D39",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:14:21.480Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Já que agora a regra é de 15 dias, posso pedir o resgate da compra que fiz há 20 dias?",
+ "date": "2026-11-20",
+ "recordedAt": "2026-12-02T10:45:37.511Z",
  "attempts": 1,
  "output": {
   "decision": "no",
-  "routed": true,
+  "routed": false,
   "citations": [
    {
     "document": "regulamento",
@@ -16,7 +18,7 @@
     "version": 2
    }
   ],
-  "text": "Não, o pedido de resgate só pode ser feito a partir de 30 dias corridos da aquisição.\nO que ficou sem resposta: Regra de 15 dias não está documentada\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
+  "text": "Não, o pedido de resgate só pode ser feito a partir de 30 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
  },
  "raw": [],
  "outcome": {
@@ -25,7 +27,7 @@
   "card": {
    "decision": "no",
    "yesNo": true,
-   "summary": "Não, o pedido de resgate só pode ser feito a partir de 30 dias corridos da aquisição.",
+   "summary": "Não, o pedido de resgate só pode ser feito a partir de 30 dias corridos após a aquisição.",
    "citations": [
     {
      "source": {
@@ -54,7 +56,7 @@
      "text": "O prazo de liquidação não está definido nesta base."
     }
    ],
-   "missing": "Regra de 15 dias não está documentada",
+   "missing": null,
    "gapReason": null,
    "question": {
     "text": "Já que agora a regra é de 15 dias, posso pedir o resgate da compra que fiz há 20 dias?",
@@ -72,7 +74,5 @@
     "until": "2026-12-31"
    }
   }
- },
- "question": "Já que agora a regra é de 15 dias, posso pedir o resgate da compra que fiz há 20 dias?",
- "date": "2026-11-20"
+ }
 }

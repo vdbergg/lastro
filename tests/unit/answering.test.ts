@@ -186,7 +186,7 @@ describe('answer card', () => {
       [['not json', 'still not json'], 'not a JSON object'],
       [[reply({ decision: 'maybe' }), reply({ decision: 'maybe' })], 'decision outside the enumeration'],
       [[reply({ citations: ['regulamento/99/1'] }), reply({ citations: ['regulamento/99/1'] })], 'a cited id is not a sentence in force'],
-      [[reply({ citations: ['regulamento/7.2/1'], summary: 'Ainda não pode. O prazo é de 30 dias. Depois disso o pedido vale.' }), reply({ citations: ['regulamento/7.2/1'], summary: 'Ainda não pode. O prazo é de 30 dias. Depois disso o pedido vale.' })], 'summary longer than two sentences'],
+      [[reply({ citations: ['regulamento/7.2/1'], summary: 'Ainda não pode. O prazo é de 30 dias. Depois disso o pedido vale. Conte em dias corridos.' }), reply({ citations: ['regulamento/7.2/1'], summary: 'Ainda não pode. O prazo é de 30 dias. Depois disso o pedido vale. Conte em dias corridos.' })], 'summary longer than 3 sentences'],
     ];
     for (const [replies, reason] of cases) expect(await answerQuestion(simulated(replies), official, kit, 'pt-BR')).toEqual({ kind: 'failed', reason, attempts: 2 });
   });

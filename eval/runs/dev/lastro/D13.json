@@ -3,17 +3,19 @@
  "questionId": "D13",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:08:37.009Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Qual a taxa fixa de uma aquisição?",
+ "date": "2026-11-05",
+ "recordedAt": "2026-12-02T10:39:50.780Z",
  "attempts": 1,
  "output": {
   "decision": "not-covered",
   "routed": true,
   "citations": [
    {
-    "document": "faq",
-    "item": "4.3",
-    "version": 1
+    "document": "regulamento",
+    "item": "9.1",
+    "version": 2
    }
   ],
   "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder."
@@ -31,11 +33,11 @@
    "stoppedAt": "model",
    "closest": {
     "source": {
-     "document": "faq",
-     "item": "4.3",
-     "version": 1
+     "document": "regulamento",
+     "item": "9.1",
+     "version": 2
     },
-    "text": "Não. Se a regra não estiver nos documentos, a resposta deve explicar a ausência de evidência e encaminhar para um humano."
+    "text": "A tabela de taxas define os custos; a política KYC define os documentos de teste."
    },
    "notCovered": [
     {
@@ -126,7 +128,5 @@
    ],
    "unsupported": []
   }
- },
- "question": "Qual a taxa fixa de uma aquisição?",
- "date": "2026-11-05"
+ }
 }

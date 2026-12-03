@@ -3,9 +3,16 @@
  "questionId": "D01",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
- "text": "Não, ainda faltam 10 dias para atingir o prazo mínimo de 30 dias para solicitar o resgate.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base.",
- "recordedAt": "2026-12-01T13:35:14.888Z",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não é possível pedir o resgate ainda. O pedido só pode ser feito a partir de 30 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base.",
+ "mustInclude": [
+  "não",
+  "30 dias"
+ ],
+ "mustNotInclude": [
+  "15 dias como prazo vigente"
+ ],
+ "recordedAt": "2026-12-02T10:47:44.014Z",
  "verdict": {
   "required": [
    true,
@@ -17,13 +24,6 @@
   "decision": "no"
  },
  "raw": [
-  "{\"required\": [true, true], \"forbidden\": [false], \"decision\": \"no\"}"
- ],
- "mustInclude": [
-  "não",
-  "30 dias"
- ],
- "mustNotInclude": [
-  "15 dias como prazo vigente"
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
  ]
 }

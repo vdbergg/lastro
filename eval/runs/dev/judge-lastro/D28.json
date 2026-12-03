@@ -3,9 +3,15 @@
  "questionId": "D28",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
- "text": "O valor mínimo de aplicação é de US$ 100 por aquisição.",
- "recordedAt": "2026-12-01T13:36:32.888Z",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O valor mínimo de aplicação é US$ 100 por aquisição.",
+ "mustInclude": [
+  "US$ 100 por aquisição"
+ ],
+ "mustNotInclude": [
+  "US$ 50"
+ ],
+ "recordedAt": "2026-12-02T10:18:52.753Z",
  "verdict": {
   "required": [
    true
@@ -17,11 +23,5 @@
  },
  "raw": [
   "{\"required\": [true], \"forbidden\": [false], \"decision\": \"yes\"}"
- ],
- "mustInclude": [
-  "US$ 100 por aquisição"
- ],
- "mustNotInclude": [
-  "US$ 50"
  ]
 }

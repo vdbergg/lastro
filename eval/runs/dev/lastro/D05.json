@@ -3,8 +3,10 @@
  "questionId": "D05",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:06:55.468Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Como eu peço o extrato das minhas cotas?",
+ "date": "2026-12-14",
+ "recordedAt": "2026-12-02T10:38:09.782Z",
  "attempts": 1,
  "output": {
   "decision": "not-covered",
@@ -45,6 +47,14 @@
       "version": 1
      },
      "text": "Esta base não contém regras de declaração de imposto de renda."
+    },
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "1.1",
+      "version": 2
+     },
+     "text": "Os documentos não descrevem a Glina nem um produto real."
     }
    ],
    "consulted": [
@@ -136,7 +146,5 @@
    ],
    "unsupported": []
   }
- },
- "question": "Como eu peço o extrato das minhas cotas?",
- "date": "2026-12-14"
+ }
 }

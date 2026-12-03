@@ -3,8 +3,10 @@
  "questionId": "P06",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:02:53.245Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Qual câmbio vocês usam na conversão para dólar?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-02T10:33:55.081Z",
  "attempts": 1,
  "output": {
   "decision": "not-covered",
@@ -127,7 +129,5 @@
    ],
    "unsupported": []
   }
- },
- "question": "Qual câmbio vocês usam na conversão para dólar?",
- "date": "2026-10-28"
+ }
 }

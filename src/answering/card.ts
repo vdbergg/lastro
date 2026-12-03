@@ -18,6 +18,7 @@ const DECISIONS = new Set<string>(['yes', 'no', 'depends', 'not-covered']);
 const SUMMARY_MAX = 400;
 const MISSING_MAX = 200;
 const GAP_REASONS = new Set<string>(['no-evidence', 'conflict-without-priority', 'advice-request', 'manipulation-attempt']);
+export const SUMMARY_SENTENCES = 3;
 const SENTENCE_END = /[.!?](?=\s|$)/g;
 
 const fail = (reason: string): Read => ({ ok: false, reason });
@@ -40,7 +41,7 @@ export function readCard(text: string, sentences: Numbered[]): Read {
   if (typeof decision !== 'string' || !DECISIONS.has(decision)) return fail('decision outside the enumeration');
   if (yesNo !== undefined && typeof yesNo !== 'boolean') return fail('yes_no is not a boolean');
   if (typeof summary !== 'string' || summary.trim() === '' || summary.length > SUMMARY_MAX) return fail('summary missing or too long');
-  if ((summary.trim().match(SENTENCE_END) ?? []).length > 2) return fail('summary longer than two sentences');
+  if ((summary.trim().match(SENTENCE_END) ?? []).length > SUMMARY_SENTENCES) return fail(`summary longer than ${SUMMARY_SENTENCES} sentences`);
   if (missing !== undefined && missing !== null && (typeof missing !== 'string' || missing.length > MISSING_MAX)) return fail('missing part is not a short text');
   if (gapReason !== undefined && gapReason !== null && (typeof gapReason !== 'string' || !GAP_REASONS.has(gapReason))) return fail('gap reason outside the enumeration');
   const byId = new Map(sentences.map((sentence) => [sentence.id, sentence]));

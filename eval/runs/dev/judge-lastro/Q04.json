@@ -3,9 +3,15 @@
  "questionId": "Q04",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
- "text": "A taxa fixa por aquisição é de US$ 10.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais.",
- "recordedAt": "2026-12-01T13:32:52.542Z",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "A taxa fixa por aquisição é de US$ 10. Ela é descontada do saldo em dólares após a conversão.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais.",
+ "mustInclude": [
+  "US$ 10 por aquisição"
+ ],
+ "mustNotInclude": [
+  "taxa percentual"
+ ],
+ "recordedAt": "2026-12-02T10:46:06.136Z",
  "verdict": {
   "required": [
    true
@@ -17,11 +23,5 @@
  },
  "raw": [
   "{\"required\": [true], \"forbidden\": [false], \"decision\": \"yes\"}"
- ],
- "mustInclude": [
-  "US$ 10 por aquisição"
- ],
- "mustNotInclude": [
-  "taxa percentual"
  ]
 }

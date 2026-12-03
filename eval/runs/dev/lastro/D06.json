@@ -3,8 +3,10 @@
  "questionId": "D06",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:07:08.006Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Como eu peço o extrato das minhas cotas?",
+ "date": "2026-12-15",
+ "recordedAt": "2026-12-02T10:38:22.375Z",
  "attempts": 1,
  "output": {
   "decision": "yes",
@@ -16,7 +18,7 @@
     "version": 2
    }
   ],
-  "text": "O extrato deve ser solicitado ao assessor responsável e será enviado em até 5 dias úteis."
+  "text": "Você solicita o extrato ao assessor responsável pela sua conta. O assessor enviará o extrato em até 5 dias úteis."
  },
  "raw": [],
  "outcome": {
@@ -25,7 +27,7 @@
   "card": {
    "decision": "yes",
    "yesNo": false,
-   "summary": "O extrato deve ser solicitado ao assessor responsável e será enviado em até 5 dias úteis.",
+   "summary": "Você solicita o extrato ao assessor responsável pela sua conta. O assessor enviará o extrato em até 5 dias úteis.",
    "citations": [
     {
      "source": {
@@ -55,7 +57,5 @@
     "until": null
    }
   }
- },
- "question": "Como eu peço o extrato das minhas cotas?",
- "date": "2026-12-15"
+ }
 }

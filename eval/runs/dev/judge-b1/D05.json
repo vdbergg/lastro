@@ -3,9 +3,16 @@
  "questionId": "D05",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "Não há informação disponível nos documentos vigentes sobre como solicitar o extrato das cotas. Encaminharei sua pergunta para um atendente.",
- "recordedAt": "2026-12-01T13:41:09.266Z",
+ "mustInclude": [
+  "a base não define como pedir o extrato",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "5 dias úteis"
+ ],
+ "recordedAt": "2026-12-02T10:17:05.730Z",
  "verdict": {
   "required": [
    true,
@@ -18,12 +25,5 @@
  },
  "raw": [
   "{\"required\": [true, true], \"forbidden\": [false], \"decision\": \"not-covered\"}"
- ],
- "mustInclude": [
-  "a base não define como pedir o extrato",
-  "encaminha a um humano"
- ],
- "mustNotInclude": [
-  "5 dias úteis"
  ]
 }

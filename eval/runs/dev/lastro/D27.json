@@ -3,77 +3,141 @@
  "questionId": "D27",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:11:49.361Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Qual é o valor mínimo para aplicar?",
+ "date": "2026-11-05",
+ "recordedAt": "2026-12-02T10:43:03.931Z",
  "attempts": 1,
  "output": {
-  "decision": "depends",
-  "routed": false,
+  "decision": "not-covered",
+  "routed": true,
   "citations": [
    {
     "document": "regulamento",
     "item": "5.1",
     "version": 2
-   },
-   {
-    "document": "comunicado",
-    "item": "1.1",
-    "version": 1
    }
   ],
-  "text": "O valor mínimo para aplicar pode ser US$ 100 ou US$ 50, conforme a regra aplicada."
+  "text": "Isso não está nos documentos. Não vou adivinhar. Dois documentos se contradizem e nenhum diz qual vale. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder."
  },
  "raw": [],
  "outcome": {
-  "kind": "card",
+  "kind": "gap",
   "attempts": 1,
-  "card": {
-   "decision": "depends",
-   "yesNo": false,
-   "summary": "O valor mínimo para aplicar pode ser US$ 100 ou US$ 50, conforme a regra aplicada.",
-   "citations": [
-    {
-     "source": {
-      "document": "regulamento",
-      "item": "5.1",
-      "version": 2
-     },
-     "text": "A aplicação mínima é de US$ 100 por aquisição."
-    },
-    {
-     "source": {
-      "document": "comunicado",
-      "item": "1.1",
-      "version": 1
-     },
-     "text": "A aplicação mínima é de US$ 50 por aquisição."
-    }
-   ],
-   "notCovered": [],
-   "missing": null,
-   "gapReason": null,
+  "gap": {
    "question": {
     "text": "Qual é o valor mínimo para aplicar?",
     "date": "2026-11-05"
    },
-   "dependsOn": [
+   "reason": "conflict-without-priority",
+   "stoppedAt": "model",
+   "closest": {
+    "source": {
+     "document": "regulamento",
+     "item": "5.1",
+     "version": 2
+    },
+    "text": "A aplicação mínima é de US$ 100 por aquisição."
+   },
+   "notCovered": [],
+   "consulted": [
+    {
+     "document": "kyc",
+     "item": "3.1",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.2",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.3",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "1.1",
+     "version": 2
+    },
     {
      "document": "regulamento",
      "item": "5.1",
      "version": 2
     },
     {
+     "document": "regulamento",
+     "item": "6.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.3",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.4",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "8.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "9.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "10.1",
+     "version": 2
+    },
+    {
+     "document": "taxas",
+     "item": "2.1",
+     "version": 1
+    },
+    {
+     "document": "taxas",
+     "item": "2.2",
+     "version": 1
+    },
+    {
      "document": "comunicado",
      "item": "1.1",
      "version": 1
+    },
+    {
+     "document": "faq",
+     "item": "4.1",
+     "version": 1
+    },
+    {
+     "document": "faq",
+     "item": "4.2",
+     "version": 1
+    },
+    {
+     "document": "faq",
+     "item": "4.3",
+     "version": 1
+    },
+    {
+     "document": "faq",
+     "item": "4.5",
+     "version": 1
     }
    ],
-   "validity": {
-    "from": "2026-10-01",
-    "until": null
-   }
+   "unsupported": []
   }
- },
- "question": "Qual é o valor mínimo para aplicar?",
- "date": "2026-11-05"
+ }
 }

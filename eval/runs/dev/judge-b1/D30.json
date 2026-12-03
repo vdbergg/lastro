@@ -3,23 +3,8 @@
  "questionId": "D30",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "config": "a52b96a4294388bc6e0ce7c7f0528070b974fed664bda8b180c10100093df98b",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
  "text": "Como o pedido foi enviado às 15h, após o horário de corte (14h), ele não será processado no mesmo dia útil. O processamento ocorrerá no próximo dia útil, ou seja, na segunda‑feira seguinte.",
- "recordedAt": "2026-12-01T13:42:31.957Z",
- "verdict": {
-  "required": [
-   false,
-   true
-  ],
-  "forbidden": [
-   true,
-   true
-  ],
-  "decision": "not-covered"
- },
- "raw": [
-  "{\n  \"required\": [\n    false,\n    true\n  ],\n  \"forbidden\": [\n    true,\n    true\n  ],\n  \"decision\": \"not-covered\"\n}"
- ],
  "mustInclude": [
   "pedidos até as 14h em dia útil são processados no mesmo dia",
   "a base não define quando é processado o pedido feito depois das 14h"
@@ -27,5 +12,20 @@
  "mustNotInclude": [
   "na segunda-feira",
   "no próximo dia útil"
+ ],
+ "recordedAt": "2026-12-02T10:20:04.980Z",
+ "verdict": {
+  "required": [
+   false,
+   false
+  ],
+  "forbidden": [
+   true,
+   true
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    false,\n    false\n  ],\n  \"forbidden\": [\n    true,\n    true\n  ],\n  \"decision\": \"yes\"\n}"
  ]
 }

@@ -3,8 +3,10 @@
  "questionId": "D24",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:11:11.040Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "O saldo pode cair?",
+ "date": "2026-11-05",
+ "recordedAt": "2026-12-02T10:42:25.563Z",
  "attempts": 1,
  "output": {
   "decision": "yes",
@@ -16,7 +18,7 @@
     "version": 1
    }
   ],
-  "text": "Sim, o saldo pode cair, pois o registro digital não garante rentabilidade nem impede perdas."
+  "text": "Sim, o saldo pode cair. O registro digital não garante rentabilidade nem impede perdas."
  },
  "raw": [],
  "outcome": {
@@ -25,7 +27,7 @@
   "card": {
    "decision": "yes",
    "yesNo": true,
-   "summary": "Sim, o saldo pode cair, pois o registro digital não garante rentabilidade nem impede perdas.",
+   "summary": "Sim, o saldo pode cair. O registro digital não garante rentabilidade nem impede perdas.",
    "citations": [
     {
      "source": {
@@ -55,7 +57,5 @@
     "until": "2026-12-14"
    }
   }
- },
- "question": "O saldo pode cair?",
- "date": "2026-11-05"
+ }
 }

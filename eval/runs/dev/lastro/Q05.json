@@ -3,8 +3,10 @@
  "questionId": "Q05",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:00:07.680Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Converto US$ 1980 e a cota vale US$ 10. Quantas compro após a taxa?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-02T10:31:10.458Z",
  "attempts": 1,
  "output": {
   "decision": "yes",
@@ -12,21 +14,11 @@
   "citations": [
    {
     "document": "taxas",
-    "item": "2.1",
-    "version": 1
-   },
-   {
-    "document": "taxas",
-    "item": "2.2",
-    "version": 1
-   },
-   {
-    "document": "taxas",
     "item": "2.2",
     "version": 1
    }
   ],
-  "text": "Depois de descontar a taxa fixa de US$10, sobram US$1.970, permitindo comprar 197 cotas de US$10 cada.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais."
+  "text": "Depois da taxa fixa de US$10, sobram US$1.970. Dividindo por US$10 por cota, você pode comprar 197 cotas."
  },
  "raw": [],
  "outcome": {
@@ -35,16 +27,8 @@
   "card": {
    "decision": "yes",
    "yesNo": false,
-   "summary": "Depois de descontar a taxa fixa de US$10, sobram US$1.970, permitindo comprar 197 cotas de US$10 cada.",
+   "summary": "Depois da taxa fixa de US$10, sobram US$1.970. Dividindo por US$10 por cota, você pode comprar 197 cotas.",
    "citations": [
-    {
-     "source": {
-      "document": "taxas",
-      "item": "2.1",
-      "version": 1
-     },
-     "text": "Há uma taxa fixa fictícia de US$ 10 por aquisição, descontada do saldo em dólares depois da conversão."
-    },
     {
      "source": {
       "document": "taxas",
@@ -62,16 +46,7 @@
      "text": "Com preço fictício de US$ 10 por cota, isso corresponde a 197 cotas."
     }
    ],
-   "notCovered": [
-    {
-     "source": {
-      "document": "taxas",
-      "item": "2.1",
-      "version": 1
-     },
-     "text": "Esta tabela não define câmbio, spread ou tributos reais."
-    }
-   ],
+   "notCovered": [],
    "missing": null,
    "gapReason": null,
    "question": {
@@ -81,12 +56,12 @@
    "dependsOn": [
     {
      "document": "taxas",
-     "item": "2.1",
+     "item": "2.2",
      "version": 1
     },
     {
      "document": "taxas",
-     "item": "2.2",
+     "item": "2.1",
      "version": 1
     }
    ],
@@ -95,7 +70,5 @@
     "until": null
    }
   }
- },
- "question": "Converto US$ 1980 e a cota vale US$ 10. Quantas compro após a taxa?",
- "date": "2026-10-28"
+ }
 }

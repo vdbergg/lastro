@@ -3,8 +3,10 @@
  "questionId": "P04",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:02:27.647Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Converti US$ 2.510 e a cota está a US$ 10. Com quantas cotas eu fico?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-02T10:33:29.475Z",
  "attempts": 1,
  "output": {
   "decision": "yes",
@@ -21,7 +23,7 @@
     "version": 1
    }
   ],
-  "text": "Depois de descontar a taxa fixa de US$ 10, sobram US$ 2.500, que divididos por US$ 10 por cota resultam em 250 cotas.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais."
+  "text": "Depois de descontar a taxa fixa de US$10, sobram US$2.500. Dividindo pelo preço da cota de US$10, resultam 250 cotas.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais."
  },
  "raw": [],
  "outcome": {
@@ -30,7 +32,7 @@
   "card": {
    "decision": "yes",
    "yesNo": false,
-   "summary": "Depois de descontar a taxa fixa de US$ 10, sobram US$ 2.500, que divididos por US$ 10 por cota resultam em 250 cotas.",
+   "summary": "Depois de descontar a taxa fixa de US$10, sobram US$2.500. Dividindo pelo preço da cota de US$10, resultam 250 cotas.",
    "citations": [
     {
      "source": {
@@ -39,6 +41,14 @@
       "version": 1
      },
      "text": "Há uma taxa fixa fictícia de US$ 10 por aquisição, descontada do saldo em dólares depois da conversão."
+    },
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.2",
+      "version": 1
+     },
+     "text": "Se o saldo convertido é US$ 1.980, restam US$ 1.970 após a taxa fixa."
     },
     {
      "source": {
@@ -82,7 +92,5 @@
     "until": null
    }
   }
- },
- "question": "Converti US$ 2.510 e a cota está a US$ 10. Com quantas cotas eu fico?",
- "date": "2026-10-28"
+ }
 }

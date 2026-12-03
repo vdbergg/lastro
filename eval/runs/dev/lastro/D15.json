@@ -3,8 +3,10 @@
  "questionId": "D15",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:09:02.730Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Tenho US$ 250 em cotas. Posso resgatar US$ 200 e deixar o resto aplicado?",
+ "date": "2026-11-10",
+ "recordedAt": "2026-12-02T10:40:16.799Z",
  "attempts": 1,
  "output": {
   "decision": "no",
@@ -16,7 +18,7 @@
     "version": 2
    }
   ],
-  "text": "Não é permitido, pois o saldo remanescente ficaria abaixo de US$ 100."
+  "text": "Não é permitido resgatar US$ 200, pois o saldo restante ficaria abaixo de US$ 100, que é o limite mínimo para manter a aplicação."
  },
  "raw": [],
  "outcome": {
@@ -25,7 +27,7 @@
   "card": {
    "decision": "no",
    "yesNo": true,
-   "summary": "Não é permitido, pois o saldo remanescente ficaria abaixo de US$ 100.",
+   "summary": "Não é permitido resgatar US$ 200, pois o saldo restante ficaria abaixo de US$ 100, que é o limite mínimo para manter a aplicação.",
    "citations": [
     {
      "source": {
@@ -55,7 +57,5 @@
     "until": null
    }
   }
- },
- "question": "Tenho US$ 250 em cotas. Posso resgatar US$ 200 e deixar o resto aplicado?",
- "date": "2026-11-10"
+ }
 }

@@ -3,8 +3,10 @@
  "questionId": "P03",
  "provider": "cerebras",
  "model": "gpt-oss-120b",
- "config": "828e806f21771d4784cd42bf7f671c34bb5cfebc5b3ea867974f05ab0cc33488",
- "recordedAt": "2026-12-01T13:02:14.984Z",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Comprei há 45 dias. Já posso pedir o resgate?",
+ "date": "2026-10-01",
+ "recordedAt": "2026-12-02T10:33:16.809Z",
  "attempts": 1,
  "output": {
   "decision": "yes",
@@ -16,7 +18,7 @@
     "version": 2
    }
   ],
-  "text": "Sim, pode solicitar o resgate, pois o prazo mínimo para pedido é de 30 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
+  "text": "Sim, pode solicitar o resgate. O prazo mínimo para pedir o resgate é de 30 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
  },
  "raw": [],
  "outcome": {
@@ -25,7 +27,7 @@
   "card": {
    "decision": "yes",
    "yesNo": true,
-   "summary": "Sim, pode solicitar o resgate, pois o prazo mínimo para pedido é de 30 dias corridos após a aquisição.",
+   "summary": "Sim, pode solicitar o resgate. O prazo mínimo para pedir o resgate é de 30 dias corridos após a aquisição.",
    "citations": [
     {
      "source": {
@@ -72,7 +74,5 @@
     "until": "2026-12-31"
    }
   }
- },
- "question": "Comprei há 45 dias. Já posso pedir o resgate?",
- "date": "2026-10-01"
+ }
 }
