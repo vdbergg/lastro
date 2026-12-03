@@ -21,6 +21,7 @@ import { diskLedger } from './call-ledger';
 const { values } = parseArgs({
   options: {
     live: { type: 'boolean', default: false },
+    set: { type: 'string', default: 'dev' },
     subset: { type: 'string', default: 'full' },
     lastro: { type: 'string', default: 'cerebras' },
     plain: { type: 'string', default: 'groq' },
@@ -28,7 +29,15 @@ const { values } = parseArgs({
   },
 });
 
-const RUNS = 'eval/runs/dev';
+const SETS = {
+  dev: { gold: 'eval/gold/dev.json', title: 'development set', scoreboard: 'scoreboard.json' },
+  reserved: { gold: 'eval/reserved/reserved.json', title: 'reserved set', scoreboard: 'scoreboard-reserved.json' },
+} as const;
+if (!Object.hasOwn(SETS, values.set!)) throw new Error(`--set must be one of ${Object.keys(SETS).join(', ')}`);
+const setName = values.set as keyof typeof SETS;
+const SET = SETS[setName];
+if (setName !== 'dev' && values.subset === 'daily') throw new Error('--subset daily applies only to the development set');
+const RUNS = `eval/runs/${setName}`;
 const DAILY = 30;
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
 const sha = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -62,7 +71,7 @@ const corpora = loadCorpora('.');
 const documents = Object.fromEntries(CORPORA.map((name) => [name, documentsFor(name, sources)])) as Record<CorpusName, KitDocument[]>;
 const baseHash = await corpusHash([...sources.documents, ...sources.conflict.map((file) => ({ ...file, name: `conflict/${file.name}` })), ...sources.adversarial.map((file) => ({ ...file, name: `adversarial/${file.name}` }))]);
 
-const gold = readJson<GoldQuestion[]>('eval/gold/dev.json');
+const gold = readJson<GoldQuestion[]>(SET.gold);
 const daily = new Set(gold.map((question) => question.id).toSorted((a, b) => sha(a).localeCompare(sha(b))).slice(0, DAILY));
 const questions = values.subset === 'daily' ? gold.filter((question) => daily.has(question.id)) : gold;
 
@@ -107,9 +116,12 @@ const graded = Object.fromEntries(
   await Promise.all(systems.map(async (system) => [system.name, await gradeSystem(system.name, system.config, configs.judge, questions, corpora, store)] as const)),
 );
 const recordedOn = systems.flatMap((system) => questions.map((question) => existsSync(join(RUNS, system.name, `${question.id}.json`)) ? readJson<AnswerRecord>(join(RUNS, system.name, `${question.id}.json`)).recordedAt.slice(0, 10) : '')).filter(Boolean).sort().at(-1) ?? '__';
-const questionSet = values.subset === 'daily' ? `daily subset, ${questions.length} of ${gold.length} development questions` : `development set, ${questions.length} questions`;
+const questionSet = values.subset === 'daily' ? `daily subset, ${questions.length} of ${gold.length} development questions` : `${SET.title}, ${questions.length} questions`;
 const markdown = renderDevReport(
   {
+    title: SET.title,
+    runs: RUNS,
+    replay: setName === 'dev' ? 'make eval-replay' : `make eval-replay SET=${setName}`,
     ranOn: recordedOn,
     questionSet,
     corpusHash: baseHash,
@@ -129,19 +141,19 @@ const markdown = renderDevReport(
   },
 );
 mkdirSync('eval/reports', { recursive: true });
-const name = values.subset === 'daily' ? 'dev-daily' : 'dev';
+const name = values.subset === 'daily' ? 'dev-daily' : setName;
 writeFileSync(`eval/reports/${name}.md`, markdown);
 console.log(`wrote eval/reports/${name}.md`);
 const complete = systems.every((system) => graded[system.name].missing.length === 0 && graded[system.name].unjudged.length === 0);
 if (values.subset !== 'daily' && complete) {
   const board: Scoreboard = {
     ranOn: recordedOn,
-    questionSet: 'dev',
+    questionSet: setName,
     corpusHash: baseHash.slice(0, 12),
     configHash: configs.lastro.slice(0, 12),
     lastro: countsOf(questions, graded.lastro.graded),
     plain: countsOf(questions, graded.b1.graded),
   };
-  writeFileSync('eval/reports/scoreboard.json', `${JSON.stringify(board, null, 1)}\n`);
-  console.log('wrote eval/reports/scoreboard.json');
+  writeFileSync(`eval/reports/${SET.scoreboard}`, `${JSON.stringify(board, null, 1)}\n`);
+  console.log(`wrote eval/reports/${SET.scoreboard}`);
 }

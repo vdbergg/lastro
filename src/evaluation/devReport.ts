@@ -3,6 +3,9 @@ import { summarize, summarizeBy, type Graded, type Ratio, type Summary } from '.
 import type { SystemCounts } from './scoreboard';
 
 export interface Provenance {
+  title: string;
+  runs: string;
+  replay: string;
   ranOn: string;
   questionSet: string;
   corpusHash: string;
@@ -70,9 +73,9 @@ export function renderDevReport(provenance: Provenance, questions: GoldQuestion[
     system.unjudged.length ? `- ${system.label}: facts not judged for ${system.unjudged.join(', ')}` : '',
   ]);
   return [
-    `# Evaluation on the development set`,
+    `# Evaluation on the ${provenance.title}`,
     '',
-    `Computed from recorded outputs (\`eval/runs/dev/\`) by \`make eval-replay\`, with no call. Questions: ${provenance.questionSet}. Run of ${provenance.ranOn}. Base ${provenance.corpusHash.slice(0, 12)}. Everything is FICTIONAL.`,
+    `Computed from recorded outputs (\`${provenance.runs}/\`) by \`${provenance.replay}\`, with no call. Questions: ${provenance.questionSet}. Run of ${provenance.ranOn}. Base ${provenance.corpusHash.slice(0, 12)}. Everything is FICTIONAL.`,
     '',
     table(
       ['System', 'Provider', 'Model', 'Configuration'],
