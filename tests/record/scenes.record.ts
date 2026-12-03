@@ -49,20 +49,21 @@ test('02 a free question, answered with its source and validity', async ({ brows
     await hold(1200);
     const question = page.locator('#question');
     await question.click();
-    await question.pressSequentially('Posso pedir resgate com 20 dias?', { delay: 45 });
+    await question.pressSequentially('Posso pedir resgate com 20 dias?', { delay: 80 });
+    await hold(1500);
     await page.getByRole('button', { name: 'Perguntar' }).click();
     const card = page.locator('article.card.answer.live');
     await expect(card).toContainText('7.2', { timeout: 15_000 });
     await glide(card);
     await hold(3500);
     await glide(page.locator('#card-source').locator('xpath=..'), 'center');
-    await hold(5000);
+    await hold(6500);
     await glide(page.locator('#card-validity').locator('xpath=..'), 'center');
   });
 });
 
 test('03 the same question in each version', async ({ browser }) => {
-  await scene(browser, '03-ruler', 17.5, async (page, hold) => {
+  await scene(browser, '03-ruler', 19.5, async (page, hold) => {
     const ruler = page.locator('section.ruler');
     const step = async (key: 'PageDown' | 'PageUp') => {
       const before = viewedDate(page);
@@ -72,7 +73,7 @@ test('03 the same question in each version', async ({ browser }) => {
     };
     await page.goto(`/?a=a7k2&date=${day}`);
     await ruler.evaluate((element) => element.scrollIntoView({ block: 'start' }));
-    await hold(6500);
+    await hold(8500);
     while (viewedDate(page) >= '2026-10-01') await step('PageDown');
     await expect(page.locator('article.card.answer')).toContainText('60 dias corridos');
     await hold(1800);
@@ -82,14 +83,14 @@ test('03 the same question in each version', async ({ browser }) => {
 });
 
 test('04 what is not written becomes a request for a person', async ({ browser }) => {
-  await scene(browser, '04-request', 9, async (page, hold) => {
+  await scene(browser, '04-request', 12.5, async (page, hold) => {
     await page.goto(`/?date=${day}`);
     await hold(1500);
     await page.getByRole('link', { name: 'Como declaro isso no imposto de renda?' }).click();
     const gap = page.locator('article.card.gap');
     await expect(gap).toBeVisible();
     await glide(gap);
-    await hold(1000);
+    await hold(4800);
     await page.goto(`/desk?date=${day}`);
     const request = page.locator('.queue-item', { hasText: 'L-014' });
     await expect(request).toBeVisible();
@@ -98,12 +99,12 @@ test('04 what is not written becomes a request for a person', async ({ browser }
 });
 
 test('05 answers already given, and the next rule', async ({ browser }) => {
-  await scene(browser, '05-review', 34.5, async (page, hold) => {
+  await scene(browser, '05-review', 36, async (page, hold) => {
     await page.goto(`/desk?date=${day}`);
     const needs = page.locator('.review-card.needs-review').first();
     await expect(needs).toContainText('Precisa de revisão');
     await glide(needs, 'center');
-    await hold(10_500);
+    await hold(13_000);
     await glide(page.locator('.review-card.holds').first(), 'center');
     await hold(8500);
     await page.getByRole('link', { name: /Regulamento, versão 3/ }).click();
