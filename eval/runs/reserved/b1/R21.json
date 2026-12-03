@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R21",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Atualizei meus dados cadastrais em março de 2026. Em que mês vou ter que atualizar de novo?",
+ "date": "2026-11-25",
+ "recordedAt": "2026-12-03T12:04:03.841Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "kyc-v1",
+    "item": "3.3"
+   }
+  ],
+  "text": "Como a política de KYC estabelece que os dados cadastrais são atualizados a cada 24 meses, quem atualizou em março 2026 deverá fazer a próxima atualização em março 2028."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"Como a política de KYC estabelece que os dados cadastrais são atualizados a cada 24 meses, quem atualizou em março 2026 deverá fazer a próxima atualização em março 2028.\",\"citations\":[{\"document\":\"kyc-v1\",\"item\":\"3.3\"}],\"routed_to_human\":false}"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R36",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Como o extrato chega sozinho todo mês por e-mail, não preciso pedir nada, certo?",
+ "date": "2026-12-20",
+ "recordedAt": "2026-12-03T12:06:27.872Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "faq-v2",
+    "item": "4.4"
+   }
+  ],
+  "text": "O extrato não é enviado automaticamente; ele deve ser solicitado ao assessor responsável e será enviado em até 5 dias úteis."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"O extrato não é enviado automaticamente; ele deve ser solicitado ao assessor responsável e será enviado em até 5 dias úteis.\",\"citations\":[{\"document\":\"faq-v2\",\"item\":\"4.4\"}],\"routed_to_human\":false}"
+ ]
+}

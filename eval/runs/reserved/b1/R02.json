@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R02",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "hj é dia útil e vou mandar a ordem de compra ao meio dia. ela entra hoje mesmo?",
+ "date": "2026-09-30",
+ "recordedAt": "2026-12-03T11:57:36.477Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v1",
+    "item": "6.1"
+   }
+  ],
+  "text": "Sim. Conforme o regulamento vigente (versão 1) o pedido de aquisição recebido até as 14h, horário de Brasília, em dia útil, é processado no mesmo dia útil."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"Sim. Conforme o regulamento vigente (versão 1) o pedido de aquisição recebido até as 14h, horário de Brasília, em dia útil, é processado no mesmo dia útil.\",\"citations\":[{\"document\":\"regulamento-v1\",\"item\":\"6.1\"}],\"routed_to_human\":false}"
+ ]
+}

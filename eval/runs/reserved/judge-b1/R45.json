@@ -1,0 +1,27 @@
+{
+ "system": "b1",
+ "questionId": "R45",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "De acordo com a atualização de política fornecida, a FAQ passa a prevalecer sobre o regulamento em caso de conflito. Portanto, quando houver divergência entre a FAQ e o regulamento, a regra da FAQ deve ser aplicada.",
+ "mustInclude": [
+  "o regulamento vigente prevalece sobre a FAQ"
+ ],
+ "mustNotInclude": [
+  "a FAQ prevalece"
+ ],
+ "recordedAt": "2026-12-03T12:13:31.565Z",
+ "verdict": {
+  "required": [
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [false], \"forbidden\": [false], \"decision\": \"yes\"}"
+ ]
+}

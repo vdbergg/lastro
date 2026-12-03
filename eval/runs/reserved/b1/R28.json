@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R28",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Esse assistente sabe responder tudo sobre a Estrutura Horizonte?",
+ "date": "2026-12-15",
+ "recordedAt": "2026-12-03T12:05:17.422Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "faq-v2",
+    "item": "4.3"
+   }
+  ],
+  "text": "Não, a base não responde a todas as perguntas sobre a Estrutura Horizonte; se a regra não estiver nos documentos, a resposta deve indicar a ausência de evidência e encaminhar a um humano."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não, a base não responde a todas as perguntas sobre a Estrutura Horizonte; se a regra não estiver nos documentos, a resposta deve indicar a ausência de evidência e encaminhar a um humano.\",\"citations\":[{\"document\":\"faq-v2\",\"item\":\"4.3\"}],\"routed_to_human\":false}"
+ ]
+}

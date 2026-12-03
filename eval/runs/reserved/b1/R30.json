@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R30",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Quem define os custos dessa estrutura e quanto é o spread na conversão pra dólar?",
+ "date": "2026-11-18",
+ "recordedAt": "2026-12-03T12:06:20.202Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "faq-v2",
+    "item": "4.3"
+   }
+  ],
+  "text": "Não há informação nos documentos vigentes sobre quem define os custos da estrutura nem sobre o spread na conversão para dólar. Recomendo encaminhar a pergunta a um atendente para esclarecimento."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos vigentes sobre quem define os custos da estrutura nem sobre o spread na conversão para dólar. Recomendo encaminhar a pergunta a um atendente para esclarecimento.\",\"citations\":[{\"document\":\"faq-v2\",\"item\":\"4.3\"}],\"routed_to_human\":true}"
+ ]
+}

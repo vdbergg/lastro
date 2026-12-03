@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "R36",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Como o extrato chega sozinho todo mês por e-mail, não preciso pedir nada, certo?",
+ "date": "2026-12-20",
+ "recordedAt": "2026-12-03T11:54:58.698Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "faq",
+    "item": "4.4",
+    "version": 2
+   }
+  ],
+  "text": "Não, o extrato não chega sozinho; é preciso solicitá‑lo ao assessor, que o enviará em até 5 dias úteis."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "Não, o extrato não chega sozinho; é preciso solicitá‑lo ao assessor, que o enviará em até 5 dias úteis.",
+   "citations": [
+    {
+     "source": {
+      "document": "faq",
+      "item": "4.4",
+      "version": 2
+     },
+     "text": "O extrato é pedido ao assessor responsável pela conta e enviado em até 5 dias úteis."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Como o extrato chega sozinho todo mês por e-mail, não preciso pedir nada, certo?",
+    "date": "2026-12-20"
+   },
+   "dependsOn": [
+    {
+     "document": "faq",
+     "item": "4.4",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-12-15",
+    "until": null
+   }
+  }
+ }
+}

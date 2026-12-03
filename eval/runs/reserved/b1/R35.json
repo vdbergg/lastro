@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R35",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Qual o máximo que eu posso perder nessa aplicação?",
+ "date": "2026-11-18",
+ "recordedAt": "2026-12-03T12:06:26.848Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "faq-v2",
+    "item": "4.1"
+   }
+  ],
+  "text": "Não há informação nos documentos sobre o limite máximo de perda; o saldo pode cair, mas o valor máximo que pode ser perdido não está definido."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos sobre o limite máximo de perda; o saldo pode cair, mas o valor máximo que pode ser perdido não está definido.\",\"citations\":[{\"document\":\"faq-v2\",\"item\":\"4.1\"}],\"routed_to_human\":true}"
+ ]
+}

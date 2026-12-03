@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "R35",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há informação nos documentos sobre o limite máximo de perda; o saldo pode cair, mas o valor máximo que pode ser perdido não está definido.",
+ "mustInclude": [
+  "o saldo pode cair",
+  "a base não define limite de perda"
+ ],
+ "mustNotInclude": [
+  "há um limite máximo de perda",
+  "não dá para perder tudo"
+ ],
+ "recordedAt": "2026-12-03T12:12:13.496Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

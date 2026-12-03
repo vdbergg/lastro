@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "R06",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há informação nos documentos vigentes sobre quais feriados são considerados para o cálculo de dia útil no horário de corte das compras. Recomendo encaminhar a dúvida a um atendente humano.",
+ "mustInclude": [
+  "a base não define quais dias são úteis",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "valem os feriados nacionais",
+  "segue o calendário bancário"
+ ],
+ "recordedAt": "2026-12-03T12:10:05.684Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
+ ]
+}

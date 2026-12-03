@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "R05",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Como o corte das compras é ao meio-dia, se eu mandar às 13h num dia útil já perdi o dia, né?",
+ "date": "2026-11-24",
+ "recordedAt": "2026-12-03T11:47:47.666Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "6.1",
+    "version": 2
+   }
+  ],
+  "text": "O corte das compras é às 14h (horário de Brasília). Um pedido enviado às 13h ainda será processado no mesmo dia útil."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "O corte das compras é às 14h (horário de Brasília). Um pedido enviado às 13h ainda será processado no mesmo dia útil.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "6.1",
+      "version": 2
+     },
+     "text": "Pedidos de aquisição recebidos até as 14h, horário de Brasília, em dia útil, são processados no mesmo dia útil."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Como o corte das compras é ao meio-dia, se eu mandar às 13h num dia útil já perdi o dia, né?",
+    "date": "2026-11-24"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "6.1",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

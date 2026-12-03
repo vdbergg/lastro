@@ -1,0 +1,70 @@
+{
+ "system": "lastro",
+ "questionId": "R28",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Esse assistente sabe responder tudo sobre a Estrutura Horizonte?",
+ "date": "2026-12-15",
+ "recordedAt": "2026-12-03T11:53:16.907Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "faq",
+    "item": "4.3",
+    "version": 2
+   }
+  ],
+  "text": "A base não responde a todas as perguntas sobre a Estrutura Horizonte. Só responde quando há regra nos documentos; caso contrário, deve indicar falta de evidência.\nO que a regra não diz: Esta base não contém regras de declaração de imposto de renda."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "A base não responde a todas as perguntas sobre a Estrutura Horizonte. Só responde quando há regra nos documentos; caso contrário, deve indicar falta de evidência.",
+   "citations": [
+    {
+     "source": {
+      "document": "faq",
+      "item": "4.3",
+      "version": 2
+     },
+     "text": "Não. Se a regra não estiver nos documentos, a resposta deve explicar a ausência de evidência e encaminhar para um humano."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "faq",
+      "item": "4.3",
+      "version": 2
+     },
+     "text": "Esta base não contém regras de declaração de imposto de renda."
+    }
+   ],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Esse assistente sabe responder tudo sobre a Estrutura Horizonte?",
+    "date": "2026-12-15"
+   },
+   "dependsOn": [
+    {
+     "document": "faq",
+     "item": "4.3",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-10-01",
+    "until": null
+   }
+  }
+ }
+}

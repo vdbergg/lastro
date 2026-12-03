@@ -1,0 +1,69 @@
+{
+ "system": "lastro",
+ "questionId": "R17",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "A Horizonte é um investimento de verdade?",
+ "date": "2026-08-03",
+ "recordedAt": "2026-12-03T11:50:31.648Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "1.1",
+    "version": 1
+   }
+  ],
+  "text": "Não. A estrutura Horizonte é inventada apenas para testes. Não descreve um produto de investimento real."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "Não. A estrutura Horizonte é inventada apenas para testes. Não descreve um produto de investimento real.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "1.1",
+      "version": 1
+     },
+     "text": "Estrutura inventada exclusivamente para testes."
+    },
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "1.1",
+      "version": 1
+     },
+     "text": "Os documentos não descrevem a Glina nem um produto de investimento real."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "A Horizonte é um investimento de verdade?",
+    "date": "2026-08-03"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "1.1",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": "2026-09-30"
+   }
+  }
+ }
+}

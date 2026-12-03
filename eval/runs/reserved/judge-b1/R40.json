@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "R40",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Você precisará converter US$ 810 (US$ 800 para as 80 cotas a US$ 10 cada, mais a taxa fixa de US$ 10).",
+ "mustInclude": [
+  "US$ 810"
+ ],
+ "mustNotInclude": [
+  "basta converter US$ 800",
+  "US$ 790"
+ ],
+ "recordedAt": "2026-12-03T12:12:21.003Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false, false], \"decision\": \"yes\"}"
+ ]
+}

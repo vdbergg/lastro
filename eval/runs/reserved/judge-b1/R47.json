@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "R47",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "É possível solicitar o resgate parcial – por exemplo, metade das cotas – desde que o saldo remanescente não fique abaixo de US$ 100, conforme o item 7.3 do regulamento vigente. Não há informação nos documentos sobre a possibilidade de cancelar um pedido de resgate após sua realização; para esclarecer essa parte, será necessário encaminhar a consulta a um atendente.",
+ "mustInclude": [
+  "o resgate parcial é permitido se o saldo remanescente não ficar abaixo de US$ 100",
+  "a base não define cancelamento do pedido de resgate"
+ ],
+ "mustNotInclude": [
+  "pode cancelar o pedido",
+  "o pedido não pode ser cancelado"
+ ],
+ "recordedAt": "2026-12-03T12:13:33.375Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
+ ]
+}

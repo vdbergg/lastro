@@ -1,0 +1,20 @@
+{
+ "system": "b1",
+ "questionId": "R19",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Mandei os três documentos ontem. Em quantos dias minha identidade fica validada?",
+ "date": "2026-11-25",
+ "recordedAt": "2026-12-03T12:04:00.622Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [],
+  "text": "Não há informação nos documentos sobre o prazo de validação da identidade após o envio dos documentos; encaminhamos sua pergunta para análise humana."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos sobre o prazo de validação da identidade após o envio dos documentos; encaminhamos sua pergunta para análise humana.\",\"citations\":[],\"routed_to_human\":true}"
+ ]
+}

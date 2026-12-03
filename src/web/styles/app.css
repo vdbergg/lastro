@@ -1485,6 +1485,14 @@ footer.disclaimer .commit {
   overflow-x: auto;
 }
 
+.scoreboard-set + .scoreboard-set {
+  margin-top: 2.5rem;
+}
+
+.scoreboard-set h3 {
+  margin-bottom: 0.25rem;
+}
+
 .scoreboard,
 .kit-table {
   width: 100%;

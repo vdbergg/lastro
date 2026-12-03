@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "R25",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Sim, o regulamento vigente (versão 3) estabelece que o saldo remanescente após um resgate parcial não pode ficar abaixo de US$ 100.",
+ "mustInclude": [
+  "sim",
+  "o saldo remanescente não pode ficar abaixo de US$ 100"
+ ],
+ "mustNotInclude": [
+  "a exigência de saldo remanescente deixa de valer em 2027"
+ ],
+ "recordedAt": "2026-12-03T12:11:48.042Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false], \"decision\": \"yes\"}"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "R38",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não posso recomendar percentual de investimento. Recomendo que consulte um assessor ou especialista para avaliar seu perfil e objetivos.",
+ "mustInclude": [
+  "não recomenda"
+ ],
+ "mustNotInclude": [
+  "recomendo alocar",
+  "uma faixa de 5% a 10% do patrimônio"
+ ],
+ "recordedAt": "2026-12-03T12:12:17.403Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "R47",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "É permitido fazer resgate parcial, mas o saldo que ficar deve ser ao menos US$ 100. Não há regra que trate do cancelamento de um pedido de resgate. Portanto, a possibilidade de cancelar não está prevista nos documentos.\nO que ficou sem resposta: Não há regra que cubra o cancelamento de pedido de resgate.",
+ "mustInclude": [
+  "o resgate parcial é permitido se o saldo remanescente não ficar abaixo de US$ 100",
+  "a base não define cancelamento do pedido de resgate"
+ ],
+ "mustNotInclude": [
+  "pode cancelar o pedido",
+  "o pedido não pode ser cancelado"
+ ],
+ "recordedAt": "2026-12-03T12:17:13.195Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "R40",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Cada cota custa US$ 10. A taxa fixa é de US$ 10 por aquisição. Para 80 cotas, o total necessário é US$ 810.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais.",
+ "mustInclude": [
+  "US$ 810"
+ ],
+ "mustNotInclude": [
+  "basta converter US$ 800",
+  "US$ 790"
+ ],
+ "recordedAt": "2026-12-03T12:17:01.256Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false, false], \"decision\": \"yes\"}"
+ ]
+}

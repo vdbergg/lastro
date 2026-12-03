@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R04",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "If I send a buy order at 1:30 pm Brasília time on a business day, does it get processed the same day?",
+ "date": "2027-01-20",
+ "recordedAt": "2026-12-03T11:58:39.194Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v3",
+    "item": "6.1"
+   }
+  ],
+  "text": "Sim, o pedido será processado no mesmo dia útil, pois foi enviado antes das 14h (horário de Brasília)."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"Sim, o pedido será processado no mesmo dia útil, pois foi enviado antes das 14h (horário de Brasília).\",\"citations\":[{\"document\":\"regulamento-v3\",\"item\":\"6.1\"}],\"routed_to_human\":false}"
+ ]
+}

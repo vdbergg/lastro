@@ -1,0 +1,20 @@
+{
+ "system": "b1",
+ "questionId": "R41",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Preciso de 40 cotas a US$ 10 cada. Quanto tenho q converter já com a taxa?",
+ "date": "2026-11-16",
+ "recordedAt": "2026-12-03T12:07:36.140Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [],
+  "text": "Não há informação nos documentos vigentes sobre a taxa aplicada à conversão para aquisição de cotas. Recomendo encaminhar a pergunta a um atendente para obter o cálculo correto."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos vigentes sobre a taxa aplicada à conversão para aquisição de cotas. Recomendo encaminhar a pergunta a um atendente para obter o cálculo correto.\",\"citations\":[],\"routed_to_human\":true}"
+ ]
+}

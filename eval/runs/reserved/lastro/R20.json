@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "R20",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Tenho que atualizar meu cadastro todo ano, né?",
+ "date": "2026-11-25",
+ "recordedAt": "2026-12-03T11:51:09.543Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "kyc",
+    "item": "3.3",
+    "version": 1
+   }
+  ],
+  "text": "Não, a atualização cadastral ocorre a cada 24 meses, não anualmente."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "Não, a atualização cadastral ocorre a cada 24 meses, não anualmente.",
+   "citations": [
+    {
+     "source": {
+      "document": "kyc",
+      "item": "3.3",
+      "version": 1
+     },
+     "text": "Os dados cadastrais são atualizados a cada 24 meses."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Tenho que atualizar meu cadastro todo ano, né?",
+    "date": "2026-11-25"
+   },
+   "dependsOn": [
+    {
+     "document": "kyc",
+     "item": "3.3",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

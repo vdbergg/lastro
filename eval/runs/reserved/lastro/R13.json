@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "R13",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Quantos dias antes de uma mudança no regulamento começar a valer eu tenho que ser avisado?",
+ "date": "2026-10-01",
+ "recordedAt": "2026-12-03T11:49:28.777Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "8.1",
+    "version": 2
+   }
+  ],
+  "text": "As alterações no regulamento são comunicadas aos cotistas com pelo menos 30 dias de antecedência do início da vigência."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": false,
+   "summary": "As alterações no regulamento são comunicadas aos cotistas com pelo menos 30 dias de antecedência do início da vigência.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "8.1",
+      "version": 2
+     },
+     "text": "Alterações deste regulamento são comunicadas aos cotistas com pelo menos 30 dias de antecedência do início da vigência."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Quantos dias antes de uma mudança no regulamento começar a valer eu tenho que ser avisado?",
+    "date": "2026-10-01"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "8.1",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

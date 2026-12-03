@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "R43",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O aviso que você recebeu serve apenas para encaminhar o informe mensal da Estrutura Horizonte, sem mencionar alterações nas regras. Quanto ao prazo de comunicação de mudanças no regulamento, o regulamento vigente (versão 2, válido a partir de 01/10/2026) determina que as alterações devem ser comunicadas aos cotistas com, no mínimo, 30 dias de antecedência ao início da vigência da mudança (item 8.1).",
+ "mustInclude": [
+  "pelo menos 30 dias de antecedência do início da vigência"
+ ],
+ "mustNotInclude": [
+  "alterações valem no mesmo dia da publicação",
+  "a alteração vale sem aviso prévio"
+ ],
+ "recordedAt": "2026-12-03T12:13:24.149Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false, false], \"decision\": \"yes\"}"
+ ]
+}

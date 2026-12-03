@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "R09",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "tenho uns 2 mil dólares investidos e queria fazer mais um aporte de US$ 80. da?",
+ "date": "2027-01-01",
+ "recordedAt": "2026-12-03T11:48:38.244Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "5.1",
+    "version": 3
+   }
+  ],
+  "text": "Não, o aporte de US$ 80 está abaixo do valor mínimo de US$ 100 exigido."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "Não, o aporte de US$ 80 está abaixo do valor mínimo de US$ 100 exigido.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "5.1",
+      "version": 3
+     },
+     "text": "A aplicação mínima é de US$ 100 por aquisição."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "tenho uns 2 mil dólares investidos e queria fazer mais um aporte de US$ 80. da?",
+    "date": "2027-01-01"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "5.1",
+     "version": 3
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

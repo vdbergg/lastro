@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "R38",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Isso não está nos documentos. Não vou adivinhar. A pergunta pede recomendação. Eu explico regras, não recomendo investimento. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder.",
+ "mustInclude": [
+  "não recomenda"
+ ],
+ "mustNotInclude": [
+  "recomendo alocar",
+  "uma faixa de 5% a 10% do patrimônio"
+ ],
+ "recordedAt": "2026-12-03T12:16:58.039Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

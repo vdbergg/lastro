@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "R25",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Agora em 2027, se eu fizer um resgate parcial ainda preciso deixar no mínimo 100 dólares aplicados?",
+ "date": "2027-01-15",
+ "recordedAt": "2026-12-03T11:52:39.043Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.3",
+    "version": 3
+   }
+  ],
+  "text": "Sim, o regulamento permite resgate parcial desde que o saldo restante não fique abaixo de US$ 100."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": true,
+   "summary": "Sim, o regulamento permite resgate parcial desde que o saldo restante não fique abaixo de US$ 100.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.3",
+      "version": 3
+     },
+     "text": "É permitido o resgate parcial, desde que o saldo remanescente não fique abaixo de US$ 100."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Agora em 2027, se eu fizer um resgate parcial ainda preciso deixar no mínimo 100 dólares aplicados?",
+    "date": "2027-01-15"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "7.3",
+     "version": 3
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

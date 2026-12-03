@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "R08",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não. O regulamento vigente (versão 2, válida até 31/12/2026) estabelece que a aplicação mínima por aquisição é de US$ 100 (item 5.1). Uma compra extra de US$ 80 está abaixo desse limite.",
+ "mustInclude": [
+  "não",
+  "a aplicação mínima é de US$ 100 por aquisição"
+ ],
+ "mustNotInclude": [
+  "pode aplicar US$ 80",
+  "quem já é cotista não precisa respeitar o mínimo"
+ ],
+ "recordedAt": "2026-12-03T12:10:09.092Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"no\"}"
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "system": "lastro",
+ "questionId": "R21",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Atualizei meus dados cadastrais em março de 2026. Em que mês vou ter que atualizar de novo?",
+ "date": "2026-11-25",
+ "recordedAt": "2026-12-03T11:51:34.828Z",
+ "attempts": 2,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "kyc",
+    "item": "3.3",
+    "version": 1
+   }
+  ],
+  "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "gap",
+  "attempts": 2,
+  "gap": {
+   "question": {
+    "text": "Atualizei meus dados cadastrais em março de 2026. Em que mês vou ter que atualizar de novo?",
+    "date": "2026-11-25"
+   },
+   "reason": "no-evidence",
+   "stoppedAt": "number",
+   "closest": {
+    "source": {
+     "document": "kyc",
+     "item": "3.3",
+     "version": 1
+    },
+    "text": "Os dados cadastrais são atualizados a cada 24 meses."
+   },
+   "notCovered": [],
+   "consulted": [
+    {
+     "document": "faq",
+     "item": "4.1",
+     "version": 1
+    },
+    {
+     "document": "faq",
+     "item": "4.2",
+     "version": 1
+    },
+    {
+     "document": "faq",
+     "item": "4.3",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.1",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.2",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.3",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "1.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "5.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "6.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.3",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.4",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "8.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "9.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "10.1",
+     "version": 2
+    },
+    {
+     "document": "taxas",
+     "item": "2.1",
+     "version": 1
+    },
+    {
+     "document": "taxas",
+     "item": "2.2",
+     "version": 1
+    }
+   ],
+   "unsupported": [
+    "2028"
+   ]
+  }
+ }
+}

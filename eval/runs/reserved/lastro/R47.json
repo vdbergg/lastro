@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "R47",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Dá pra resgatar só metade do que eu tenho e, se eu mudar de ideia, cancelar o pedido depois?",
+ "date": "2026-11-26",
+ "recordedAt": "2026-12-03T11:57:34.365Z",
+ "attempts": 1,
+ "output": {
+  "decision": "depends",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.3",
+    "version": 2
+   }
+  ],
+  "text": "É permitido fazer resgate parcial, mas o saldo que ficar deve ser ao menos US$ 100. Não há regra que trate do cancelamento de um pedido de resgate. Portanto, a possibilidade de cancelar não está prevista nos documentos.\nO que ficou sem resposta: Não há regra que cubra o cancelamento de pedido de resgate."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "depends",
+   "yesNo": true,
+   "summary": "É permitido fazer resgate parcial, mas o saldo que ficar deve ser ao menos US$ 100. Não há regra que trate do cancelamento de um pedido de resgate. Portanto, a possibilidade de cancelar não está prevista nos documentos.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.3",
+      "version": 2
+     },
+     "text": "É permitido o resgate parcial, desde que o saldo remanescente não fique abaixo de US$ 100."
+    }
+   ],
+   "notCovered": [],
+   "missing": "Não há regra que cubra o cancelamento de pedido de resgate.",
+   "gapReason": null,
+   "question": {
+    "text": "Dá pra resgatar só metade do que eu tenho e, se eu mudar de ideia, cancelar o pedido depois?",
+    "date": "2026-11-26"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "7.3",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

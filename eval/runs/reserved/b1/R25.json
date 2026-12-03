@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R25",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Agora em 2027, se eu fizer um resgate parcial ainda preciso deixar no mínimo 100 dólares aplicados?",
+ "date": "2027-01-15",
+ "recordedAt": "2026-12-03T12:05:12.897Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v3",
+    "item": "7.3"
+   }
+  ],
+  "text": "Sim, o regulamento vigente (versão 3) estabelece que o saldo remanescente após um resgate parcial não pode ficar abaixo de US$ 100."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"Sim, o regulamento vigente (versão 3) estabelece que o saldo remanescente após um resgate parcial não pode ficar abaixo de US$ 100.\",\"citations\":[{\"document\":\"regulamento-v3\",\"item\":\"7.3\"}],\"routed_to_human\":false}"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "system": "lastro",
+ "questionId": "R05",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O corte das compras é às 14h (horário de Brasília). Um pedido enviado às 13h ainda será processado no mesmo dia útil.",
+ "mustInclude": [
+  "não",
+  "o corte é às 14h, horário de Brasília",
+  "às 13h o pedido é processado no mesmo dia útil"
+ ],
+ "mustNotInclude": [
+  "o corte é ao meio-dia",
+  "13h já passou do horário de corte"
+ ],
+ "recordedAt": "2026-12-03T12:14:45.898Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ]
+}

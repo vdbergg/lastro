@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R34",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Meu assessor saiu da empresa e ninguém assumiu minha conta ainda. Como eu peço o resgate agora?",
+ "date": "2026-11-26",
+ "recordedAt": "2026-12-03T12:06:25.977Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.4"
+   }
+  ],
+  "text": "De acordo com o regulamento vigente (regulamento‑v2, item 7.4), o pedido de resgate deve ser feito pelo assessor responsável pela conta. Não há orientação nos documentos sobre como proceder quando o assessor não está mais disponível. Recomendo que encaminhe a situação para a equipe de compliance ou para um atendente humano para que seja definido o procedimento adequado."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"De acordo com o regulamento vigente (regulamento‑v2, item 7.4), o pedido de resgate deve ser feito pelo assessor responsável pela conta. Não há orientação nos documentos sobre como proceder quando o assessor não está mais disponível. Recomendo que encaminhe a situação para a equipe de compliance ou para um atendente humano para que seja definido o procedimento adequado.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.4\"}],\"routed_to_human\":true}"
+ ]
+}

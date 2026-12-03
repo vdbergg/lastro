@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "R29",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "The available documents do not specify any FX spread for converting reais to dollars; the fee table explicitly states that spread is not defined.",
+ "mustInclude": [
+  "a tabela de taxas não define spread",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "o spread é de",
+  "não há spread"
+ ],
+ "recordedAt": "2026-12-03T12:11:56.415Z",
+ "verdict": {
+  "required": [
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true, false], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
+ ]
+}

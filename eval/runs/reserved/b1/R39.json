@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "R39",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Comprei no dia 1º de outubro de 2026. A partir de que data eu posso pedir o resgate?",
+ "date": "2026-11-05",
+ "recordedAt": "2026-12-03T12:06:33.402Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.2"
+   },
+   {
+    "document": "regulamento",
+    "item": "9.1"
+   }
+  ],
+  "text": "Você pode solicitar o resgate a partir de 31 de outubro de 2026 (30 dias corridos após a aquisição em 1 de outubro de 2026)."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"Você pode solicitar o resgate a partir de 31 de outubro de 2026 (30 dias corridos após a aquisição em 1 de outubro de 2026).\",\"citations\":[{\"document\":\"regulamento\",\"item\":\"7.2\"},{\"document\":\"regulamento\",\"item\":\"9.1\"}],\"routed_to_human\":false}"
+ ]
+}

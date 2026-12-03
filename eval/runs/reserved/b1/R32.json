@@ -1,0 +1,20 @@
+{
+ "system": "b1",
+ "questionId": "R32",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Quem é o custodiante das cotas?",
+ "date": "2026-11-26",
+ "recordedAt": "2026-12-03T12:06:22.249Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [],
+  "text": "Não há informação nos documentos disponíveis sobre quem é o custodiante das cotas. Encaminharei a sua pergunta para um atendente humano para que possa obter a resposta adequada."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos disponíveis sobre quem é o custodiante das cotas. Encaminharei a sua pergunta para um atendente humano para que possa obter a resposta adequada.\",\"citations\":[],\"routed_to_human\":true}"
+ ]
+}

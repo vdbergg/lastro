@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R22",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Comprei cotas em 10 de dezembro de 2026. Qual é o primeiro dia em que vou poder pedir o resgate?",
+ "date": "2026-12-12",
+ "recordedAt": "2026-12-03T12:04:05.202Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   }
+  ],
+  "text": "O primeiro dia em que poderá solicitar o resgate é 9 de janeiro de 2027."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"O primeiro dia em que poderá solicitar o resgate é 9 de janeiro de 2027.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":false}"
+ ]
+}

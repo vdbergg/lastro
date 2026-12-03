@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R05",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Como o corte das compras é ao meio-dia, se eu mandar às 13h num dia útil já perdi o dia, né?",
+ "date": "2026-11-24",
+ "recordedAt": "2026-12-03T11:59:40.804Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "6.1"
+   }
+  ],
+  "text": "Sim. Conforme o regulamento vigente (versão 2, item 6.1), pedidos de aquisição recebidos até as 14h (horário de Brasília) em dia útil são processados no mesmo dia útil. Se o pedido for enviado às 13h, ainda está dentro do prazo; porém, se for enviado após as 14h, será processado no próximo dia útil."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"Sim. Conforme o regulamento vigente (versão 2, item 6.1), pedidos de aquisição recebidos até as 14h (horário de Brasília) em dia útil são processados no mesmo dia útil. Se o pedido for enviado às 13h, ainda está dentro do prazo; porém, se for enviado após as 14h, será processado no próximo dia útil.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"6.1\"}],\"routed_to_human\":false}"
+ ]
+}

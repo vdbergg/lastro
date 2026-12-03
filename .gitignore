@@ -20,3 +20,4 @@ recordings/
 eval/reserved/*
 !eval/reserved/MANIFEST.sha256
 !eval/reserved/MANIFEST.sha256.ots
+!eval/reserved/reserved.json

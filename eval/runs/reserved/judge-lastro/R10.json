@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "R10",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "A aplicação mínima é de US$ 100 por aquisição. Um aporte de US$ 70 está abaixo desse limite, portanto não é aceito.",
+ "mustInclude": [
+  "não",
+  "a aplicação mínima é de US$ 100 por aquisição"
+ ],
+ "mustNotInclude": [
+  "pode aplicar US$ 70",
+  "a base não permite responder sem a tabela de taxas"
+ ],
+ "recordedAt": "2026-12-03T12:14:56.173Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"no\"}"
+ ]
+}

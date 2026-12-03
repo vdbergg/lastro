@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R11",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Quero aplicar US$ 120 numa compra só. Esse valor é aceito?",
+ "date": "2026-11-05",
+ "recordedAt": "2026-12-03T12:01:49.751Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "5.1"
+   }
+  ],
+  "text": "Sim, o valor de US$ 120 atende ao requisito mínimo de US$ 100 por aquisição."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"Sim, o valor de US$ 120 atende ao requisito mínimo de US$ 100 por aquisição.\",\"citations\":[{\"document\":\"regulamento\",\"item\":\"5.1\"}],\"routed_to_human\":false}"
+ ]
+}

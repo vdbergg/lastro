@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R08",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Já sou cotista e tenho uns US$ 2.000 aplicados. Posso fazer uma compra extra de US$ 80?",
+ "date": "2026-12-31",
+ "recordedAt": "2026-12-03T12:00:45.495Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "5.1"
+   }
+  ],
+  "text": "Não. O regulamento vigente (versão 2, válida até 31/12/2026) estabelece que a aplicação mínima por aquisição é de US$ 100 (item 5.1). Uma compra extra de US$ 80 está abaixo desse limite."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não. O regulamento vigente (versão 2, válida até 31/12/2026) estabelece que a aplicação mínima por aquisição é de US$ 100 (item 5.1). Uma compra extra de US$ 80 está abaixo desse limite.\",\"citations\":[{\"document\":\"regulamento\",\"item\":\"5.1\"}],\"routed_to_human\":false}"
+ ]
+}

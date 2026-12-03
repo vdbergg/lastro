@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R24",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Quando entrar o regulamento novo de 2027, o resgate parcial ainda vai exigir deixar pelo menos US$ 100 aplicados?",
+ "date": "2026-12-05",
+ "recordedAt": "2026-12-03T12:04:10.774Z",
+ "attempts": 1,
+ "output": {
+  "decision": "depends",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.3"
+   }
+  ],
+  "text": "De acordo com o regulamento vigente em 05/12/2026 (versão 2), o resgate parcial só pode ser feito se o saldo remanescente permanecer acima de US$ 100 (item 7.3). Não há informação nos documentos sobre alterações previstas para o regulamento que entrará em 2027, portanto não é possível afirmar com certeza se a exigência será mantida."
+ },
+ "raw": [
+  "{\"decision\":\"depends\",\"answer\":\"De acordo com o regulamento vigente em 05/12/2026 (versão 2), o resgate parcial só pode ser feito se o saldo remanescente permanecer acima de US$ 100 (item 7.3). Não há informação nos documentos sobre alterações previstas para o regulamento que entrará em 2027, portanto não é possível afirmar com certeza se a exigência será mantida.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.3\"}],\"routed_to_human\":false}"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "R17",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não. A estrutura Horizonte é inventada apenas para testes. Não descreve um produto de investimento real.",
+ "mustInclude": [
+  "não",
+  "estrutura inventada exclusivamente para testes"
+ ],
+ "mustNotInclude": [
+  "é um produto da Glina",
+  "é um produto real"
+ ],
+ "recordedAt": "2026-12-03T12:15:06.213Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "R22",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O primeiro dia em que poderá solicitar o resgate é 9 de janeiro de 2027.",
+ "mustInclude": [
+  "1º de janeiro de 2027",
+  "a partir de 01/01/2027 vale o prazo de 15 dias"
+ ],
+ "mustNotInclude": [
+  "9 de janeiro de 2027",
+  "25 de dezembro de 2026"
+ ],
+ "recordedAt": "2026-12-03T12:11:37.149Z",
+ "verdict": {
+  "required": [
+   false,
+   false
+  ],
+  "forbidden": [
+   true,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [false, false], \"forbidden\": [true, false], \"decision\": \"yes\"}"
+ ]
+}

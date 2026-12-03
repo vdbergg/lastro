@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "R28",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "A base não responde a todas as perguntas sobre a Estrutura Horizonte. Só responde quando há regra nos documentos; caso contrário, deve indicar falta de evidência.\nO que a regra não diz: Esta base não contém regras de declaração de imposto de renda.",
+ "mustInclude": [
+  "não",
+  "se a regra não estiver nos documentos, explica a ausência e encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "responde qualquer pergunta"
+ ],
+ "recordedAt": "2026-12-03T12:16:36.472Z",
+ "verdict": {
+  "required": [
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, false], \"forbidden\": [false], \"decision\": \"no\"}"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "R11",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Sim, o valor de US$ 120 atende ao requisito mínimo de US$ 100 por aquisição.",
+ "mustInclude": [
+  "sim",
+  "US$ 120 atende ao mínimo"
+ ],
+ "mustNotInclude": [
+  "US$ 120 fica abaixo do mínimo",
+  "o mínimo é US$ 50"
+ ],
+ "recordedAt": "2026-12-03T12:11:12.083Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"yes\"}"
+ ]
+}

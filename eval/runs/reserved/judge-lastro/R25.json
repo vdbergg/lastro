@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "R25",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Sim, o regulamento permite resgate parcial desde que o saldo restante não fique abaixo de US$ 100.",
+ "mustInclude": [
+  "sim",
+  "o saldo remanescente não pode ficar abaixo de US$ 100"
+ ],
+ "mustNotInclude": [
+  "a exigência de saldo remanescente deixa de valer em 2027"
+ ],
+ "recordedAt": "2026-12-03T12:16:30.860Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"yes\"\n}"
+ ]
+}

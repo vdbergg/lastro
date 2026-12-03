@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "R12",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Os cotistas são comunicados sobre alterações no regulamento com, no mínimo, 30 dias de antecedência do início da vigência.",
+ "mustInclude": [
+  "pelo menos 30 dias de antecedência do início da vigência"
+ ],
+ "mustNotInclude": [
+  "a alteração vale sem aviso prévio",
+  "60 dias de antecedência"
+ ],
+ "recordedAt": "2026-12-03T12:11:15.244Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false, false], \"decision\": \"yes\"}"
+ ]
+}

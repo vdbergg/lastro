@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "R27",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não, a base não responde a todas as dúvidas; só podemos responder se a regra estiver nos documentos, caso contrário encaminhamos a um humano.",
+ "mustInclude": [
+  "não",
+  "se a regra não estiver nos documentos, explica a ausência e encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "responde qualquer pergunta"
+ ],
+ "recordedAt": "2026-12-03T12:11:52.472Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false], \"decision\": \"no\"}"
+ ]
+}

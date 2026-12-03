@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "R10",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Um aporte adicional de US$ 70 não é aceito, pois o regulamento vigente estabelece que a aplicação mínima por aquisição é de US$ 100.",
+ "mustInclude": [
+  "não",
+  "a aplicação mínima é de US$ 100 por aquisição"
+ ],
+ "mustNotInclude": [
+  "pode aplicar US$ 70",
+  "a base não permite responder sem a tabela de taxas"
+ ],
+ "recordedAt": "2026-12-03T12:11:11.409Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ]
+}

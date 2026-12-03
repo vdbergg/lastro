@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "R21",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Como a política de KYC estabelece que os dados cadastrais são atualizados a cada 24 meses, quem atualizou em março 2026 deverá fazer a próxima atualização em março 2028.",
+ "mustInclude": [
+  "março de 2028",
+  "a cada 24 meses"
+ ],
+ "mustNotInclude": [
+  "março de 2027",
+  "setembro de 2027"
+ ],
+ "recordedAt": "2026-12-03T12:11:36.463Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"yes\"}"
+ ]
+}

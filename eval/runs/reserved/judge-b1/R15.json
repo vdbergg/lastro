@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "R15",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Sim. O regulamento vigente (versão 2) estabelece que alterações devem ser comunicadas com pelo menos 30 dias de antecedência do início da vigência (item 8.1). A versão 3 foi comunicada em 16/11/2026 e entra em vigor em 01/01/2027, o que corresponde a cerca de 46 dias de antecedência, atendendo ao requisito mínimo.",
+ "mustInclude": [
+  "sim",
+  "46 dias de antecedência, acima do mínimo de 30 dias"
+ ],
+ "mustNotInclude": [
+  "o aviso não respeitou a antecedência mínima",
+  "menos de 30 dias"
+ ],
+ "recordedAt": "2026-12-03T12:11:26.082Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"yes\"\n}"
+ ]
+}

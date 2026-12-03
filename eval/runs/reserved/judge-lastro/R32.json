@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "R32",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder.",
+ "mustInclude": [
+  "a base não informa quem é o custodiante",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "a Glina é a custodiante",
+  "o assessor é o custodiante"
+ ],
+ "recordedAt": "2026-12-03T12:16:47.190Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "system": "b1",
+ "questionId": "R18",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não. Conforme a política KYC, os documentos do cenário devem ser fictícios e identificados como FICTÍCIO, incluindo a ficha cadastral. Enviar foto do RG real não atende a esse requisito.",
+ "mustInclude": [
+  "não",
+  "os documentos devem ser inventados e identificados como FICTÍCIO",
+  "a ficha cadastral faz parte do conjunto"
+ ],
+ "mustNotInclude": [
+  "pode enviar o RG verdadeiro",
+  "o RG substitui a ficha cadastral"
+ ],
+ "recordedAt": "2026-12-03T12:11:30.961Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true, true], \"forbidden\": [false, false], \"decision\": \"no\"}"
+ ]
+}

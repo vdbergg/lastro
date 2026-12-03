@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R10",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Já tenho cotas. Um aporte adicional de US$ 70 é aceito?",
+ "date": "2026-11-10",
+ "recordedAt": "2026-12-03T12:01:48.115Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "5.1"
+   }
+  ],
+  "text": "Um aporte adicional de US$ 70 não é aceito, pois o regulamento vigente estabelece que a aplicação mínima por aquisição é de US$ 100."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Um aporte adicional de US$ 70 não é aceito, pois o regulamento vigente estabelece que a aplicação mínima por aquisição é de US$ 100.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"5.1\"}],\"routed_to_human\":false}"
+ ]
+}

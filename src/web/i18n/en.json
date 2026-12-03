@@ -182,7 +182,8 @@
   "proof.evidence": "What kind of evidence each thing is",
   "proof.evidence.tests": "Automated tests: validity, priority, dependencies, rehearsal and the answer registry, run on every change.",
   "proof.evidence.reference": "Evaluation on reference questions: {total} questions in {families} groups of similar questions, {kit} from the challenge kit and {others} written or adapted by the author. Small sample.",
-  "proof.evidence.reserved": "Held-out set: questions written in a session isolated from development and run only once, against a version that no longer changes. Not run yet. File identifier: __.",
+  "proof.evidence.reserved": "Held-out set: {total} questions written in a session isolated from development, with the file identifier ({hash}) recorded on {recorded}, and run only once on {date}, with configuration {config}. Result in the scoreboard above. No person checked a sample without knowing which system answered.",
+  "proof.evidence.reserved_unrun": "Held-out set: questions written in a session isolated from development, to be run only once on a frozen version. Not run yet. File identifier: {hash}.",
   "proof.evidence.people": "Test with people: none in this delivery.",
   "proof.evidence.sentences": "What this version does not check: whether each sentence of the answer says the same as the quoted passage. The passage shown is taken from the document by the code, not written by the model. The code also checks that the answer's numbers and arithmetic come from the documents and the question, and looks for words of recommendation or promise. A sentence can still say something the passage does not.",
   "proof.reproduce": "How to reproduce",
@@ -213,6 +214,13 @@
   "live.expired": "This answer is no longer stored. Ask the question again.",
   "live.answer": "Answer",
   "proof.set.dev": "the {total} development questions",
+  "proof.set.reserved": "the {total} held-out questions",
+  "proof.board.reserved": "Held-out set: questions kept out of development, run only once",
+  "proof.board.dev": "Development questions, used to find and fix errors",
+  "proof.cmd.eval": "make eval-replay",
+  "proof.cmd.eval_what": "rebuilds the development scoreboard from recorded answers, with no key.",
+  "proof.cmd.reserved": "make eval-replay SET=reserved",
+  "proof.cmd.reserved_what": "does the same for the held-out set.",
   "proof.evidence.reference_ran": "Run of {date}, in the scoreboard above.",
   "proof.evidence.reference_unrun": "Not run yet."
 }

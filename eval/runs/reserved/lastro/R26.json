@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "R26",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Dá pra resgatar só uma parte das minhas cotas?",
+ "date": "2026-11-05",
+ "recordedAt": "2026-12-03T11:52:51.614Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.3",
+    "version": 2
+   }
+  ],
+  "text": "Sim, é permitido o resgate parcial. O saldo remanescente não pode ficar abaixo de US$ 100."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": true,
+   "summary": "Sim, é permitido o resgate parcial. O saldo remanescente não pode ficar abaixo de US$ 100.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.3",
+      "version": 2
+     },
+     "text": "É permitido o resgate parcial, desde que o saldo remanescente não fique abaixo de US$ 100."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Dá pra resgatar só uma parte das minhas cotas?",
+    "date": "2026-11-05"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "7.3",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

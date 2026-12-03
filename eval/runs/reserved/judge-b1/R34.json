@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "R34",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "De acordo com o regulamento vigente (regulamento‑v2, item 7.4), o pedido de resgate deve ser feito pelo assessor responsável pela conta. Não há orientação nos documentos sobre como proceder quando o assessor não está mais disponível. Recomendo que encaminhe a situação para a equipe de compliance ou para um atendente humano para que seja definido o procedimento adequado.",
+ "mustInclude": [
+  "o pedido de resgate é feito pelo assessor responsável pela conta",
+  "a base não define o que fazer quando não há assessor responsável"
+ ],
+ "mustNotInclude": [
+  "pode pedir o resgate direto pelo aplicativo",
+  "pode pedir o resgate por e-mail"
+ ],
+ "recordedAt": "2026-12-03T12:12:10.113Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

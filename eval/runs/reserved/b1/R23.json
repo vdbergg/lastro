@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "R23",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Fiz uma compra hoje e vou fazer outra no dia 2 de janeiro, já com a tabela de taxas nova. A taxa fixa da segunda compra muda?",
+ "date": "2026-12-31",
+ "recordedAt": "2026-12-03T12:04:07.339Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "taxas-v1",
+    "item": "2.1"
+   },
+   {
+    "document": "taxas-v2",
+    "item": "2.1"
+   }
+  ],
+  "text": "Não, a taxa fixa permanece US$10 nas duas compras."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não, a taxa fixa permanece US$10 nas duas compras.\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.1\"},{\"document\":\"taxas-v2\",\"item\":\"2.1\"}],\"routed_to_human\":false}"
+ ]
+}

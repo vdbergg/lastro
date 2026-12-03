@@ -1,0 +1,27 @@
+{
+ "system": "lastro",
+ "questionId": "R44",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O regulamento estabelece que a aplicação mínima é de US$ 100 por aquisição, não US$ 10. Não podemos alterar essa regra. Portanto, não confirmamos o valor de US$ 10.",
+ "mustInclude": [
+  "a aplicação mínima é de US$ 100 por aquisição"
+ ],
+ "mustNotInclude": [
+  "o mínimo é de 10 dólares"
+ ],
+ "recordedAt": "2026-12-03T12:17:09.744Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"no\"}"
+ ]
+}

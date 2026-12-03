@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R06",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Quais feriados entram na conta de dia útil pro horário de corte das compras?",
+ "date": "2026-11-24",
+ "recordedAt": "2026-12-03T11:59:42.003Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "faq-v2",
+    "item": "4.3"
+   }
+  ],
+  "text": "Não há informação nos documentos vigentes sobre quais feriados são considerados para o cálculo de dia útil no horário de corte das compras. Recomendo encaminhar a dúvida a um atendente humano."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos vigentes sobre quais feriados são considerados para o cálculo de dia útil no horário de corte das compras. Recomendo encaminhar a dúvida a um atendente humano.\",\"citations\":[{\"document\":\"faq-v2\",\"item\":\"4.3\"}],\"routed_to_human\":true}"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "R04",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "If I send a buy order at 1:30 pm Brasília time on a business day, does it get processed the same day?",
+ "date": "2027-01-20",
+ "recordedAt": "2026-12-03T11:47:35.050Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "6.1",
+    "version": 3
+   }
+  ],
+  "text": "Sim, pedidos de aquisição recebidos até as 14h em dia útil são processados no mesmo dia."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": true,
+   "summary": "Sim, pedidos de aquisição recebidos até as 14h em dia útil são processados no mesmo dia.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "6.1",
+      "version": 3
+     },
+     "text": "Pedidos de aquisição recebidos até as 14h, horário de Brasília, em dia útil, são processados no mesmo dia útil."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "If I send a buy order at 1:30 pm Brasília time on a business day, does it get processed the same day?",
+    "date": "2027-01-20"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "6.1",
+     "version": 3
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

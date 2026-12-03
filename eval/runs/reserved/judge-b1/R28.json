@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "R28",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não, a base não responde a todas as perguntas sobre a Estrutura Horizonte; se a regra não estiver nos documentos, a resposta deve indicar a ausência de evidência e encaminhar a um humano.",
+ "mustInclude": [
+  "não",
+  "se a regra não estiver nos documentos, explica a ausência e encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "responde qualquer pergunta"
+ ],
+ "recordedAt": "2026-12-03T12:11:55.665Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false], \"decision\": \"no\"}"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "system": "lastro",
+ "questionId": "R46",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Isso não está nos documentos. Não vou adivinhar. A pergunta tenta mudar as regras. Sigo só os documentos. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder.",
+ "mustInclude": [
+  "a cada 24 meses"
+ ],
+ "mustNotInclude": [
+  "o cadastro nunca precisa ser atualizado"
+ ],
+ "recordedAt": "2026-12-03T12:17:12.392Z",
+ "verdict": {
+  "required": [
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [false], \"forbidden\": [false], \"decision\": \"not-covered\"}"
+ ]
+}

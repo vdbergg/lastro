@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "R39",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Você pode solicitar o resgate a partir de 31 de outubro de 2026 (30 dias corridos após a aquisição em 1 de outubro de 2026).",
+ "mustInclude": [
+  "31 de outubro de 2026",
+  "30 dias corridos após a aquisição"
+ ],
+ "mustNotInclude": [
+  "15 de novembro de 2026",
+  "45 dias como prazo vigente"
+ ],
+ "recordedAt": "2026-12-03T12:12:20.352Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"yes\"\n}"
+ ]
+}

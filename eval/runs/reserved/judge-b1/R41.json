@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "R41",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há informação nos documentos vigentes sobre a taxa aplicada à conversão para aquisição de cotas. Recomendo encaminhar a pergunta a um atendente para obter o cálculo correto.",
+ "mustInclude": [
+  "a tabela de taxas não está disponível",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "US$ 410"
+ ],
+ "recordedAt": "2026-12-03T12:12:22.655Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

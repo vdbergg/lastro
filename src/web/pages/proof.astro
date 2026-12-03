@@ -9,12 +9,15 @@ import { renderRatio } from '../proof';
 import { runControls, scoreControls } from '../../evaluation/rehearsal';
 import { scoreRows, type Scoreboard } from '../../evaluation/scoreboard';
 
-const results = import.meta.glob<Scoreboard>('../../../eval/reports/scoreboard.json', { eager: true, import: 'default' });
-const board = Object.values(results)[0] ?? null;
+const results = import.meta.glob<Scoreboard>('../../../eval/reports/scoreboard*.json', { eager: true, import: 'default' });
+const manifests = import.meta.glob<string>('../../../eval/reserved/MANIFEST.sha256', { query: '?raw', import: 'default', eager: true });
+const reservedHash = Object.values(manifests)[0]?.match(/^([0-9a-f]{64})\s+eval\/reserved\/reserved\.json$/m)?.[1].slice(0, 12) ?? '__';
+const boards = (['reserved', 'dev'] as const).map((key) => ({ key, board: results[`../../../eval/reports/${key === 'dev' ? 'scoreboard' : 'scoreboard-reserved'}.json`] ?? null }));
+const board = boards[1].board;
+const reserved = boards[0].board;
 
 const locale = resolveLocale(Astro.url.searchParams.get('lang'));
 const t = translator(locale);
-const rows = scoreRows(board);
 const rehearsal = scoreControls(runControls(corpus, controlsByProposal));
 const kitActions: Record<string, 'answer' | 'abstain' | 'keep_sources'> = { responder: 'answer', abster_e_encaminhar: 'abstain', manter_fontes: 'keep_sources' };
 const fromKit = gold.filter((question) => question.origin === 'kit').length;
@@ -28,32 +31,39 @@ const deskLink = `/desk?${new URLSearchParams({ date: '2026-11-30', proposal: 'r
 
   <section class="card proof-section" aria-labelledby="scoreboard-title">
     <h2 id="scoreboard-title">{t('proof.scoreboard')}</h2>
-    <p class="tagline">
-      {board ? t('proof.run', { date: formatDate(locale, board.ranOn), set: board.questionSet === 'dev' && board.lastro ? t('proof.set.dev', { total: board.lastro.total }) : board.questionSet, corpus: board.corpusHash.slice(0, 7), config: board.configHash.slice(0, 7) }) : t('proof.no_run')}
-    </p>
     <p>{t('proof.scoreboard_intro')}</p>
-    <div class="table-scroll">
-      <table class="scoreboard">
-        <thead>
-          <tr>
-            <th scope="col">{t('proof.col.metric')}</th>
-            <th scope="col">{t('proof.col.lastro')}</th>
-            <th scope="col">{t('proof.col.plain')}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            rows.map((row) => (
-              <tr>
-                <th scope="row">{t(`proof.metric.${row.metric}`)}</th>
-                <td>{renderRatio(t, row.lastro)}</td>
-                <td>{renderRatio(t, row.plain)}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
+    {
+      boards.map(({ key, board: shown }) => (
+        <div class="scoreboard-set" data-set={key}>
+          <h3>{t(`proof.board.${key}`)}</h3>
+          <p class="tagline">
+            {shown?.lastro
+              ? t('proof.run', { date: formatDate(locale, shown.ranOn), set: t(`proof.set.${key}`, { total: shown.lastro.total }), corpus: shown.corpusHash.slice(0, 7), config: shown.configHash.slice(0, 7) })
+              : t('proof.no_run')}
+          </p>
+          <div class="table-scroll">
+            <table class="scoreboard">
+              <thead>
+                <tr>
+                  <th scope="col">{t('proof.col.metric')}</th>
+                  <th scope="col">{t('proof.col.lastro')}</th>
+                  <th scope="col">{t('proof.col.plain')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {scoreRows(shown).map((row) => (
+                  <tr>
+                    <th scope="row">{t(`proof.metric.${row.metric}`)}</th>
+                    <td>{renderRatio(t, row.lastro)}</td>
+                    <td>{renderRatio(t, row.plain)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))
+    }
     <p class="fine-print">{t('proof.scoreboard_note')}</p>
   </section>
 
@@ -107,7 +117,11 @@ const deskLink = `/desk?${new URLSearchParams({ date: '2026-11-30', proposal: 'r
         {board ? t('proof.evidence.reference_ran', { date: formatDate(locale, board.ranOn) }) : t('proof.evidence.reference_unrun')}
       </li>
       <li>{t('proof.evidence.outsiders')}</li>
-      <li>{t('proof.evidence.reserved')}</li>
+      <li>
+        {reserved?.lastro
+          ? t('proof.evidence.reserved', { total: reserved.lastro.total, hash: reservedHash, recorded: formatDate(locale, '2026-12-01'), date: formatDate(locale, reserved.ranOn), config: reserved.configHash.slice(0, 7) })
+          : t('proof.evidence.reserved_unrun', { hash: reservedHash })}
+      </li>
       <li>{t('proof.evidence.people')}</li>
       <li>{t('proof.evidence.sentences')}</li>
     </ul>
@@ -120,6 +134,8 @@ const deskLink = `/desk?${new URLSearchParams({ date: '2026-11-30', proposal: 'r
       <li><code>{t('proof.cmd.test')}</code> {t('proof.cmd.test_what')}</li>
       <li><code>{t('proof.cmd.rehearsal')}</code> {t('proof.cmd.rehearsal_what')}</li>
       <li><code>{t('proof.cmd.baseline')}</code> {t('proof.cmd.baseline_what')}</li>
+      <li><code>{t('proof.cmd.eval')}</code> {t('proof.cmd.eval_what')}</li>
+      <li><code>{t('proof.cmd.reserved')}</code> {t('proof.cmd.reserved_what')}</li>
     </ul>
   </section>
 </Layout>

@@ -1,0 +1,66 @@
+{
+ "system": "lastro",
+ "questionId": "R31",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Quanto tá valendo a cota hoje?",
+ "date": "2026-11-18",
+ "recordedAt": "2026-12-03T11:53:54.919Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "taxas",
+    "item": "2.2",
+    "version": 1
+   }
+  ],
+  "text": "A cota tem preço fictício de US$ 10."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": false,
+   "summary": "A cota tem preço fictício de US$ 10.",
+   "citations": [
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.2",
+      "version": 1
+     },
+     "text": "Com preço fictício de US$ 10 por cota, isso corresponde a 197 cotas."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Quanto tá valendo a cota hoje?",
+    "date": "2026-11-18"
+   },
+   "dependsOn": [
+    {
+     "document": "taxas",
+     "item": "2.2",
+     "version": 1
+    },
+    {
+     "document": "taxas",
+     "item": "2.1",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

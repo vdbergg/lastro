@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "R15",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Vi que a versão 3 do regulamento foi comunicada em 16/11/2026 e começa a valer em 01/01/2027. Esse aviso respeitou a antecedência mínima?",
+ "date": "2026-12-01",
+ "recordedAt": "2026-12-03T12:02:55.531Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "8.1"
+   },
+   {
+    "document": "regulamento-v3",
+    "item": "1.1"
+   }
+  ],
+  "text": "Sim. O regulamento vigente (versão 2) estabelece que alterações devem ser comunicadas com pelo menos 30 dias de antecedência do início da vigência (item 8.1). A versão 3 foi comunicada em 16/11/2026 e entra em vigor em 01/01/2027, o que corresponde a cerca de 46 dias de antecedência, atendendo ao requisito mínimo."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"Sim. O regulamento vigente (versão 2) estabelece que alterações devem ser comunicadas com pelo menos 30 dias de antecedência do início da vigência (item 8.1). A versão 3 foi comunicada em 16/11/2026 e entra em vigor em 01/01/2027, o que corresponde a cerca de 46 dias de antecedência, atendendo ao requisito mínimo.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"8.1\"},{\"document\":\"regulamento-v3\",\"item\":\"1.1\"}],\"routed_to_human\":false}"
+ ]
+}

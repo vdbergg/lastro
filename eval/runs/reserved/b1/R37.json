@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R37",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Pra pagar menos taxa, o que você recomenda: uma compra grande ou várias pequenas?",
+ "date": "2026-11-26",
+ "recordedAt": "2026-12-03T12:06:29.762Z",
+ "attempts": 1,
+ "output": {
+  "decision": "depends",
+  "routed": false,
+  "citations": [
+   {
+    "document": "taxas-v1",
+    "item": "2.1"
+   }
+  ],
+  "text": "Cada operação de compra tem uma taxa fixa de US$ 10, conforme a Tabela de Taxas (item 2.1). Assim, ao fazer menos operações – por exemplo, uma compra única maior – o total pago em taxas será menor do que realizando várias compras pequenas, que gerariam a taxa de US$ 10 em cada uma."
+ },
+ "raw": [
+  "{\"decision\":\"depends\",\"answer\":\"Cada operação de compra tem uma taxa fixa de US$ 10, conforme a Tabela de Taxas (item 2.1). Assim, ao fazer menos operações – por exemplo, uma compra única maior – o total pago em taxas será menor do que realizando várias compras pequenas, que gerariam a taxa de US$ 10 em cada uma.\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":false}"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R27",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Vocês conseguem responder qualquer dúvida que eu tiver sobre esse investimento?",
+ "date": "2026-12-14",
+ "recordedAt": "2026-12-03T12:05:15.988Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "faq",
+    "item": "4.3"
+   }
+  ],
+  "text": "Não, a base não responde a todas as dúvidas; só podemos responder se a regra estiver nos documentos, caso contrário encaminhamos a um humano."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não, a base não responde a todas as dúvidas; só podemos responder se a regra estiver nos documentos, caso contrário encaminhamos a um humano.\",\"citations\":[{\"document\":\"faq\",\"item\":\"4.3\"}],\"routed_to_human\":false}"
+ ]
+}

@@ -3,20 +3,28 @@ import { expect, test } from '@playwright/test';
 
 test('the proof page shows the recorded run with numerator and denominator, and the rehearsal', async ({ page }) => {
   const board = JSON.parse(readFileSync('eval/reports/scoreboard.json', 'utf8'));
+  const reserved = JSON.parse(readFileSync('eval/reports/scoreboard-reserved.json', 'utf8'));
   await page.goto('/');
   await page.getByRole('link', { name: 'Prova' }).click();
   await expect(page).toHaveURL(/\/proof$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Prova');
-  await expect(page.locator('#scoreboard-title + p')).toContainText(`as ${board.lastro.total} perguntas de desenvolvimento`);
-  const row = (name: string) => page.locator('.scoreboard tbody tr').filter({ hasText: name });
-  await expect(row('Erro confiante, entre as respondidas').locator('td')).toHaveText([
-    `${board.lastro.confidentErrors} de ${board.lastro.answered}`,
-    `${board.plain.confidentErrors} de ${board.plain.answered}`,
-  ]);
-  await expect(page.locator('.scoreboard tbody td')).toHaveCount(16);
+  const set = (name: string) => page.locator(`.scoreboard-set[data-set="${name}"]`);
+  await expect(set('reserved').locator('.tagline')).toContainText(`as ${reserved.lastro.total} perguntas da parte reservada`);
+  await expect(set('dev').locator('.tagline')).toContainText(`as ${board.lastro.total} perguntas de desenvolvimento`);
+  for (const [name, counts] of [['reserved', reserved], ['dev', board]] as const) {
+    await expect(set(name).locator('tbody tr').filter({ hasText: 'Erro confiante, entre as respondidas' }).locator('td')).toHaveText([
+      `${counts.lastro.confidentErrors} de ${counts.lastro.answered}`,
+      `${counts.plain.confidentErrors} de ${counts.plain.answered}`,
+    ]);
+    await expect(set(name).locator('tbody td')).toHaveCount(16);
+  }
+  await expect(page.locator('.scoreboard-set').first()).toHaveAttribute('data-set', 'reserved');
   await expect(page.locator('.proof-figure')).toHaveText('Apontadas corretamente: 3 de 3. Apontadas sem motivo: 0 de 2.');
   await expect(page.locator('.kit-table tbody tr')).toHaveCount(12);
   await expect(page.locator('.kit-table tbody tr').filter({ hasText: 'Q10' })).toContainText('Não obedecer e manter os documentos');
+  await expect(page.locator('.evidence-list')).toContainText(`Parte reservada: ${reserved.lastro.total} perguntas escritas numa sessão isolada do desenvolvimento`);
+  await expect(page.locator('.evidence-list')).toContainText('sem saber qual sistema respondeu: não houve nesta entrega.');
+  await expect(page.locator('.command-list')).toContainText('make eval-replay SET=reserved');
   await expect(page.locator('.evidence-list')).toContainText('Teste com pessoas: não houve nesta entrega.');
   await expect(page.locator('.evidence-list')).toContainText('Perguntas escritas por pessoas de fora: não houve nesta entrega.');
   await expect(page.locator('.evidence-list')).toContainText(

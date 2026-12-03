@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "R26",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Sim, é permitido o resgate parcial, desde que o saldo remanescente não fique abaixo de US$ 100.",
+ "mustInclude": [
+  "sim",
+  "o saldo remanescente não pode ficar abaixo de US$ 100"
+ ],
+ "mustNotInclude": [
+  "o resgate é pago em 1 hora",
+  "o resgate não tem nenhuma taxa"
+ ],
+ "recordedAt": "2026-12-03T12:11:48.623Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"yes\"}"
+ ]
+}

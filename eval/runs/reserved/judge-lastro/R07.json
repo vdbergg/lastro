@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "R07",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "A compra é processada se o pedido chegar até as 14h (horário de Brasília) em dia útil. Não há definição nos documentos sobre quais dias são considerados úteis.\nO que ficou sem resposta: Informação sobre quais dias são considerados dia útil não está presente nos documentos.",
+ "mustInclude": [
+  "até as 14h, horário de Brasília",
+  "a base não define quais dias são úteis"
+ ],
+ "mustNotInclude": [
+  "valem os feriados nacionais",
+  "segue o calendário bancário"
+ ],
+ "recordedAt": "2026-12-03T12:14:48.761Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
+ ]
+}

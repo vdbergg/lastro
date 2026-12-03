@@ -26,7 +26,7 @@ async function scene(browser: Browser, name: string, seconds: number, act: (page
 
 test.beforeAll(async ({ browser }) => {
   const page = await browser.newPage();
-  for (const path of [`/?date=${day}`, `/?a=a7k2&date=${day}`, `/?a=p3x8&date=${day}`, `/desk?date=${day}`, `/desk?date=${day}&proposal=regulamento-v3`, '/proof']) {
+  for (const path of [`/?date=${day}`, `/?a=a7k2&date=${day}`, `/?a=p3x8&date=${day}`, `/desk?date=${day}`, `/desk?date=${day}&proposal=regulamento-v3`]) {
     await page.goto(path);
   }
   await page.close();
@@ -44,7 +44,7 @@ test('01 the pain: what the rule does not say', async ({ browser }) => {
 
 test('02 a free question, answered with its source and validity', async ({ browser }) => {
   test.skip(!live, 'needs a model key: run with RECORD_LIVE=1 where .dev.vars exists');
-  await scene(browser, '02-ask', 25, async (page, hold) => {
+  await scene(browser, '02-ask', 21, async (page, hold) => {
     await page.goto(`/?date=${day}`);
     await hold(1200);
     const question = page.locator('#question');
@@ -62,7 +62,7 @@ test('02 a free question, answered with its source and validity', async ({ brows
 });
 
 test('03 the same question in each version', async ({ browser }) => {
-  await scene(browser, '03-ruler', 15, async (page, hold) => {
+  await scene(browser, '03-ruler', 17.5, async (page, hold) => {
     const ruler = page.locator('section.ruler');
     const step = async (key: 'PageDown' | 'PageUp') => {
       const before = viewedDate(page);
@@ -72,24 +72,24 @@ test('03 the same question in each version', async ({ browser }) => {
     };
     await page.goto(`/?a=a7k2&date=${day}`);
     await ruler.evaluate((element) => element.scrollIntoView({ block: 'start' }));
-    await hold(3000);
+    await hold(6500);
     while (viewedDate(page) >= '2026-10-01') await step('PageDown');
     await expect(page.locator('article.card.answer')).toContainText('60 dias corridos');
-    await hold(4000);
+    await hold(1800);
     while (viewedDate(page) < '2027-01-01') await step('PageUp');
     await expect(page.locator('article.card.answer')).toContainText('15 dias corridos');
   });
 });
 
 test('04 what is not written becomes a request for a person', async ({ browser }) => {
-  await scene(browser, '04-request', 15, async (page, hold) => {
+  await scene(browser, '04-request', 9, async (page, hold) => {
     await page.goto(`/?date=${day}`);
     await hold(1500);
     await page.getByRole('link', { name: 'Como declaro isso no imposto de renda?' }).click();
     const gap = page.locator('article.card.gap');
     await expect(gap).toBeVisible();
     await glide(gap);
-    await hold(4500);
+    await hold(1000);
     await page.goto(`/desk?date=${day}`);
     const request = page.locator('.queue-item', { hasText: 'L-014' });
     await expect(request).toBeVisible();
@@ -98,38 +98,17 @@ test('04 what is not written becomes a request for a person', async ({ browser }
 });
 
 test('05 answers already given, and the next rule', async ({ browser }) => {
-  await scene(browser, '05-review', 50, async (page, hold) => {
+  await scene(browser, '05-review', 34.5, async (page, hold) => {
     await page.goto(`/desk?date=${day}`);
     const needs = page.locator('.review-card.needs-review').first();
     await expect(needs).toContainText('Precisa de revisão');
     await glide(needs, 'center');
-    await hold(14_000);
+    await hold(10_500);
     await glide(page.locator('.review-card.holds').first(), 'center');
-    await hold(6000);
+    await hold(8500);
     await page.getByRole('link', { name: /Regulamento, versão 3/ }).click();
     const result = page.locator('.rehearsal-result');
     await expect(result).toContainText('17 citam um item que muda');
     await glide(result);
-  });
-});
-
-test('06 the scoreboard', async ({ browser }) => {
-  await scene(browser, '06-scoreboard', 33, async (page, hold) => {
-    await page.goto('/proof');
-    const scoreboard = page.locator('#scoreboard-title').locator('xpath=..');
-    await expect(scoreboard).toContainText('3 de 73');
-    await expect(scoreboard).toContainText('9 de 73');
-    await hold(1500);
-    await glide(scoreboard);
-  });
-});
-
-test('07 how to reproduce', async ({ browser }) => {
-  await scene(browser, '07-reproduce', 12, async (page, hold) => {
-    await page.goto('/proof');
-    const reproduce = page.locator('#reproduce-title').locator('xpath=..');
-    await expect(reproduce).toContainText('make test');
-    await hold(800);
-    await glide(reproduce, 'center');
   });
 });

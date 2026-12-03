@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "R14",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "qnts dias d aviso eles tem q dar antes de mudar o regulamneto??",
+ "date": "2027-01-12",
+ "recordedAt": "2026-12-03T11:49:41.403Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "8.1",
+    "version": 3
+   }
+  ],
+  "text": "As alterações do regulamento devem ser comunicadas com pelo menos 30 dias de antecedência."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": false,
+   "summary": "As alterações do regulamento devem ser comunicadas com pelo menos 30 dias de antecedência.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "8.1",
+      "version": 3
+     },
+     "text": "Alterações deste regulamento são comunicadas aos cotistas com pelo menos 30 dias de antecedência do início da vigência."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "qnts dias d aviso eles tem q dar antes de mudar o regulamneto??",
+    "date": "2027-01-12"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "8.1",
+     "version": 3
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

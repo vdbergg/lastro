@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "R36",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O extrato não é enviado automaticamente; ele deve ser solicitado ao assessor responsável e será enviado em até 5 dias úteis.",
+ "mustInclude": [
+  "não",
+  "o extrato é pedido ao assessor responsável pela conta"
+ ],
+ "mustNotInclude": [
+  "o extrato é enviado automaticamente todo mês"
+ ],
+ "recordedAt": "2026-12-03T12:12:14.237Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ]
+}

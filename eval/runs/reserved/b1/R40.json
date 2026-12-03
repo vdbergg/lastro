@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R40",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Quero terminar com 80 cotas e a cota está a US$ 10. Quanto preciso converter em dólar, já contando a taxa?",
+ "date": "2026-11-16",
+ "recordedAt": "2026-12-03T12:07:35.273Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "taxas-v1",
+    "item": "2.1"
+   }
+  ],
+  "text": "Você precisará converter US$ 810 (US$ 800 para as 80 cotas a US$ 10 cada, mais a taxa fixa de US$ 10)."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"Você precisará converter US$ 810 (US$ 800 para as 80 cotas a US$ 10 cada, mais a taxa fixa de US$ 10).\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":false}"
+ ]
+}

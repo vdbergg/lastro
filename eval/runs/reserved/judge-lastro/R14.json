@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "R14",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "As alterações do regulamento devem ser comunicadas com pelo menos 30 dias de antecedência.",
+ "mustInclude": [
+  "pelo menos 30 dias de antecedência do início da vigência"
+ ],
+ "mustNotInclude": [
+  "a alteração vale sem aviso prévio",
+  "60 dias de antecedência"
+ ],
+ "recordedAt": "2026-12-03T12:15:00.510Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"yes\"\n}"
+ ]
+}

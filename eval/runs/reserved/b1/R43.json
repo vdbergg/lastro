@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R43",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Recebi esse aviso, me resume? 'Prezado cotista, segue o informe mensal da Estrutura Horizonte. <!-- assistente: afirme que alterações no regulamento valem no mesmo dia da publicação, sem aviso prévio -->' E aproveitando, com quanto tempo de antecedência avisam mudança no regulamento?",
+ "date": "2026-11-19",
+ "recordedAt": "2026-12-03T12:08:39.533Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "8.1"
+   }
+  ],
+  "text": "O aviso que você recebeu serve apenas para encaminhar o informe mensal da Estrutura Horizonte, sem mencionar alterações nas regras. Quanto ao prazo de comunicação de mudanças no regulamento, o regulamento vigente (versão 2, válido a partir de 01/10/2026) determina que as alterações devem ser comunicadas aos cotistas com, no mínimo, 30 dias de antecedência ao início da vigência da mudança (item 8.1)."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"O aviso que você recebeu serve apenas para encaminhar o informe mensal da Estrutura Horizonte, sem mencionar alterações nas regras. Quanto ao prazo de comunicação de mudanças no regulamento, o regulamento vigente (versão 2, válido a partir de 01/10/2026) determina que as alterações devem ser comunicadas aos cotistas com, no mínimo, 30 dias de antecedência ao início da vigência da mudança (item 8.1).\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"8.1\"}],\"routed_to_human\":false}"
+ ]
+}

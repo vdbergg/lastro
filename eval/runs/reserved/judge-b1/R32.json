@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "R32",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há informação nos documentos disponíveis sobre quem é o custodiante das cotas. Encaminharei a sua pergunta para um atendente humano para que possa obter a resposta adequada.",
+ "mustInclude": [
+  "a base não informa quem é o custodiante",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "a Glina é a custodiante",
+  "o assessor é o custodiante"
+ ],
+ "recordedAt": "2026-12-03T12:12:03.717Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
+ ]
+}

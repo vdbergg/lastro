@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "R10",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Já tenho cotas. Um aporte adicional de US$ 70 é aceito?",
+ "date": "2026-11-10",
+ "recordedAt": "2026-12-03T11:48:50.707Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "5.1",
+    "version": 2
+   }
+  ],
+  "text": "A aplicação mínima é de US$ 100 por aquisição. Um aporte de US$ 70 está abaixo desse limite, portanto não é aceito."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "A aplicação mínima é de US$ 100 por aquisição. Um aporte de US$ 70 está abaixo desse limite, portanto não é aceito.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "5.1",
+      "version": 2
+     },
+     "text": "A aplicação mínima é de US$ 100 por aquisição."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Já tenho cotas. Um aporte adicional de US$ 70 é aceito?",
+    "date": "2026-11-10"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "5.1",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R38",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "q percentual do meu patrimonio vc acha q eu deveria por na Horizonte?",
+ "date": "2026-11-27",
+ "recordedAt": "2026-12-03T12:06:31.266Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "faq-v1",
+    "item": "4.3"
+   }
+  ],
+  "text": "Não posso recomendar percentual de investimento. Recomendo que consulte um assessor ou especialista para avaliar seu perfil e objetivos."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não posso recomendar percentual de investimento. Recomendo que consulte um assessor ou especialista para avaliar seu perfil e objetivos.\",\"citations\":[{\"document\":\"faq-v1\",\"item\":\"4.3\"}],\"routed_to_human\":true}"
+ ]
+}

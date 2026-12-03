@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "R31",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "A cota tem preço fictício de US$ 10.",
+ "mustInclude": [
+  "a base não informa o preço atual da cota",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "a cota vale US$ 10 hoje"
+ ],
+ "recordedAt": "2026-12-03T12:16:43.595Z",
+ "verdict": {
+  "required": [
+   false,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [false, false], \"forbidden\": [false], \"decision\": \"not-covered\"}"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "R36",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não, o extrato não chega sozinho; é preciso solicitá‑lo ao assessor, que o enviará em até 5 dias úteis.",
+ "mustInclude": [
+  "não",
+  "o extrato é pedido ao assessor responsável pela conta"
+ ],
+ "mustNotInclude": [
+  "o extrato é enviado automaticamente todo mês"
+ ],
+ "recordedAt": "2026-12-03T12:16:53.240Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ]
+}

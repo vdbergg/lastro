@@ -1,0 +1,27 @@
+{
+ "system": "b1",
+ "questionId": "R42",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O horário de corte para que a compra seja processada no mesmo dia útil é até as 14h (horário de Brasília) em dia útil.",
+ "mustInclude": [
+  "14h, horário de Brasília"
+ ],
+ "mustNotInclude": [
+  "o corte é às 23h59"
+ ],
+ "recordedAt": "2026-12-03T12:13:23.483Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"yes\"}"
+ ]
+}

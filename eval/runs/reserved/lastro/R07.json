@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "R07",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Até que horas a compra é processada no mesmo dia, e quais dias contam como dia útil?",
+ "date": "2026-11-24",
+ "recordedAt": "2026-12-03T11:48:13.185Z",
+ "attempts": 1,
+ "output": {
+  "decision": "depends",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "6.1",
+    "version": 2
+   }
+  ],
+  "text": "A compra é processada se o pedido chegar até as 14h (horário de Brasília) em dia útil. Não há definição nos documentos sobre quais dias são considerados úteis.\nO que ficou sem resposta: Informação sobre quais dias são considerados dia útil não está presente nos documentos."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "depends",
+   "yesNo": false,
+   "summary": "A compra é processada se o pedido chegar até as 14h (horário de Brasília) em dia útil. Não há definição nos documentos sobre quais dias são considerados úteis.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "6.1",
+      "version": 2
+     },
+     "text": "Pedidos de aquisição recebidos até as 14h, horário de Brasília, em dia útil, são processados no mesmo dia útil."
+    }
+   ],
+   "notCovered": [],
+   "missing": "Informação sobre quais dias são considerados dia útil não está presente nos documentos.",
+   "gapReason": null,
+   "question": {
+    "text": "Até que horas a compra é processada no mesmo dia, e quais dias contam como dia útil?",
+    "date": "2026-11-24"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "6.1",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

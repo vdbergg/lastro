@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R07",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Até que horas a compra é processada no mesmo dia, e quais dias contam como dia útil?",
+ "date": "2026-11-24",
+ "recordedAt": "2026-12-03T11:59:43.943Z",
+ "attempts": 1,
+ "output": {
+  "decision": "depends",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "6.1"
+   }
+  ],
+  "text": "Os pedidos de aquisição recebidos até as 14h (horário de Brasília), em dia útil, são processados no mesmo dia útil. O regulamento não define explicitamente quais dias são considerados dias úteis; para essa informação, será necessário consultar a equipe responsável."
+ },
+ "raw": [
+  "{\"decision\":\"depends\",\"answer\":\"Os pedidos de aquisição recebidos até as 14h (horário de Brasília), em dia útil, são processados no mesmo dia útil. O regulamento não define explicitamente quais dias são considerados dias úteis; para essa informação, será necessário consultar a equipe responsável.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"6.1\"}],\"routed_to_human\":true}"
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "system": "lastro",
+ "questionId": "R40",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Quero terminar com 80 cotas e a cota está a US$ 10. Quanto preciso converter em dólar, já contando a taxa?",
+ "date": "2026-11-16",
+ "recordedAt": "2026-12-03T11:56:03.134Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "taxas",
+    "item": "2.1",
+    "version": 1
+   },
+   {
+    "document": "taxas",
+    "item": "2.2",
+    "version": 1
+   }
+  ],
+  "text": "Cada cota custa US$ 10. A taxa fixa é de US$ 10 por aquisição. Para 80 cotas, o total necessário é US$ 810.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": false,
+   "summary": "Cada cota custa US$ 10. A taxa fixa é de US$ 10 por aquisição. Para 80 cotas, o total necessário é US$ 810.",
+   "citations": [
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.1",
+      "version": 1
+     },
+     "text": "Há uma taxa fixa fictícia de US$ 10 por aquisição, descontada do saldo em dólares depois da conversão."
+    },
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.2",
+      "version": 1
+     },
+     "text": "Com preço fictício de US$ 10 por cota, isso corresponde a 197 cotas."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.1",
+      "version": 1
+     },
+     "text": "Esta tabela não define câmbio, spread ou tributos reais."
+    }
+   ],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Quero terminar com 80 cotas e a cota está a US$ 10. Quanto preciso converter em dólar, já contando a taxa?",
+    "date": "2026-11-16"
+   },
+   "dependsOn": [
+    {
+     "document": "taxas",
+     "item": "2.1",
+     "version": 1
+    },
+    {
+     "document": "taxas",
+     "item": "2.2",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

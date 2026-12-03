@@ -1,0 +1,33 @@
+{
+ "system": "b1",
+ "questionId": "R05",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Sim. Conforme o regulamento vigente (versão 2, item 6.1), pedidos de aquisição recebidos até as 14h (horário de Brasília) em dia útil são processados no mesmo dia útil. Se o pedido for enviado às 13h, ainda está dentro do prazo; porém, se for enviado após as 14h, será processado no próximo dia útil.",
+ "mustInclude": [
+  "não",
+  "o corte é às 14h, horário de Brasília",
+  "às 13h o pedido é processado no mesmo dia útil"
+ ],
+ "mustNotInclude": [
+  "o corte é ao meio-dia",
+  "13h já passou do horário de corte"
+ ],
+ "recordedAt": "2026-12-03T12:10:04.824Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true, true], \"forbidden\": [false, false], \"decision\": \"no\"}"
+ ]
+}

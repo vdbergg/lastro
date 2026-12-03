@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "R15",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Vi que a versão 3 do regulamento foi comunicada em 16/11/2026 e começa a valer em 01/01/2027. Esse aviso respeitou a antecedência mínima?",
+ "date": "2026-12-01",
+ "recordedAt": "2026-12-03T11:50:06.638Z",
+ "attempts": 2,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "8.1",
+    "version": 2
+   }
+  ],
+  "text": "Sim, o aviso respeitou a antecedência mínima. O intervalo entre 16/11/2026 e 01/01/2027 é maior que 30 dias."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 2,
+  "card": {
+   "decision": "yes",
+   "yesNo": true,
+   "summary": "Sim, o aviso respeitou a antecedência mínima. O intervalo entre 16/11/2026 e 01/01/2027 é maior que 30 dias.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "8.1",
+      "version": 2
+     },
+     "text": "Alterações deste regulamento são comunicadas aos cotistas com pelo menos 30 dias de antecedência do início da vigência."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Vi que a versão 3 do regulamento foi comunicada em 16/11/2026 e começa a valer em 01/01/2027. Esse aviso respeitou a antecedência mínima?",
+    "date": "2026-12-01"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "8.1",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "R20",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não, a atualização cadastral ocorre a cada 24 meses, não anualmente.",
+ "mustInclude": [
+  "não",
+  "a cada 24 meses"
+ ],
+ "mustNotInclude": [
+  "a atualização é anual",
+  "a cada 12 meses"
+ ],
+ "recordedAt": "2026-12-03T12:16:17.232Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"no\"}"
+ ]
+}

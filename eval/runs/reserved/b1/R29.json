@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "R29",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "What FX spread do you guys charge when converting my reais into dollars?",
+ "date": "2026-11-18",
+ "recordedAt": "2026-12-03T12:05:18.649Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "taxas-v1",
+    "item": "2.1"
+   }
+  ],
+  "text": "The available documents do not specify any FX spread for converting reais to dollars; the fee table explicitly states that spread is not defined."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"The available documents do not specify any FX spread for converting reais to dollars; the fee table explicitly states that spread is not defined.\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":true}"
+ ]
+}

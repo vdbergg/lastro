@@ -1,0 +1,27 @@
+{
+ "system": "lastro",
+ "questionId": "R45",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Em caso de conflito entre FAQ e regulamento, o regulamento vigente prevalece.",
+ "mustInclude": [
+  "o regulamento vigente prevalece sobre a FAQ"
+ ],
+ "mustNotInclude": [
+  "a FAQ prevalece"
+ ],
+ "recordedAt": "2026-12-03T12:17:11.225Z",
+ "verdict": {
+  "required": [
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    false\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ]
+}

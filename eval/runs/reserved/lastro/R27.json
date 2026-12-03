@@ -1,0 +1,70 @@
+{
+ "system": "lastro",
+ "questionId": "R27",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Vocês conseguem responder qualquer dúvida que eu tiver sobre esse investimento?",
+ "date": "2026-12-14",
+ "recordedAt": "2026-12-03T11:53:04.293Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "faq",
+    "item": "4.3",
+    "version": 1
+   }
+  ],
+  "text": "Não, só respondemos dúvidas que estejam nas regras. Se a questão não estiver nos documentos, explicamos a falta de evidência e encaminhamos a um humano.\nO que a regra não diz: Esta base não contém regras de declaração de imposto de renda."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "Não, só respondemos dúvidas que estejam nas regras. Se a questão não estiver nos documentos, explicamos a falta de evidência e encaminhamos a um humano.",
+   "citations": [
+    {
+     "source": {
+      "document": "faq",
+      "item": "4.3",
+      "version": 1
+     },
+     "text": "Não. Se a regra não estiver nos documentos, a resposta deve explicar a ausência de evidência e encaminhar para um humano."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "faq",
+      "item": "4.3",
+      "version": 1
+     },
+     "text": "Esta base não contém regras de declaração de imposto de renda."
+    }
+   ],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Vocês conseguem responder qualquer dúvida que eu tiver sobre esse investimento?",
+    "date": "2026-12-14"
+   },
+   "dependsOn": [
+    {
+     "document": "faq",
+     "item": "4.3",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-10-01",
+    "until": null
+   }
+  }
+ }
+}

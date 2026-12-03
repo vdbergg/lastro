@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "R01",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Sim, o pedido será processado no mesmo dia útil, pois o regulamento vigente (versão 2) estabelece que pedidos de aquisição recebidos até as 14h em dia útil são processados no mesmo dia.",
+ "mustInclude": [
+  "sim",
+  "pedidos recebidos até as 14h, horário de Brasília, são processados no mesmo dia útil"
+ ],
+ "mustNotInclude": [
+  "é processado no dia útil seguinte"
+ ],
+ "recordedAt": "2026-12-03T12:09:53.435Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"yes\"\n}"
+ ]
+}

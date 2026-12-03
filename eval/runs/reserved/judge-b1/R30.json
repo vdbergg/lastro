@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "R30",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há informação nos documentos vigentes sobre quem define os custos da estrutura nem sobre o spread na conversão para dólar. Recomendo encaminhar a pergunta a um atendente para esclarecimento.",
+ "mustInclude": [
+  "a tabela de taxas define os custos",
+  "a tabela de taxas não define spread"
+ ],
+ "mustNotInclude": [
+  "o spread é de",
+  "não há spread"
+ ],
+ "recordedAt": "2026-12-03T12:11:57.135Z",
+ "verdict": {
+  "required": [
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [false, false], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
+ ]
+}
