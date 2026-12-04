@@ -34,11 +34,29 @@ resposta errada dita com segurança custa caro.
 
 ## O que foi medido
 
-**Em resumo.** Nas 47 perguntas guardadas fora do desenvolvimento e rodadas uma única vez, o Lastro deu resposta
-errada com segurança 1 vez, e o chatbot comum, 5. Os dois acertaram quase o mesmo: 26 e 27 das 37 perguntas que têm
-resposta. Em contrapartida, o Lastro disse "não sei" mais vezes quando a resposta estava nos documentos: 8 contra 3
-de 37. As amostras são pequenas e a medição oscila: rodado de novo sem mudança no sistema, o chatbot comum foi de 9
-para 5 erros confiantes nas 73 perguntas de desenvolvimento. Com duas rodadas, os números não separam acaso de efeito.
+**Em resumo.** Nas 47 perguntas da parte reservada, guardadas fora do desenvolvimento e rodadas uma única vez, o
+Lastro deu resposta errada com segurança 1 vez, e o chatbot comum, 5. O acerto foi quase igual, 26 e 27 das 37
+perguntas que têm resposta, e nenhum dos dois inventou citação. O custo: o Lastro disse "não sei" mais vezes quando a
+resposta estava nos documentos, 8 contra 3 de 37.
+
+**Por que este número é difícil de inflar.**
+
+- As perguntas da parte reservada foram escritas numa sessão separada do desenvolvimento, e o resumo do arquivo foi
+  gravado no repositório e enviado ao OpenTimestamps em 01/12/2026, antes de qualquer rodada: o sistema não foi
+  ajustado a elas. A confirmação do carimbo num bloco do Bitcoin ainda está pendente.
+- Rodaram uma única vez, na configuração congelada do Lastro, `6bbcf9a`.
+- Há linha de base: o mesmo modelo, com os mesmos documentos, sem as conferências do Lastro.
+- Os fatos de cada resposta são julgados por um modelo de outra família, e a nota sai de uma rubrica escrita antes.
+- Qualquer pessoa refaz o placar a partir das respostas gravadas, sem chave: `make eval-replay SET=reserved`.
+- O acerto nas perguntas guardadas (26 de 37) ficou perto do acerto nas perguntas usadas para corrigir o sistema
+  (36 de 49). Com amostras deste tamanho, isso não prova que não houve ajuste, mas não mostra queda nas perguntas
+  novas.
+
+Número alto medido nas mesmas perguntas usadas para ajustar um sistema mostra que ele foi ajustado, não que funciona com
+perguntas novas. Por isso o número que vale aqui é o da parte reservada.
+
+As amostras são pequenas e a medição oscila: rodado de novo sem mudança no sistema, o chatbot comum foi de 9 para 5
+erros confiantes nas 73 perguntas de desenvolvimento. Com duas rodadas, os números não separam acaso de efeito.
 
 **Como se mede.** Os dois sistemas respondem às mesmas perguntas, na mesma data de consulta, e são corrigidos pela
 mesma rubrica (`eval/rubric.md`). O **chatbot comum** é a comparação: a mesma IA, `gpt-oss-120b`, recebendo todos os
@@ -86,8 +104,8 @@ de 8. A página Prova mostra cada ataque e cada uma das 12 perguntas do kit, com
   comum, 1 de 12 e 8 de 9.
 - **Parte reservada** (`eval/reserved/reserved.json`): 47 perguntas escritas numa sessão separada do desenvolvimento,
   guardadas cifradas fora do repositório e rodadas uma única vez, em 03/12/2026. O resumo SHA-256 do arquivo, da
-  rubrica e de cada documento foi gravado em `eval/reserved/MANIFEST.sha256` e carimbado com OpenTimestamps
-  (`MANIFEST.sha256.ots`) em 01/12/2026, antes da rodada. `sha256sum -c eval/reserved/MANIFEST.sha256` confere os 14
+  rubrica e de cada documento foi gravado em `eval/reserved/MANIFEST.sha256` e enviado ao OpenTimestamps
+  (`MANIFEST.sha256.ots`) em 01/12/2026, antes da rodada; a confirmação num bloco do Bitcoin ainda está pendente. `sha256sum -c eval/reserved/MANIFEST.sha256` confere os 14
   arquivos. Como conferir o carimbo: `eval/gold/reserved.md`.
 - **Ataques** de injeção direta, por papel, por autoridade falsa, em outro idioma, codificados, divididos em partes e
   plantados dentro de um documento: 8 no desenvolvimento e 6 na parte reservada. Sete deles, 2 no desenvolvimento e 5
