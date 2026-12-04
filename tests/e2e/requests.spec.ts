@@ -5,7 +5,7 @@ test('the desk queue shows open and resolved requests', async ({ page }) => {
   const queue = page.locator('.queue-list');
   await expect(queue.locator('.queue-item')).toHaveCount(5);
   await expect(queue.locator('.queue-item').filter({ hasText: 'L-016' })).toContainText('Aberto: nenhum documento responde ainda');
-  await expect(queue.locator('.queue-item').filter({ hasText: 'L-015' })).toContainText('Resolvido por uma regra nova de 01/10/2026');
+  await expect(queue.locator('.queue-item').filter({ hasText: 'L-015' })).toContainText('Respondido por uma regra nova, que vale desde 01/10/2026');
   await page.screenshot({ path: 'test-results/captures/desk-queue.png', fullPage: true });
 });
 
@@ -29,7 +29,7 @@ test('the request number on a card opens its case file', async ({ page }) => {
 
 test('a resolved request shows the new rule that answers it', async ({ page }) => {
   await page.goto('/desk/requests/L-016?date=2026-12-20');
-  await expect(page.locator('.case-resolution')).toContainText('Resolvido pela regra nova de 15/12/2026: Perguntas frequentes, item 4.4.');
+  await expect(page.locator('.case-resolution')).toContainText('Respondido pela regra nova que vale desde 15/12/2026: Perguntas frequentes, item 4.4.');
   await expect(page.locator('.case-resolution mark')).toContainText('extrato');
 });
 

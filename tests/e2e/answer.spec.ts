@@ -6,9 +6,9 @@ test('the example question is already answered on first load, with a checked pas
   await expect(card.getByRole('heading', { level: 2 })).toHaveText('Não.');
   await expect(card).toContainText('a partir de 30 dias corridos depois da compra');
   await expect(card).toContainText('O prazo de liquidação não está definido nesta base.');
-  await expect(card).toContainText('Trecho conferido com o documento');
+  await expect(card).toContainText('Trecho idêntico ao do documento');
   await expect(card.locator('.fictional-tag')).toHaveText('FICTÍCIO');
-  await expect(card).toContainText('Exemplo preparado de antemão');
+  await expect(card).toContainText('Resposta guardada de exemplo');
   await page.screenshot({ path: 'test-results/captures/answer-card.png', fullPage: true });
 });
 
@@ -54,7 +54,7 @@ test('the no-answer card is a distinct state, with the request number and the cl
   await expect(card).toContainText('pedido nº L-014');
   await expect(card.getByRole('blockquote')).toHaveText('Esta base não contém regras de declaração de imposto de renda.');
   await expect(card.locator('.fictional-tag')).toHaveText('FICTÍCIO');
-  await expect(card).not.toContainText('Trecho conferido');
+  await expect(card).not.toContainText('Trecho idêntico');
   await page.screenshot({ path: 'test-results/captures/no-answer-card.png', fullPage: true });
 });
 

@@ -113,3 +113,22 @@ test('05 answers already given, and the next rule', async ({ browser }) => {
     await glide(result);
   });
 });
+
+test('06 the proof: measured against a plain chatbot on held-out questions', async ({ browser }) => {
+  await scene(browser, '06-proof', 24, async (page, hold) => {
+    const start = Date.now();
+    const at = (ms: number) => hold(Math.max(0, ms - (Date.now() - start)));
+    await page.goto('/proof');
+    const reserved = page.locator('.scoreboard-set[data-set="reserved"]');
+    const row = (metric: string) => reserved.locator('tr', { hasText: metric });
+    const mark = (target: Locator) => target.evaluate((element) => element.setAttribute('style', 'background: #fff3b0; transition: background 0.4s'));
+    await expect(row('Erro confiante, sobre todas as perguntas')).toContainText('1 de 47');
+    await glide(reserved);
+    await at(5500);
+    await mark(row('Erro confiante, sobre todas as perguntas'));
+    await at(12900);
+    await mark(row('Disse que não sabe, mas a resposta estava nos documentos'));
+    await at(18900);
+    await glide(page.locator('.evidence-list'), 'center');
+  });
+});

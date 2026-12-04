@@ -47,7 +47,7 @@ test.describe('past the hourly limit', () => {
     await page.goto('/?date=2026-10-28');
     await ask(page, 'Posso transferir minhas cotas para outra pessoa?');
     await expect(page.getByRole('status')).toHaveText(
-      /^Sua pergunta não foi enviada\. .* por hora\. Você pode escrever de novo a partir de \d{2}\/\d{2}, \d{2}:00, horário de Brasília\. Enquanto isso, as perguntas de exemplo continuam respondendo\.$/,
+      /^Sua pergunta não foi enviada, e isto não é um erro do site\. .* por hora\. Você pode escrever de novo a partir de \d{2}\/\d{2}, \d{2}:00, horário de Brasília\. Enquanto isso, as perguntas de exemplo continuam respondendo\.$/,
     );
     await expect(page.getByRole('textbox').first()).toHaveValue('Posso transferir minhas cotas para outra pessoa?');
     await page.screenshot({ path: 'test-results/captures/free-questions-held.png', fullPage: true });
@@ -55,7 +55,7 @@ test.describe('past the hourly limit', () => {
     await page.goto('/?date=2026-10-28&lang=en');
     await page.getByRole('textbox').first().fill('Can I transfer my units to someone else?');
     await page.getByRole('button', { name: 'Ask' }).click();
-    await expect(page.getByRole('status')).toContainText('Your question was not sent. To share the demo among visitors');
+    await expect(page.getByRole('status')).toContainText('Your question was not sent, and this is not a site error. To share the demo among visitors');
     await page.screenshot({ path: 'test-results/captures/free-questions-held-en.png', fullPage: true });
 
     await page.getByRole('link', { name: 'Can I request a redemption 20 days after investing?' }).click();

@@ -12,7 +12,7 @@ test('a September answer needs review in October and the fee answer still holds'
   await expect(september).toContainText('a resposta ficaria: 30 dias corridos depois da compra.');
   await expect(september.locator('.review-unchanged')).toContainText('A resposta de 15/09/2026 continua registrada como foi dada.');
   await expect(fee.locator('.review-status')).toHaveText('Continua valendo: Tabela de taxas, item 2.1 não mudou.');
-  await expect(page.locator('.review-intro')).toContainText('Impacto previsto');
+  await expect(page.locator('.review-intro')).toContainText('Cada resposta já dada é comparada');
   await expect(page.locator('main')).not.toContainText(/suspens/i);
   await page.screenshot({ path: 'test-results/captures/desk-review.png', fullPage: true });
 });
@@ -40,7 +40,7 @@ test('the next rule lists its predicted impact with the three controls', async (
   await page.getByRole('link', { name: 'Regulamento, versão 3, vale a partir de 01/01/2027' }).click();
   await expect(page).toHaveURL(/proposal=regulamento-v3/);
   const result = page.locator('.rehearsal-result');
-  await expect(result.locator('.rehearsal-summary')).toContainText('Impacto previsto de Regulamento, versão 3');
+  await expect(result.locator('.rehearsal-summary')).toContainText('Com a regra nova (Regulamento, versão 3');
   await expect(result.locator('.rule-before del')).toContainText('30 dias corridos');
   await expect(result.locator('.rule-after mark')).toContainText('15 dias corridos');
   const controls = result.locator('.control-list li');

@@ -148,7 +148,7 @@ Um roteiro de dois minutos:
 5. `/desk?date=2026-11-30&proposal=regulamento-v3`: o que muda quando a próxima regra entrar.
 6. `/proof`: o placar, o que já foi medido e o que não foi.
 
-As perguntas de exemplo têm respostas preparadas de antemão, marcadas assim na tela. As perguntas livres usam um
+As perguntas de exemplo têm respostas guardadas, marcadas assim na tela. As perguntas livres usam um
 serviço gratuito, com limite por hora e por dia. Quando o limite acaba, a tela diz a partir de que horas se pode
 perguntar de novo, e as perguntas de exemplo continuam funcionando.
 
@@ -206,7 +206,7 @@ escreve o resumo.
 | Testes de navegador, incluindo tela de 360 px, texto só no idioma escolhido e estados de falha das perguntas livres | `make e2e` | Passam a cada mudança, no CI |
 | Validação da base e das cópias de teste | `make validate-corpus` | Sem problemas, a cada mudança, no CI |
 | Avaliação do Lastro e do chatbot comum nas perguntas de referência | `make eval` grava as respostas; `make eval-replay` refaz o placar | [O que foi medido](#o-que-foi-medido) |
-| Ensaio de regra nova com respostas de controle plantadas | `make eval-rehearsal` | Apontadas corretamente: 3 de 3. Apontadas sem motivo: 0 de 2. Os controles foram escritos pelo mesmo autor que escreveu os documentos: isto confere o mecanismo, não casos novos |
+| Ensaio de regra nova com respostas de controle plantadas | `make eval-rehearsal` | Apontadas corretamente: 3 de 3. Apontadas sem precisar: 0 de 2. Os controles foram escritos pelo mesmo autor que escreveu os documentos: isto confere o mecanismo, não casos novos |
 | Varredura de segredos no histórico | gitleaks, no CI | Sem achados |
 | Perguntas escritas por pessoas de fora e teste com pessoas | | Não houve nesta entrega |
 
@@ -238,7 +238,7 @@ escreve o resumo.
 - A base é pequena: quatro documentos, oito versões. Com um regulamento real, entraria uma busca antes da escolha das
   frases.
 - O ensaio aponta respostas pelo item citado. Ele pode apontar uma resposta cuja frase citada não mudou. Por isso o
-  resultado é chamado de impacto previsto, e quem decide a revisão é uma pessoa.
+  resultado é uma previsão, e quem decide a revisão é uma pessoa.
 - O registro por sessão não está ligado à tela.
 - As perguntas livres dependem de uma cota gratuita, com limite por hora e por dia.
 - Nível difícil com cobertura parcial, como descrito acima.
@@ -257,18 +257,12 @@ avaliação.
 | `wrangler` | MIT ou Apache-2.0 | Desenvolvimento e publicação |
 | `typescript`, `@playwright/test` | Apache-2.0 | Desenvolvimento e testes |
 | `vitest`, `eslint`, `typescript-eslint`, `@eslint/js`, `tsx`, `@astrojs/check`, `@types/node` | MIT | Desenvolvimento e testes |
-| `lightningcss`, trazido pelo `vite` | MPL-2.0 | Só no build, para processar CSS; o código dele não vai no pacote publicado |
-| `@img/sharp-libvips-*`, e os pacotes `@img/sharp-win32-*` e `@img/sharp-wasm32` que embutem a mesma biblioteca, trazidos pelo `sharp` em `astro` e `miniflare` | LGPL-3.0-or-later | Só em desenvolvimento e build; não é importado pelo pacote publicado |
 
-Os dois últimos são de licença com reciprocidade fraca e não fazem parte do que roda na demo. A consulta à organização
-do desafio sobre esses dois componentes está pendente.
-
-O `package-lock.json` lista 582 pacotes. Fora os das duas linhas acima, as licenças são MIT, Apache-2.0, ISC, BSD,
-BlueOak-1.0.0, CC0-1.0 e 0BSD. As fontes são as do sistema; nenhum arquivo de fonte, imagem ou som é distribuído. O kit em `eval/kit/`
+As dependências diretas do projeto, listadas na tabela, têm licença permissiva. As fontes são as do sistema; nenhum arquivo de fonte, imagem ou som é distribuído. O kit em `eval/kit/`
 é material da organização do desafio.
 
-**Vídeo.** A narração foi gerada com o Piper 1.8.0 (GPL-3.0-or-later), rodando na máquina do participante, com a voz
-`pt_BR-faber-medium`, CC0 segundo o cartão do modelo. O Piper é ferramenta de produção do vídeo: não está no repositório nem na aplicação. As imagens
+**Vídeo.** A narração é uma voz sintética gerada na máquina do participante, com a voz `pt_BR-faber-medium`, CC0
+segundo o cartão do modelo; a ferramenta de voz não está no repositório nem na aplicação. As imagens
 do vídeo são telas da própria demo e uma animação de abertura feita para ele.
 
 ## Uso de IA

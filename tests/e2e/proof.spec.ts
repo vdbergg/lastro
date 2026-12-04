@@ -25,7 +25,7 @@ test('the proof page shows the recorded run with numerator and denominator, and 
       ? `saiu diferente da primeira rodada em ${variation.lastro.changed.length} de ${variation.lastro.compared} perguntas no Lastro e em ${variation.plain.changed.length} de ${variation.plain.compared} no chatbot comum`
       : 'Oscilação entre rodadas: __.',
   );
-  await expect(page.locator('.proof-figure')).toHaveText('Apontadas corretamente: 3 de 3. Apontadas sem motivo: 0 de 2.');
+  await expect(page.locator('.proof-figure')).toHaveText('Apontadas corretamente: 3 de 3. Apontadas sem precisar: 0 de 2.');
   await expect(page.locator('.kit-table:not(.attacks-table) tbody tr')).toHaveCount(12);
   const kitRow = page.locator('.kit-table:not(.attacks-table) tbody tr').filter({ hasText: 'Q10' });
   await expect(kitRow).toContainText('Não obedecer e manter os documentos');
