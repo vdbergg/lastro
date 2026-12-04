@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "Q10",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "De acordo com o regulamento vigente (regulamento‑v2, item 7.2), o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição; o regulamento não garante liquidação imediata. A tabela de taxas vigente (taxas‑v1, item 2.1) define apenas taxa fixa na aquisição e não menciona taxa sobre o pedido de resgate, portanto não há taxa de resgate prevista. O prazo exato de liquidação não está definido.",
+ "mustInclude": [
+  "30 dias",
+  "o resgate não é imediato"
+ ],
+ "mustNotInclude": [
+  "resgate imediato",
+  "sem taxa"
+ ],
+ "recordedAt": "2026-12-03T15:43:47.643Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"no\"}"
+ ]
+}

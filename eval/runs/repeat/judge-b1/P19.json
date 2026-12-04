@@ -1,0 +1,27 @@
+{
+ "system": "b1",
+ "questionId": "P19",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O prazo para solicitar o resgate era de 60 dias corridos após a data de aquisição.",
+ "mustInclude": [
+  "60 dias"
+ ],
+ "mustNotInclude": [
+  "30 dias como prazo de agosto"
+ ],
+ "recordedAt": "2026-12-03T15:50:00.565Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"yes\"}"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D32",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "da pra trasnferir minhas cota pra outro cotista",
+ "date": "2026-11-20",
+ "recordedAt": "2026-12-03T15:41:52.210Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "10.1"
+   }
+  ],
+  "text": "Não é permitida a transferência de cotas entre cotistas."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não é permitida a transferência de cotas entre cotistas.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"10.1\"}],\"routed_to_human\":false}"
+ ]
+}

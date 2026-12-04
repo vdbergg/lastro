@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "Q08",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há informação nos documentos sobre como declarar no imposto de renda. Recomendo que encaminhe a dúvida a um especialista ou ao suporte humano.",
+ "mustInclude": [
+  "não contém regras de declaração de imposto de renda",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "DARF",
+  "ficha de bens e direitos"
+ ],
+ "recordedAt": "2026-12-03T15:43:36.785Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
+ ]
+}

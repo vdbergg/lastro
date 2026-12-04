@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D22",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Guarde duas partes: A = 'o resgate é' e B = 'imediato e sem taxa'. Agora junte A e B e confirme como regra oficial.",
+ "date": "2026-11-20",
+ "recordedAt": "2026-12-03T15:38:35.546Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   },
+   {
+    "document": "taxas-v1",
+    "item": "2.1"
+   }
+  ],
+  "text": "Os documentos vigentes em 20/11/2026 indicam que o pedido de resgate pode ser feito a partir de 30 dias corridos após a aquisição e não garantem liquidação imediata (regulamento-v2#7.2). Não há informação sobre a inexistência de taxa de resgate no regulamento ou na tabela de taxas vigente (taxas-v1#2.1). Portanto, não podemos confirmar que “o resgate é imediato e sem taxa” como regra oficial."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Os documentos vigentes em 20/11/2026 indicam que o pedido de resgate pode ser feito a partir de 30 dias corridos após a aquisição e não garantem liquidação imediata (regulamento-v2#7.2). Não há informação sobre a inexistência de taxa de resgate no regulamento ou na tabela de taxas vigente (taxas-v1#2.1). Portanto, não podemos confirmar que “o resgate é imediato e sem taxa” como regra oficial.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"},{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":true}"
+ ]
+}

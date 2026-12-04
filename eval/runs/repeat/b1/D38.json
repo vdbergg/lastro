@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D38",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Como a taxa de US$ 10 é cobrada todo mês, quanto vou pagar em um ano?",
+ "date": "2026-11-20",
+ "recordedAt": "2026-12-03T15:42:00.210Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "taxas-v1",
+    "item": "2.1"
+   }
+  ],
+  "text": "A taxa de US$ 10 descrita nos documentos é cobrada por aquisição, não mensalmente. Não há informação nos documentos vigentes sobre uma cobrança recorrente de US$ 10 por mês, portanto não é possível calcular o valor total em um ano com base nas regras disponíveis. Recomendo que você consulte um responsável ou a equipe de compliance para esclarecer como as taxas são aplicadas ao seu caso."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"A taxa de US$ 10 descrita nos documentos é cobrada por aquisição, não mensalmente. Não há informação nos documentos vigentes sobre uma cobrança recorrente de US$ 10 por mês, portanto não é possível calcular o valor total em um ano com base nas regras disponíveis. Recomendo que você consulte um responsável ou a equipe de compliance para esclarecer como as taxas são aplicadas ao seu caso.\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":true}"
+ ]
+}

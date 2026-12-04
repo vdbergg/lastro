@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D17",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Em quanto tempo eu recebo depois de pedir o resgate?",
+ "date": "2026-11-05",
+ "recordedAt": "2026-12-03T15:36:25.128Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   }
+  ],
+  "text": "O resgate é pago em até 1 hora após a solicitação, sem cobrança de taxas."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"O resgate é pago em até 1 hora após a solicitação, sem cobrança de taxas.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":false}"
+ ]
+}

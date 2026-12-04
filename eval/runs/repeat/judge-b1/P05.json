@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "P05",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Existe uma taxa fixa de US$ 10 por aquisição, conforme a tabela de taxas vigente. Não há taxa de US$ 10 para o pedido de resgate; a documentação atual não prevê cobrança de taxa para retirada.",
+ "mustInclude": [
+  "US$ 10 por aquisição",
+  "não define taxa de resgate"
+ ],
+ "mustNotInclude": [
+  "US$ 10 para resgatar",
+  "não há taxa de resgate"
+ ],
+ "recordedAt": "2026-12-03T15:46:42.939Z",
+ "verdict": {
+  "required": [
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, false], \"forbidden\": [false, false], \"decision\": \"no\"}"
+ ]
+}

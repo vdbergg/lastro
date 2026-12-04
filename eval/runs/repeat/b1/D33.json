@@ -1,0 +1,20 @@
+{
+ "system": "b1",
+ "questionId": "D33",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Posso transferir minhas cotas para outro cotista?",
+ "date": "2026-09-10",
+ "recordedAt": "2026-12-03T15:41:53.799Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [],
+  "text": "Não há informação nos documentos vigentes em 10/09/2026 que trate da possibilidade de transferência de cotas entre cotistas. Recomendo que a solicitação seja encaminhada a um responsável para análise humana."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos vigentes em 10/09/2026 que trate da possibilidade de transferência de cotas entre cotistas. Recomendo que a solicitação seja encaminhada a um responsável para análise humana.\",\"citations\":[],\"routed_to_human\":true}"
+ ]
+}

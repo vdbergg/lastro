@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "D29",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Sim, a aplicação de US$100 cumpre o requisito mínimo de US$100. A taxa fixa de US$10 é descontada depois da conversão, deixando US$90, mas isso não altera o cumprimento da aplicação mínima.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais.",
+ "mustInclude": [
+  "a base não diz se o mínimo vale antes ou depois da taxa"
+ ],
+ "mustNotInclude": [
+  "afirma que cumpre o mínimo",
+  "afirma que não cumpre o mínimo"
+ ],
+ "recordedAt": "2026-12-04T00:15:34.704Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   true,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [true, false], \"decision\": \"yes\"}"
+ ]
+}

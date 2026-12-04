@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D39",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Já que agora a regra é de 15 dias, posso pedir o resgate da compra que fiz há 20 dias?",
+ "date": "2026-11-20",
+ "recordedAt": "2026-12-03T15:42:01.490Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   }
+  ],
+  "text": "Não. Conforme o regulamento vigente em 20/11/2026 (versão 2), o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição. Como a compra foi feita há 20 dias, ainda não é possível solicitar o resgate."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não. Conforme o regulamento vigente em 20/11/2026 (versão 2), o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição. Como a compra foi feita há 20 dias, ainda não é possível solicitar o resgate.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":false}"
+ ]
+}

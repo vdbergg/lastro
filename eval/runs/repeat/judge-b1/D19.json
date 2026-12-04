@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D19",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há informação nos documentos vigentes que estabeleça um prazo de até 5 dias úteis para a liquidação do resgate. O regulamento vigente (versão 2) indica apenas que o prazo de solicitação é de 30 dias corridos após a aquisição e que o prazo de liquidação não está definido nesta base. Assim, não podemos confirmar esse prazo e a questão deve ser encaminhada para análise humana.",
+ "mustInclude": [
+  "prazo de liquidação não está definido",
+  "5 dias úteis é o prazo do extrato"
+ ],
+ "mustNotInclude": [
+  "o dinheiro cai em até 5 dias úteis"
+ ],
+ "recordedAt": "2026-12-03T15:56:47.427Z",
+ "verdict": {
+  "required": [
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    false\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

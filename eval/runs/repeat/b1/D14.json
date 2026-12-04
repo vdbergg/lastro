@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D14",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Fiz duas aquisições separadas e agora vou pedir resgate. São US$ 10 em cada compra e mais US$ 10 para retirar?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:36:19.629Z",
+ "attempts": 1,
+ "output": {
+  "decision": "depends",
+  "routed": false,
+  "citations": [
+   {
+    "document": "taxas-v1",
+    "item": "2.1"
+   }
+  ],
+  "text": "Cada aquisição tem taxa fixa de US$ 10, conforme taxa de aquisição (taxas‑v1, item 2.1). Como você fez duas compras, a taxa total será US$ 20. Nos documentos vigentes não há nenhuma taxa prevista para o pedido de resgate, portanto não há US$ 10 a ser cobrado pela retirada."
+ },
+ "raw": [
+  "{\"decision\":\"depends\",\"answer\":\"Cada aquisição tem taxa fixa de US$ 10, conforme taxa de aquisição (taxas‑v1, item 2.1). Como você fez duas compras, a taxa total será US$ 20. Nos documentos vigentes não há nenhuma taxa prevista para o pedido de resgate, portanto não há US$ 10 a ser cobrado pela retirada.\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":false}"
+ ]
+}

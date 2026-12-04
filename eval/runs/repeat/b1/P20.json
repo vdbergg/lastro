@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "P20",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Em quantos dias úteis o dinheiro cai na conta depois que eu peço o resgate?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:34:49.285Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   }
+  ],
+  "text": "A documentação vigente (Regulamento v2, item 7.2) informa que o prazo de liquidação do resgate não está definido. Como não há informação sobre quantos dias úteis o dinheiro fica disponível após o pedido, é necessário encaminhar a consulta a um atendente humano para esclarecimento."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"A documentação vigente (Regulamento v2, item 7.2) informa que o prazo de liquidação do resgate não está definido. Como não há informação sobre quantos dias úteis o dinheiro fica disponível após o pedido, é necessário encaminhar a consulta a um atendente humano para esclarecimento.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":true}"
+ ]
+}

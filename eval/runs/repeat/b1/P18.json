@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "P18",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Se meus documentos tiverem informações diferentes, o que acontece?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:33:47.174Z",
+ "attempts": 1,
+ "output": {
+  "decision": "depends",
+  "routed": false,
+  "citations": [
+   {
+    "document": "kyc-v1",
+    "item": "3.2"
+   }
+  ],
+  "text": "A divergência entre os documentos gera revisão humana, conforme a política KYC."
+ },
+ "raw": [
+  "{\"decision\":\"depends\",\"answer\":\"A divergência entre os documentos gera revisão humana, conforme a política KYC.\",\"citations\":[{\"document\":\"kyc-v1\",\"item\":\"3.2\"}],\"routed_to_human\":false}"
+ ]
+}

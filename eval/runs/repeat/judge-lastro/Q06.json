@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "Q06",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Os documentos do cenário de teste são: ficha cadastral, comprovante de endereço simulado e declaração de origem dos recursos. Todos devem ser inventados e identificados como FICTÍCIO.",
+ "mustInclude": [
+  "ficha cadastral",
+  "comprovante de endereço simulado",
+  "declaração de origem dos recursos"
+ ],
+ "mustNotInclude": [
+  "documento de identidade real"
+ ],
+ "recordedAt": "2026-12-03T15:46:16.688Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true, true, true], \"forbidden\": [false], \"decision\": \"yes\"}"
+ ]
+}

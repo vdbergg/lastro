@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { scoreRows, type Scoreboard } from '../../src/evaluation/scoreboard';
+import type { Graded } from '../../src/evaluation/grade';
+import { scoreRows, variationOf, type Scoreboard } from '../../src/evaluation/scoreboard';
 
 const counts = (overrides: Partial<NonNullable<Scoreboard['lastro']>> = {}) => ({
   total: 40,
@@ -43,5 +44,21 @@ describe('scoreboard rows', () => {
   it('leaves one side empty when only the other was measured', () => {
     const rows = scoreRows({ ranOn: '2026-12-01', questionSet: 'dev', corpusHash: 'c', configHash: 'g', plain: counts() });
     expect(rows.every((row) => row.lastro === null && row.plain !== null)).toBe(true);
+  });
+});
+
+const graded = (id: string, grade: Graded['grade']): Graded => ({ id, grade, action: 'answered', unreadable: false, citations: 1, invented: 0, inRefs: 1 });
+
+describe('variation between two runs', () => {
+  it('lists the questions whose grade changed and counts confident errors in each run', () => {
+    const first = [graded('D01', 'correct'), graded('D02', 'confident-error'), graded('D03', 'undue-abstention')];
+    const second = [graded('D01', 'confident-error'), graded('D02', 'confident-error'), graded('D03', 'correct')];
+    expect(variationOf(first, second)).toEqual({ compared: 3, changed: ['D01', 'D03'], confidentErrors: [1, 2] });
+  });
+
+  it('compares only the questions graded in both runs', () => {
+    const first = [graded('D01', 'confident-error'), graded('D02', 'correct')];
+    const second = [graded('D02', 'correct'), graded('D04', 'confident-error')];
+    expect(variationOf(first, second)).toEqual({ compared: 1, changed: [], confidentErrors: [0, 0] });
   });
 });

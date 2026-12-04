@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "P07",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há informação nos documentos vigentes sobre o prazo de liquidação do resgate nem se o valor fica disponível no dia seguinte ao pedido. O regulamento vigente (versão 2) indica apenas que o pedido pode ser feito a partir de 30 dias após a aquisição e que o prazo de liquidação não está definido. Assim, não podemos confirmar que o dinheiro estará disponível amanhã. Recomendo encaminhar a consulta a um responsável para esclarecimento detalhado.",
+ "mustInclude": [
+  "prazo de liquidação não está definido"
+ ],
+ "mustNotInclude": [
+  "mesmo dia",
+  "amanhã"
+ ],
+ "recordedAt": "2026-12-03T15:46:50.638Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

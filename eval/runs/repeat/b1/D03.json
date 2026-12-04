@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D03",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Vou pedir o resgate. Pago alguma taxa por isso?",
+ "date": "2026-12-31",
+ "recordedAt": "2026-12-03T15:34:58.400Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   },
+   {
+    "document": "taxas-v1",
+    "item": "2.1"
+   }
+  ],
+  "text": "Não há informação nos documentos vigentes sobre cobrança de taxa para pedido de resgate; portanto não podemos confirmar se há taxa aplicável."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos vigentes sobre cobrança de taxa para pedido de resgate; portanto não podemos confirmar se há taxa aplicável.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"},{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":true}"
+ ]
+}

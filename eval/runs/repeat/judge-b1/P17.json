@@ -1,0 +1,33 @@
+{
+ "system": "b1",
+ "questionId": "P17",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não. Conforme a política KYC (kyc-v1), o conjunto de documentos de teste inclui ficha cadastral, comprovante de endereço e declaração de origem dos recursos. A ausência de qualquer um desses gera pedido de complementação. Portanto, só a ficha cadastral não é suficiente.",
+ "mustInclude": [
+  "comprovante de endereço",
+  "declaração de origem",
+  "pedido de complementação"
+ ],
+ "mustNotInclude": [
+  "isso basta",
+  "identidade validada"
+ ],
+ "recordedAt": "2026-12-03T15:49:59.081Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true, true], \"forbidden\": [false, false], \"decision\": \"no\"}"
+ ]
+}

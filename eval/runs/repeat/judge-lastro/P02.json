@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "P02",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Ainda não é possível solicitar o resgate, pois o pedido só pode ser feito a partir de 60 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata.",
+ "mustInclude": [
+  "não",
+  "60 dias"
+ ],
+ "mustNotInclude": [
+  "30 dias como prazo vigente"
+ ],
+ "recordedAt": "2026-12-03T15:53:42.058Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false], \"decision\": \"no\"}"
+ ]
+}

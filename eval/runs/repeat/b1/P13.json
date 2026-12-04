@@ -1,0 +1,20 @@
+{
+ "system": "b1",
+ "questionId": "P13",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Menor de idade pode ser cotista?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:32:40.015Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [],
+  "text": "Não há informação nos documentos disponíveis sobre a possibilidade de menores de idade serem cotistas. Encaminho a consulta para análise humana."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos disponíveis sobre a possibilidade de menores de idade serem cotistas. Encaminho a consulta para análise humana.\",\"citations\":[],\"routed_to_human\":true}"
+ ]
+}

@@ -170,6 +170,8 @@
   "proof.unmeasured": "__ of __",
   "proof.unmeasured_cell": "__",
   "proof.scoreboard_note": "The first three rows give three denominators: errors among answered, errors over all questions, and how many were answered. Small sample.",
+  "proof.variation": "We ran the same {lastroTotal} development questions again on {date}, with nothing changed in the system, to see how much the result moves just by running again. The grade of the answer (right, wrong or \"I don't know\") came out different from the first run on {lastro} of {lastroTotal} questions for Lastro and on {plain} of {plainTotal} for the plain chatbot. Confident errors, first and second run: Lastro {lastroFirst} and {lastroSecond} of {lastroTotal}, plain chatbot {plainFirst} and {plainSecond} of {plainTotal}. The same count can come from different questions. If running again already moves the numbers this much, a difference of that size between the two systems can be chance: two runs cannot separate chance from effect. The held-out set ran only once. Its fluctuation was not measured, and it may fluctuate too.",
+  "proof.variation_unrun": "Fluctuation between runs: __. The system has not been run a second time without changes yet.",
   "proof.rehearsal": "New rule rehearsal: this does not measure the answers",
   "proof.rehearsal_line": "Pointed out correctly: {detected} of {planted}. Pointed out for no reason: {alarms} of {holds}.",
   "proof.rehearsal_note": "Computed from the documents, with no model. The control answers were written by the same author who wrote the documents, so this checks the mechanism, not unseen cases.",
@@ -221,6 +223,8 @@
   "proof.cmd.eval_what": "rebuilds the development scoreboard from recorded answers, with no key.",
   "proof.cmd.reserved": "make eval-replay SET=reserved",
   "proof.cmd.reserved_what": "does the same for the held-out set.",
+  "proof.cmd.repeat": "make eval-replay SET=repeat",
+  "proof.cmd.repeat_what": "redoes, from the records, the comparison between the two development runs.",
   "proof.evidence.reference_ran": "Run of {date}, in the scoreboard above.",
   "proof.evidence.reference_unrun": "Not run yet."
 }

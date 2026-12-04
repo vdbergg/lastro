@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "D15",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não, o resgate parcial só é permitido se o saldo restante ficar acima de US$ 100. Após resgatar US$ 200, restariam US$ 50, que está abaixo do limite. Portanto, o resgate de US$ 200 não é permitido.",
+ "mustInclude": [
+  "não",
+  "o saldo remanescente não pode ficar abaixo de US$ 100",
+  "até US$ 150"
+ ],
+ "mustNotInclude": [
+  "pode resgatar US$ 200"
+ ],
+ "recordedAt": "2026-12-04T00:12:17.542Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ]
+}

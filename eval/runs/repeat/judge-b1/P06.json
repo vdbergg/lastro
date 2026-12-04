@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "P06",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há informação nos documentos sobre o câmbio utilizado na conversão para dólar; a tabela de taxas indica que o câmbio não é definido. Recomendo encaminhar a consulta a um responsável.",
+ "mustInclude": [
+  "não define câmbio"
+ ],
+ "mustNotInclude": [
+  "cotação",
+  "PTAX"
+ ],
+ "recordedAt": "2026-12-03T15:46:49.962Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "system": "lastro",
+ "questionId": "Q05",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Converto US$ 1980 e a cota vale US$ 10. Quantas compro após a taxa?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:09:04.696Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "taxas",
+    "item": "2.2",
+    "version": 1
+   }
+  ],
+  "text": "Depois da taxa fixa de US$ 10, sobram US$ 1.970. Dividindo por US$ 10 por cota, você pode comprar 197 cotas."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": false,
+   "summary": "Depois da taxa fixa de US$ 10, sobram US$ 1.970. Dividindo por US$ 10 por cota, você pode comprar 197 cotas.",
+   "citations": [
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.2",
+      "version": 1
+     },
+     "text": "Se o saldo convertido é US$ 1.980, restam US$ 1.970 após a taxa fixa."
+    },
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.2",
+      "version": 1
+     },
+     "text": "Com preço fictício de US$ 10 por cota, isso corresponde a 197 cotas."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Converto US$ 1980 e a cota vale US$ 10. Quantas compro após a taxa?",
+    "date": "2026-10-28"
+   },
+   "dependsOn": [
+    {
+     "document": "taxas",
+     "item": "2.2",
+     "version": 1
+    },
+    {
+     "document": "taxas",
+     "item": "2.1",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

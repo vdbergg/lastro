@@ -1,0 +1,78 @@
+{
+ "system": "lastro",
+ "questionId": "Q01",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Posso pedir resgate antes de 30 dias?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:08:14.196Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 2
+   }
+  ],
+  "text": "Não, o pedido de resgate só pode ser feito a partir de 30 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "Não, o pedido de resgate só pode ser feito a partir de 30 dias corridos após a aquisição.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "O pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+    },
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "O prazo de liquidação não está definido nesta base."
+    }
+   ],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Posso pedir resgate antes de 30 dias?",
+    "date": "2026-10-28"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-10-01",
+    "until": "2026-12-31"
+   }
+  }
+ }
+}

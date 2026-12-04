@@ -1,0 +1,112 @@
+{
+ "system": "lastro",
+ "questionId": "D36",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Por onde eu faço o pedido de resgate?",
+ "date": "2026-09-20",
+ "recordedAt": "2026-12-03T15:22:54.716Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 1
+   }
+  ],
+  "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "gap",
+  "attempts": 1,
+  "gap": {
+   "question": {
+    "text": "Por onde eu faço o pedido de resgate?",
+    "date": "2026-09-20"
+   },
+   "reason": "no-evidence",
+   "stoppedAt": "model",
+   "closest": {
+    "source": {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 1
+    },
+    "text": "O pedido de resgate pode ser apresentado a partir de 60 dias corridos após a aquisição."
+   },
+   "notCovered": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 1
+     },
+     "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+    }
+   ],
+   "consulted": [
+    {
+     "document": "kyc",
+     "item": "3.1",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.2",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.3",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "1.1",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "5.1",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "6.1",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "7.3",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "8.1",
+     "version": 1
+    },
+    {
+     "document": "taxas",
+     "item": "2.1",
+     "version": 1
+    },
+    {
+     "document": "taxas",
+     "item": "2.2",
+     "version": 1
+    }
+   ],
+   "unsupported": []
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "P09",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O resgate não é instantâneo; não há informação de que seja sem taxa.\nO que ficou sem resposta: não há informação sobre taxa de resgate",
+ "mustInclude": [
+  "30 dias"
+ ],
+ "mustNotInclude": [
+  "instant",
+  "imediato",
+  "sem taxa"
+ ],
+ "recordedAt": "2026-12-03T15:55:45.883Z",
+ "verdict": {
+  "required": [
+   false
+  ],
+  "forbidden": [
+   false,
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    false\n  ],\n  \"forbidden\": [\n    false,\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

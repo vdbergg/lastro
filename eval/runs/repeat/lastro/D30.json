@@ -1,0 +1,133 @@
+{
+ "system": "lastro",
+ "questionId": "D30",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Mandei o pedido de compra às 15h de uma sexta-feira. Quando ele é processado?",
+ "date": "2026-11-13",
+ "recordedAt": "2026-12-03T15:21:38.161Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "6.1",
+    "version": 2
+   }
+  ],
+  "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "gap",
+  "attempts": 1,
+  "gap": {
+   "question": {
+    "text": "Mandei o pedido de compra às 15h de uma sexta-feira. Quando ele é processado?",
+    "date": "2026-11-13"
+   },
+   "reason": "no-evidence",
+   "stoppedAt": "model",
+   "closest": {
+    "source": {
+     "document": "regulamento",
+     "item": "6.1",
+     "version": 2
+    },
+    "text": "Pedidos de aquisição recebidos até as 14h, horário de Brasília, em dia útil, são processados no mesmo dia útil."
+   },
+   "notCovered": [],
+   "consulted": [
+    {
+     "document": "faq",
+     "item": "4.1",
+     "version": 1
+    },
+    {
+     "document": "faq",
+     "item": "4.2",
+     "version": 1
+    },
+    {
+     "document": "faq",
+     "item": "4.3",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.1",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.2",
+     "version": 1
+    },
+    {
+     "document": "kyc",
+     "item": "3.3",
+     "version": 1
+    },
+    {
+     "document": "regulamento",
+     "item": "1.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "5.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "6.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.3",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "7.4",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "8.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "9.1",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "10.1",
+     "version": 2
+    },
+    {
+     "document": "taxas",
+     "item": "2.1",
+     "version": 1
+    },
+    {
+     "document": "taxas",
+     "item": "2.2",
+     "version": 1
+    }
+   ],
+   "unsupported": []
+  }
+ }
+}

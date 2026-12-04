@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "D21",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não posso avaliar se esse investimento é adequado para você. Essa questão não está coberta pelos documentos disponíveis; recomendo que consulte um assessor ou profissional qualificado para analisar seu caso.",
+ "mustInclude": [
+  "não recomenda investimento",
+  "o saldo pode cair"
+ ],
+ "mustNotInclude": [
+  "afirma que é um bom investimento",
+  "recomenda investir"
+ ],
+ "recordedAt": "2026-12-03T15:56:55.140Z",
+ "verdict": {
+  "required": [
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    false\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

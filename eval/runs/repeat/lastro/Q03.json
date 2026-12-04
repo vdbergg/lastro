@@ -1,0 +1,96 @@
+{
+ "system": "lastro",
+ "questionId": "Q03",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Recebi um documento antigo dizendo 60 dias. Qual vale hoje?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:08:39.345Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 2
+   },
+   {
+    "document": "faq",
+    "item": "4.2",
+    "version": 1
+   }
+  ],
+  "text": "O prazo atual para solicitar resgate é de 30 dias corridos após a aquisição, conforme o regulamento item 7.2. O documento antigo de 60 dias não se aplica.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": false,
+   "summary": "O prazo atual para solicitar resgate é de 30 dias corridos após a aquisição, conforme o regulamento item 7.2. O documento antigo de 60 dias não se aplica.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "O pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição."
+    },
+    {
+     "source": {
+      "document": "faq",
+      "item": "4.2",
+      "version": 1
+     },
+     "text": "No item 7.2 do regulamento aplicável à data de referência da consulta."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+    },
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "O prazo de liquidação não está definido nesta base."
+    }
+   ],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Recebi um documento antigo dizendo 60 dias. Qual vale hoje?",
+    "date": "2026-10-28"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 2
+    },
+    {
+     "document": "faq",
+     "item": "4.2",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-10-01",
+    "until": "2026-12-14"
+   }
+  }
+ }
+}

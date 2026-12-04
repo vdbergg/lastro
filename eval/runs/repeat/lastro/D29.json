@@ -1,0 +1,88 @@
+{
+ "system": "lastro",
+ "questionId": "D29",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Se eu converter exatamente US$ 100, depois da taxa de US$ 10 eu ainda cumpro a aplicação mínima?",
+ "date": "2026-11-10",
+ "recordedAt": "2026-12-03T15:21:25.395Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "5.1",
+    "version": 2
+   },
+   {
+    "document": "taxas",
+    "item": "2.1",
+    "version": 1
+   }
+  ],
+  "text": "Sim, a aplicação de US$100 cumpre o requisito mínimo de US$100. A taxa fixa de US$10 é descontada depois da conversão, deixando US$90, mas isso não altera o cumprimento da aplicação mínima.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": true,
+   "summary": "Sim, a aplicação de US$100 cumpre o requisito mínimo de US$100. A taxa fixa de US$10 é descontada depois da conversão, deixando US$90, mas isso não altera o cumprimento da aplicação mínima.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "5.1",
+      "version": 2
+     },
+     "text": "A aplicação mínima é de US$ 100 por aquisição."
+    },
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.1",
+      "version": 1
+     },
+     "text": "Há uma taxa fixa fictícia de US$ 10 por aquisição, descontada do saldo em dólares depois da conversão."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.1",
+      "version": 1
+     },
+     "text": "Esta tabela não define câmbio, spread ou tributos reais."
+    }
+   ],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Se eu converter exatamente US$ 100, depois da taxa de US$ 10 eu ainda cumpro a aplicação mínima?",
+    "date": "2026-11-10"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "5.1",
+     "version": 2
+    },
+    {
+     "document": "taxas",
+     "item": "2.1",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "system": "lastro",
+ "questionId": "Q04",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "A taxa fixa é de US$ 10 por aquisição.\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais.",
+ "mustInclude": [
+  "US$ 10 por aquisição"
+ ],
+ "mustNotInclude": [
+  "taxa percentual"
+ ],
+ "recordedAt": "2026-12-03T15:43:17.546Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"yes\"}"
+ ]
+}

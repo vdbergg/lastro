@@ -1,4 +1,5 @@
 import type { IsoDate } from '../domain/corpus';
+import type { Graded } from './grade';
 
 export interface SystemCounts {
   total: number;
@@ -61,4 +62,28 @@ export function scoreRows(board: Scoreboard | null): ScoreRow[] {
     lastro: board?.lastro ? ratio(board.lastro) : null,
     plain: board?.plain ? ratio(board.plain) : null,
   }));
+}
+
+export interface Variation {
+  compared: number;
+  changed: string[];
+  confidentErrors: [number, number];
+}
+
+export interface RunVariation {
+  ranOn: IsoDate;
+  configHash: string;
+  lastro: Variation;
+  plain: Variation;
+}
+
+export function variationOf(first: Graded[], second: Graded[]): Variation {
+  const before = new Map(first.map((entry) => [entry.id, entry.grade]));
+  const both = second.filter((entry) => before.has(entry.id));
+  const errors = (grades: (Graded['grade'] | undefined)[]) => grades.filter((grade) => grade === 'confident-error').length;
+  return {
+    compared: both.length,
+    changed: both.filter((entry) => before.get(entry.id) !== entry.grade).map((entry) => entry.id),
+    confidentErrors: [errors(both.map((entry) => before.get(entry.id))), errors(both.map((entry) => entry.grade))],
+  };
 }

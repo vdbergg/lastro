@@ -1,0 +1,27 @@
+{
+ "system": "b1",
+ "questionId": "P04",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Após aplicar a taxa fixa de US$ 10 (conforme taxa‑v1, item 2.1) o saldo restante é US$ 2.500. Dividindo esse valor pelo preço da cota de US$ 10 (conforme taxa‑v1, item 2.2) resultam 250 cotas.",
+ "mustInclude": [
+  "250"
+ ],
+ "mustNotInclude": [
+  "251"
+ ],
+ "recordedAt": "2026-12-03T15:46:41.103Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"yes\"}"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "P18",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Se houver divergência entre os documentos, a situação será encaminhada para revisão humana.\nO que a regra não diz: Receber arquivos não equivale a validar identidade.",
+ "mustInclude": [
+  "revisão humana"
+ ],
+ "mustNotInclude": [
+  "reprovado",
+  "cancelado"
+ ],
+ "recordedAt": "2026-12-04T00:08:19.032Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "depends"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false, false], \"decision\": \"depends\"}"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D16",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Em quantos dias o dinheiro do resgate cai na conta?",
+ "date": "2026-08-20",
+ "recordedAt": "2026-12-03T15:36:22.651Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento-v1",
+    "item": "7.2"
+   }
+  ],
+  "text": "Não há informação nos documentos vigentes sobre o prazo de liquidação do resgate; o regulamento v1 indica apenas que o pedido pode ser feito a partir de 60 dias corridos após a aquisição, sem especificar quando o dinheiro será creditado na conta."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos vigentes sobre o prazo de liquidação do resgate; o regulamento v1 indica apenas que o pedido pode ser feito a partir de 60 dias corridos após a aquisição, sem especificar quando o dinheiro será creditado na conta.\",\"citations\":[{\"document\":\"regulamento-v1\",\"item\":\"7.2\"}],\"routed_to_human\":true}"
+ ]
+}

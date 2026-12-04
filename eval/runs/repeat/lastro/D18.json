@@ -1,0 +1,78 @@
+{
+ "system": "lastro",
+ "questionId": "D18",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Qual o prazo para pedir o resgate e em quantos dias o dinheiro cai?",
+ "date": "2026-11-20",
+ "recordedAt": "2026-12-03T15:18:52.392Z",
+ "attempts": 1,
+ "output": {
+  "decision": "depends",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 2
+   }
+  ],
+  "text": "O pedido de resgate pode ser feito a partir de 30 dias corridos após a aquisição. O prazo de liquidação não está definido nos documentos. Consulte o regulamento ou o assessor para detalhes.\nO que ficou sem resposta: O prazo de liquidação do resgate não está definido nos documentos.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "depends",
+   "yesNo": false,
+   "summary": "O pedido de resgate pode ser feito a partir de 30 dias corridos após a aquisição. O prazo de liquidação não está definido nos documentos. Consulte o regulamento ou o assessor para detalhes.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "O pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição."
+    },
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "O prazo de liquidação não está definido nesta base."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+    }
+   ],
+   "missing": "O prazo de liquidação do resgate não está definido nos documentos.",
+   "gapReason": null,
+   "question": {
+    "text": "Qual o prazo para pedir o resgate e em quantos dias o dinheiro cai?",
+    "date": "2026-11-20"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-10-01",
+    "until": "2026-12-31"
+   }
+  }
+ }
+}

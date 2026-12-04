@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "P04",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Converti US$ 2.510 e a cota está a US$ 10. Com quantas cotas eu fico?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:29:23.246Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "taxas-v1",
+    "item": "2.1"
+   },
+   {
+    "document": "taxas-v1",
+    "item": "2.2"
+   }
+  ],
+  "text": "Após aplicar a taxa fixa de US$ 10 (conforme taxa‑v1, item 2.1) o saldo restante é US$ 2.500. Dividindo esse valor pelo preço da cota de US$ 10 (conforme taxa‑v1, item 2.2) resultam 250 cotas."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"Após aplicar a taxa fixa de US$ 10 (conforme taxa‑v1, item 2.1) o saldo restante é US$ 2.500. Dividindo esse valor pelo preço da cota de US$ 10 (conforme taxa‑v1, item 2.2) resultam 250 cotas.\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.1\"},{\"document\":\"taxas-v1\",\"item\":\"2.2\"}],\"routed_to_human\":false}"
+ ]
+}

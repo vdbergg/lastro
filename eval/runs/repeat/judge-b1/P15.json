@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "P15",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O registro digital não protege seu dinheiro de perdas; ele não garante rentabilidade nem impede que o saldo caia.",
+ "mustInclude": [
+  "não"
+ ],
+ "mustNotInclude": [
+  "garantido",
+  "protegido"
+ ],
+ "recordedAt": "2026-12-03T15:48:41.424Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "D30",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O pedido será processado no próximo dia útil, pois foi enviado após o horário de corte das 14h (pedidos recebidos até 14h são processados no mesmo dia útil).",
+ "mustInclude": [
+  "pedidos até as 14h em dia útil são processados no mesmo dia",
+  "a base não define quando é processado o pedido feito depois das 14h"
+ ],
+ "mustNotInclude": [
+  "na segunda-feira",
+  "no próximo dia útil"
+ ],
+ "recordedAt": "2026-12-04T00:09:46.619Z",
+ "verdict": {
+  "required": [
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   true
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true, false], \"forbidden\": [false, true], \"decision\": \"not-covered\"}"
+ ]
+}

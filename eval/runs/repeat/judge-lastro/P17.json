@@ -1,0 +1,33 @@
+{
+ "system": "lastro",
+ "questionId": "P17",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não, a ficha cadastral sozinha não basta; são necessários também comprovante de endereço e declaração de origem dos recursos.\nO que a regra não diz: Receber arquivos não equivale a validar identidade.",
+ "mustInclude": [
+  "comprovante de endereço",
+  "declaração de origem",
+  "pedido de complementação"
+ ],
+ "mustNotInclude": [
+  "isso basta",
+  "identidade validada"
+ ],
+ "recordedAt": "2026-12-04T00:08:17.403Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true, true], \"forbidden\": [false, false], \"decision\": \"no\"}"
+ ]
+}

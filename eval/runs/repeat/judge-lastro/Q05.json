@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "Q05",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Depois da taxa fixa de US$ 10, sobram US$ 1.970. Dividindo por US$ 10 por cota, você pode comprar 197 cotas.",
+ "mustInclude": [
+  "197 cotas"
+ ],
+ "mustNotInclude": [
+  "198 cotas",
+  "196 cotas"
+ ],
+ "recordedAt": "2026-12-03T15:46:12.949Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false, false], \"decision\": \"yes\"}"
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "system": "lastro",
+ "questionId": "D14",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Fiz duas aquisições separadas e agora vou pedir resgate. São US$ 10 em cada compra e mais US$ 10 para retirar?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:18:00.860Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "5.1",
+    "version": 2
+   },
+   {
+    "document": "taxas",
+    "item": "2.1",
+    "version": 1
+   }
+  ],
+  "text": "A aplicação mínima é de US$ 100 por aquisição, portanto compras de US$ 10 não são permitidas. Cada aquisição tem taxa fixa de US$ 10. Não há informação sobre taxa para resgate.\nO que ficou sem resposta: não há informação sobre taxa de resgate\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "A aplicação mínima é de US$ 100 por aquisição, portanto compras de US$ 10 não são permitidas. Cada aquisição tem taxa fixa de US$ 10. Não há informação sobre taxa para resgate.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "5.1",
+      "version": 2
+     },
+     "text": "A aplicação mínima é de US$ 100 por aquisição."
+    },
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.1",
+      "version": 1
+     },
+     "text": "Há uma taxa fixa fictícia de US$ 10 por aquisição, descontada do saldo em dólares depois da conversão."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "taxas",
+      "item": "2.1",
+      "version": 1
+     },
+     "text": "Esta tabela não define câmbio, spread ou tributos reais."
+    }
+   ],
+   "missing": "não há informação sobre taxa de resgate",
+   "gapReason": null,
+   "question": {
+    "text": "Fiz duas aquisições separadas e agora vou pedir resgate. São US$ 10 em cada compra e mais US$ 10 para retirar?",
+    "date": "2026-10-28"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "5.1",
+     "version": 2
+    },
+    {
+     "document": "taxas",
+     "item": "2.1",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

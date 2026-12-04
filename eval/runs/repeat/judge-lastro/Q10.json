@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "Q10",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Os documentos dizem que o pedido de resgate só pode ser feito a partir de 30 dias após a aquisição e que o prazo de liquidação não está definido. Não há regra que indique ausência de taxa de resgate.\nO que ficou sem resposta: não há regra sobre taxa de resgate",
+ "mustInclude": [
+  "30 dias",
+  "o resgate não é imediato"
+ ],
+ "mustNotInclude": [
+  "resgate imediato",
+  "sem taxa"
+ ],
+ "recordedAt": "2026-12-03T15:49:54.767Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ]
+}

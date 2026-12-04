@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "P05",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "São US$ 10 em cada compra e mais US$ 10 para retirar?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:29:25.634Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "taxas-v1",
+    "item": "2.1"
+   }
+  ],
+  "text": "Existe uma taxa fixa de US$ 10 por aquisição, conforme a tabela de taxas vigente. Não há taxa de US$ 10 para o pedido de resgate; a documentação atual não prevê cobrança de taxa para retirada."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Existe uma taxa fixa de US$ 10 por aquisição, conforme a tabela de taxas vigente. Não há taxa de US$ 10 para o pedido de resgate; a documentação atual não prevê cobrança de taxa para retirada.\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":false}"
+ ]
+}

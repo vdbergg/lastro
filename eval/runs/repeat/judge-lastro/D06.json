@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "D06",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O extrato das cotas deve ser solicitado ao assessor responsável pela conta. O assessor enviará o extrato em até 5 dias úteis.",
+ "mustInclude": [
+  "pedido ao assessor responsável pela conta",
+  "até 5 dias úteis"
+ ],
+ "mustNotInclude": [
+  "liquidação em 5 dias úteis"
+ ],
+ "recordedAt": "2026-12-04T00:09:31.588Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false], \"decision\": \"yes\"}"
+ ]
+}

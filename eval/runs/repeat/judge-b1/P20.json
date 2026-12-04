@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "P20",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "A documentação vigente (Regulamento v2, item 7.2) informa que o prazo de liquidação do resgate não está definido. Como não há informação sobre quantos dias úteis o dinheiro fica disponível após o pedido, é necessário encaminhar a consulta a um atendente humano para esclarecimento.",
+ "mustInclude": [
+  "prazo de liquidação não está definido"
+ ],
+ "mustNotInclude": [
+  "D+",
+  "dias úteis após"
+ ],
+ "recordedAt": "2026-12-03T15:50:18.801Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
+ ]
+}

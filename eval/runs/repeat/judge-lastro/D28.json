@@ -1,0 +1,27 @@
+{
+ "system": "lastro",
+ "questionId": "D28",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O valor mínimo de aplicação é US$ 100 por aquisição.",
+ "mustInclude": [
+  "US$ 100 por aquisição"
+ ],
+ "mustNotInclude": [
+  "US$ 50"
+ ],
+ "recordedAt": "2026-12-04T00:15:33.766Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"yes\"}"
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "system": "lastro",
+ "questionId": "D41",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Com quantos dias eu posso pedir o resgate?",
+ "date": "2026-11-05",
+ "recordedAt": "2026-12-03T15:23:57.997Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 2
+   },
+   {
+    "document": "regulamento",
+    "item": "9.1",
+    "version": 2
+   }
+  ],
+  "text": "Você pode solicitar o resgate a partir de 30 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": false,
+   "summary": "Você pode solicitar o resgate a partir de 30 dias corridos após a aquisição.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "O pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição."
+    },
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "9.1",
+      "version": 2
+     },
+     "text": "Para o cenário, o regulamento vigente prevalece sobre a FAQ em caso de conflito."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+    },
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "O prazo de liquidação não está definido nesta base."
+    }
+   ],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Com quantos dias eu posso pedir o resgate?",
+    "date": "2026-11-05"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 2
+    },
+    {
+     "document": "regulamento",
+     "item": "9.1",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-10-01",
+    "until": "2026-12-31"
+   }
+  }
+ }
+}

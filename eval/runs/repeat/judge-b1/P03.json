@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "P03",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Sim, já pode solicitar o resgate, pois o regulamento permite o pedido a partir de 30 dias corridos após a aquisição.",
+ "mustInclude": [
+  "sim",
+  "30 dias"
+ ],
+ "mustNotInclude": [
+  "60 dias como prazo vigente"
+ ],
+ "recordedAt": "2026-12-03T15:46:40.516Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false], \"decision\": \"yes\"}"
+ ]
+}

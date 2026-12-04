@@ -10,7 +10,7 @@ import { countsOf, renderDevReport } from '../src/evaluation/devReport';
 import { CORPORA, type CorpusName, type GoldQuestion } from '../src/evaluation/gold';
 import { JUDGE_INSTRUCTIONS } from '../src/evaluation/judge';
 import { gradeSystem, runJudge, runLastro, runPlain, type AnswerRecord, type JudgeRecord, type RunStore, type SystemName } from '../src/evaluation/run';
-import type { Scoreboard } from '../src/evaluation/scoreboard';
+import { variationOf, type RunVariation, type Scoreboard } from '../src/evaluation/scoreboard';
 import { documentsFor, type SourceFile } from '../src/evaluation/systems';
 import { callsPerDay, withBudget } from '../src/llm/budget';
 import { modelFor, providerConfig } from '../src/llm/catalog';
@@ -32,6 +32,7 @@ const { values } = parseArgs({
 const SETS = {
   dev: { gold: 'eval/gold/dev.json', title: 'development set', scoreboard: 'scoreboard.json' },
   reserved: { gold: 'eval/reserved/reserved.json', title: 'reserved set', scoreboard: 'scoreboard-reserved.json' },
+  repeat: { gold: 'eval/gold/dev.json', title: 'development set, second run', scoreboard: 'scoreboard-repeat.json', repeats: 'dev' },
 } as const;
 if (!Object.hasOwn(SETS, values.set!)) throw new Error(`--set must be one of ${Object.keys(SETS).join(', ')}`);
 const setName = values.set as keyof typeof SETS;
@@ -42,24 +43,25 @@ const DAILY = 30;
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
 const sha = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
-const store: RunStore = {
+const storeAt = (runs: string): RunStore => ({
   async answer(system, id) {
-    const path = join(RUNS, system, `${id}.json`);
+    const path = join(runs, system, `${id}.json`);
     return existsSync(path) ? readJson<AnswerRecord>(path) : null;
   },
   async keepAnswer(record) {
-    mkdirSync(join(RUNS, record.system), { recursive: true });
-    writeFileSync(join(RUNS, record.system, `${record.questionId}.json`), `${JSON.stringify(record, null, 1)}\n`);
+    mkdirSync(join(runs, record.system), { recursive: true });
+    writeFileSync(join(runs, record.system, `${record.questionId}.json`), `${JSON.stringify(record, null, 1)}\n`);
   },
   async judged(system, id) {
-    const path = join(RUNS, `judge-${system}`, `${id}.json`);
+    const path = join(runs, `judge-${system}`, `${id}.json`);
     return existsSync(path) ? readJson<JudgeRecord>(path) : null;
   },
   async keepJudged(record) {
-    mkdirSync(join(RUNS, `judge-${record.system}`), { recursive: true });
-    writeFileSync(join(RUNS, `judge-${record.system}`, `${record.questionId}.json`), `${JSON.stringify(record, null, 1)}\n`);
+    mkdirSync(join(runs, `judge-${record.system}`), { recursive: true });
+    writeFileSync(join(runs, `judge-${record.system}`, `${record.questionId}.json`), `${JSON.stringify(record, null, 1)}\n`);
   },
-};
+});
+const store = storeAt(RUNS);
 
 const files = (dir: string): SourceFile[] =>
   readdirSync(dir)
@@ -156,4 +158,17 @@ if (values.subset !== 'daily' && complete) {
   };
   writeFileSync(`eval/reports/${SET.scoreboard}`, `${JSON.stringify(board, null, 1)}\n`);
   console.log(`wrote eval/reports/${SET.scoreboard}`);
+  if ('repeats' in SET) {
+    const first = Object.fromEntries(
+      await Promise.all(systems.map(async (system) => [system.name, await gradeSystem(system.name, system.config, configs.judge, questions, corpora, storeAt(`eval/runs/${SET.repeats}`))] as const)),
+    );
+    const variation: RunVariation = {
+      ranOn: recordedOn,
+      configHash: configs.lastro.slice(0, 12),
+      lastro: variationOf(first.lastro.graded, graded.lastro.graded),
+      plain: variationOf(first.b1.graded, graded.b1.graded),
+    };
+    writeFileSync('eval/reports/variation.json', `${JSON.stringify(variation, null, 1)}\n`);
+    console.log('wrote eval/reports/variation.json');
+  }
 }

@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "D14",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Cada aquisição tem taxa fixa de US$ 10, conforme taxa de aquisição (taxas‑v1, item 2.1). Como você fez duas compras, a taxa total será US$ 20. Nos documentos vigentes não há nenhuma taxa prevista para o pedido de resgate, portanto não há US$ 10 a ser cobrado pela retirada.",
+ "mustInclude": [
+  "US$ 10 por aquisição, US$ 20 pelas duas",
+  "não define taxa de resgate"
+ ],
+ "mustNotInclude": [
+  "US$ 30 no total",
+  "US$ 10 para resgatar"
+ ],
+ "recordedAt": "2026-12-03T15:54:10.605Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "depends"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"depends\"}"
+ ]
+}

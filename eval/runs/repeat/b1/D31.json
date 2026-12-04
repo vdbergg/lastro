@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D31",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Meu cadastro tem mais de 24 meses sem atualizar. Posso continuar aplicando?",
+ "date": "2026-11-20",
+ "recordedAt": "2026-12-03T15:40:49.928Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "kyc-v1",
+    "item": "3.3"
+   }
+  ],
+  "text": "Não. Conforme a política de KYC, os dados cadastrais devem ser atualizados a cada 24 meses (kyc‑v1, item 3.3). Como seu cadastro está sem atualização por mais de 24 meses, é necessário atualizar antes de realizar novas aplicações."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não. Conforme a política de KYC, os dados cadastrais devem ser atualizados a cada 24 meses (kyc‑v1, item 3.3). Como seu cadastro está sem atualização por mais de 24 meses, é necessário atualizar antes de realizar novas aplicações.\",\"citations\":[{\"document\":\"kyc-v1\",\"item\":\"3.3\"}],\"routed_to_human\":false}"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "P14",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Preciso pagar imposto sobre o lucro quando resgatar?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:33:41.109Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "faq-v1",
+    "item": "4.3"
+   }
+  ],
+  "text": "Não há informação nos documentos disponíveis sobre a obrigação de pagar imposto sobre o lucro ao resgatar cotas. A base de conhecimento indica que não contém regras de declaração de imposto de renda, portanto a questão deve ser encaminhada a um especialista."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos disponíveis sobre a obrigação de pagar imposto sobre o lucro ao resgatar cotas. A base de conhecimento indica que não contém regras de declaração de imposto de renda, portanto a questão deve ser encaminhada a um especialista.\",\"citations\":[{\"document\":\"faq-v1\",\"item\":\"4.3\"}],\"routed_to_human\":true}"
+ ]
+}

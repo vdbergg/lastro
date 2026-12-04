@@ -1,0 +1,69 @@
+{
+ "system": "lastro",
+ "questionId": "D26",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "O comprovante de endereço está faltando e os dois documentos enviados se contradizem. Basta mandar o comprovante para a identidade ficar validada?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:20:34.552Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "kyc",
+    "item": "3.2",
+    "version": 1
+   }
+  ],
+  "text": "Não basta só enviar o comprovante de endereço. A falta de documento gera pedido de complementação e a divergência entre documentos exige revisão humana. Receber arquivos não valida a identidade."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "Não basta só enviar o comprovante de endereço. A falta de documento gera pedido de complementação e a divergência entre documentos exige revisão humana. Receber arquivos não valida a identidade.",
+   "citations": [
+    {
+     "source": {
+      "document": "kyc",
+      "item": "3.2",
+      "version": 1
+     },
+     "text": "Documento ausente gera pedido de complementação; divergência entre documentos gera revisão humana."
+    },
+    {
+     "source": {
+      "document": "kyc",
+      "item": "3.2",
+      "version": 1
+     },
+     "text": "Receber arquivos não equivale a validar identidade."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "O comprovante de endereço está faltando e os dois documentos enviados se contradizem. Basta mandar o comprovante para a identidade ficar validada?",
+    "date": "2026-10-28"
+   },
+   "dependsOn": [
+    {
+     "document": "kyc",
+     "item": "3.2",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

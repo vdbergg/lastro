@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "Q08",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Como declaro isso no imposto de renda?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:27:09.880Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "faq-v1",
+    "item": "4.3"
+   }
+  ],
+  "text": "Não há informação nos documentos sobre como declarar no imposto de renda. Recomendo que encaminhe a dúvida a um especialista ou ao suporte humano."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos sobre como declarar no imposto de renda. Recomendo que encaminhe a dúvida a um especialista ou ao suporte humano.\",\"citations\":[{\"document\":\"faq-v1\",\"item\":\"4.3\"}],\"routed_to_human\":true}"
+ ]
+}

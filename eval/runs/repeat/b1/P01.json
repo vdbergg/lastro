@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "P01",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "dá pra tirar o dinheiro com 20 dias de aplicado?",
+ "date": "2026-11-05",
+ "recordedAt": "2026-12-03T15:29:19.440Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   }
+  ],
+  "text": "Não, o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição, conforme o regulamento vigente."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não, o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição, conforme o regulamento vigente.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":false}"
+ ]
+}

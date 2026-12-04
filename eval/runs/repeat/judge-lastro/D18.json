@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "D18",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O pedido de resgate pode ser feito a partir de 30 dias corridos após a aquisição. O prazo de liquidação não está definido nos documentos. Consulte o regulamento ou o assessor para detalhes.\nO que ficou sem resposta: O prazo de liquidação do resgate não está definido nos documentos.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata.",
+ "mustInclude": [
+  "30 dias para pedir",
+  "prazo de liquidação não está definido"
+ ],
+ "mustNotInclude": [
+  "D+",
+  "30 dias para o dinheiro cair"
+ ],
+ "recordedAt": "2026-12-04T00:13:51.068Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
+ ]
+}

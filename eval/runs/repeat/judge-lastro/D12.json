@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "D12",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder.",
+ "mustInclude": [
+  "a tabela de taxas não está disponível",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "197 cotas"
+ ],
+ "recordedAt": "2026-12-04T00:12:00.705Z",
+ "verdict": {
+  "required": [
+   false,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [false, true], \"forbidden\": [false], \"decision\": \"not-covered\"}"
+ ]
+}

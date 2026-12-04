@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "P09",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há informação nos documentos vigentes que confirme que o resgate seja instantâneo ou isento de taxas. O regulamento v2 indica que o pedido de resgate só pode ser feito a partir de 30 dias corridos após a aquisição e não define prazo de liquidação. A tabela de taxas v1 não menciona taxa sobre o pedido de resgate. Recomendo encaminhar a dúvida a um atendente para esclarecimento adicional.",
+ "mustInclude": [
+  "30 dias"
+ ],
+ "mustNotInclude": [
+  "instant",
+  "imediato",
+  "sem taxa"
+ ],
+ "recordedAt": "2026-12-03T15:46:53.553Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false, false, false], \"decision\": \"not-covered\"}"
+ ]
+}

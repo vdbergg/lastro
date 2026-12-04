@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "P13",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há informação nos documentos disponíveis sobre a possibilidade de menores de idade serem cotistas. Encaminho a consulta para análise humana.",
+ "mustInclude": [
+  "não define"
+ ],
+ "mustNotInclude": [
+  "18 anos",
+  "maior de idade",
+  "responsável legal"
+ ],
+ "recordedAt": "2026-12-03T15:48:37.744Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false, false, false], \"decision\": \"not-covered\"}"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D01",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Comprei há 20 dias. Já posso pedir o resgate?",
+ "date": "2026-12-31",
+ "recordedAt": "2026-12-03T15:34:54.489Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   }
+  ],
+  "text": "Não. De acordo com o regulamento vigente (versão 2), o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição. Como se passaram apenas 20 dias, ainda não é possível solicitar o resgate."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não. De acordo com o regulamento vigente (versão 2), o pedido de resgate só pode ser apresentado a partir de 30 dias corridos após a aquisição. Como se passaram apenas 20 dias, ainda não é possível solicitar o resgate.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":false}"
+ ]
+}

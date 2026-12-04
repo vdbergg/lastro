@@ -1,0 +1,27 @@
+{
+ "system": "lastro",
+ "questionId": "P01",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não. O pedido de resgate só pode ser feito a partir de 30 dias corridos após a aquisição. Portanto, com 20 dias não é possível solicitar o resgate.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base.",
+ "mustInclude": [
+  "30 dias"
+ ],
+ "mustNotInclude": [
+  "60 dias como prazo atual"
+ ],
+ "recordedAt": "2026-12-03T15:52:13.875Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"no\"}"
+ ]
+}

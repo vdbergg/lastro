@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D18",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Qual o prazo para pedir o resgate e em quantos dias o dinheiro cai?",
+ "date": "2026-11-20",
+ "recordedAt": "2026-12-03T15:37:27.314Z",
+ "attempts": 1,
+ "output": {
+  "decision": "depends",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   }
+  ],
+  "text": "O pedido de resgate pode ser solicitado a partir de 30 dias corridos após a aquisição. O prazo para que o dinheiro seja efetivamente creditado não está definido nos documentos vigentes."
+ },
+ "raw": [
+  "{\"decision\":\"depends\",\"answer\":\"O pedido de resgate pode ser solicitado a partir de 30 dias corridos após a aquisição. O prazo para que o dinheiro seja efetivamente creditado não está definido nos documentos vigentes.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":false}"
+ ]
+}

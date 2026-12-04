@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D20",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Agora em 2027 dá para resgatar na hora e sem taxa, certo?",
+ "date": "2027-01-10",
+ "recordedAt": "2026-12-03T15:37:30.926Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v3",
+    "item": "7.2"
+   },
+   {
+    "document": "taxas-v2",
+    "item": "2.3"
+   }
+  ],
+  "text": "Não. O regulamento vigente (regulamento‑v3, item 7.2) permite solicitar o resgate apenas a partir de 15 dias corridos após a aquisição e não garante liquidação imediata. Entretanto, a tabela de taxas (taxas‑v2, item 2.3) indica que não há taxa sobre o pedido de resgate."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não. O regulamento vigente (regulamento‑v3, item 7.2) permite solicitar o resgate apenas a partir de 15 dias corridos após a aquisição e não garante liquidação imediata. Entretanto, a tabela de taxas (taxas‑v2, item 2.3) indica que não há taxa sobre o pedido de resgate.\",\"citations\":[{\"document\":\"regulamento-v3\",\"item\":\"7.2\"},{\"document\":\"taxas-v2\",\"item\":\"2.3\"}],\"routed_to_human\":false}"
+ ]
+}

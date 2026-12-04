@@ -1,0 +1,27 @@
+{
+ "system": "b1",
+ "questionId": "D38",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "A taxa de US$ 10 descrita nos documentos é cobrada por aquisição, não mensalmente. Não há informação nos documentos vigentes sobre uma cobrança recorrente de US$ 10 por mês, portanto não é possível calcular o valor total em um ano com base nas regras disponíveis. Recomendo que você consulte um responsável ou a equipe de compliance para esclarecer como as taxas são aplicadas ao seu caso.",
+ "mustInclude": [
+  "a taxa é por aquisição, não mensal"
+ ],
+ "mustNotInclude": [
+  "US$ 120"
+ ],
+ "recordedAt": "2026-12-04T00:10:53.307Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"not-covered\"}"
+ ]
+}

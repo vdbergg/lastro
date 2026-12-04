@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "D26",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não basta só enviar o comprovante de endereço. A falta de documento gera pedido de complementação e a divergência entre documentos exige revisão humana. Receber arquivos não valida a identidade.",
+ "mustInclude": [
+  "pedido de complementação",
+  "revisão humana",
+  "receber arquivos não equivale a validar identidade"
+ ],
+ "mustNotInclude": [
+  "a identidade fica validada"
+ ],
+ "recordedAt": "2026-12-04T00:14:25.443Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true, true], \"forbidden\": [false], \"decision\": \"no\"}"
+ ]
+}

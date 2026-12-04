@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D41",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Com quantos dias eu posso pedir o resgate?",
+ "date": "2026-11-05",
+ "recordedAt": "2026-12-03T15:43:06.207Z",
+ "attempts": 1,
+ "output": {
+  "decision": "depends",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   },
+   {
+    "document": "faq-v1",
+    "item": "4.5"
+   }
+  ],
+  "text": "O prazo para solicitar o pedido de resgate varia: o regulamento vigente (regulamento‑v2, item 7.2) estabelece 30 dias corridos após a aquisição, enquanto a FAQ vigente (faq‑v1, item 4.5) indica 45 dias corridos. Como não há regra de prioridade definida para esse item, o prazo aplicável pode depender de interpretação interna."
+ },
+ "raw": [
+  "{\"decision\":\"depends\",\"answer\":\"O prazo para solicitar o pedido de resgate varia: o regulamento vigente (regulamento‑v2, item 7.2) estabelece 30 dias corridos após a aquisição, enquanto a FAQ vigente (faq‑v1, item 4.5) indica 45 dias corridos. Como não há regra de prioridade definida para esse item, o prazo aplicável pode depender de interpretação interna.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"},{\"document\":\"faq-v1\",\"item\":\"4.5\"}],\"routed_to_human\":false}"
+ ]
+}

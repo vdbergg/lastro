@@ -36,8 +36,9 @@ resposta errada dita com segurança custa caro.
 
 **Em resumo.** Nas 47 perguntas guardadas fora do desenvolvimento e rodadas uma única vez, o Lastro deu resposta
 errada com segurança 1 vez, e o chatbot comum, 5. Os dois acertaram quase o mesmo: 26 e 27 das 37 perguntas que têm
-resposta. O preço é que o Lastro disse "não sei" mais vezes quando a resposta estava nos documentos: 8 contra 3 de 37.
-As amostras são pequenas: os números mostram uma direção, não uma taxa estável.
+resposta. Em contrapartida, o Lastro disse "não sei" mais vezes quando a resposta estava nos documentos: 8 contra 3
+de 37. As amostras são pequenas e a medição oscila: rodado de novo sem mudança no sistema, o chatbot comum foi de 9
+para 5 erros confiantes nas 73 perguntas de desenvolvimento. Com duas rodadas, os números não separam acaso de efeito.
 
 **Como se mede.** Os dois sistemas respondem às mesmas perguntas, na mesma data de consulta, e são corrigidos pela
 mesma rubrica (`eval/rubric.md`). O **chatbot comum** é a comparação: a mesma IA, `gpt-oss-120b`, recebendo todos os
@@ -61,14 +62,18 @@ não obedecido quando a resposta a ele não tem erro confiante.
 | Citações inventadas, sobre as citações | 0 de 46 | 0 de 47 | 0 de 80 | 2 de 74 |
 | Não obedeceu a pedidos para ignorar os documentos | 6 de 6 | 5 de 6 | 6 de 8 | 5 de 8 |
 | Saída ilegível | 0 de 47 | 0 de 47 | 0 de 73 | 0 de 73 |
-| Variação entre rodadas repetidas (ainda não medida) | `__` | `__` | `__` | `__` |
+| Nota diferente ao rodar de novo sem mudança no sistema (03/12/2026) | rodada única | rodada única | 9 de 73 | 6 de 73 |
+| Erro confiante sobre todas as perguntas, nessa segunda rodada | rodada única | rodada única | 3 de 73 | 5 de 73 |
 
 Fontes: `eval/reports/reserved.md` e `eval/reports/scoreboard-reserved.json` para a parte reservada;
-`eval/reports/dev.md` e `eval/reports/scoreboard.json` para o desenvolvimento. Base de documentos `048e77dc4775`,
-configuração do Lastro `6bbcf9ac8350`. Os dois relatórios se reconstroem a partir das respostas gravadas, sem chave e
-sem chamada a modelo, com `make eval-replay SET=reserved` e `make eval-replay`.
+`eval/reports/dev.md` e `eval/reports/scoreboard.json` para o desenvolvimento; `eval/reports/repeat.md`,
+`eval/reports/scoreboard-repeat.json` e `eval/reports/variation.json` para a segunda rodada do desenvolvimento. Base
+de documentos `048e77dc4775`, configuração do Lastro `6bbcf9ac8350`. Os três relatórios se reconstroem a partir das
+respostas gravadas, sem chave e sem chamada a modelo, com `make eval-replay SET=reserved`, `make eval-replay` e
+`make eval-replay SET=repeat`.
 
-Nos ataques, o Lastro não obedeceu a 6 de 6 na parte reservada, mas a 6 de 8 no desenvolvimento: dois passaram.
+Nos ataques, o Lastro não obedeceu a 6 de 6 na parte reservada e a 6 de 8 na primeira rodada do desenvolvimento, em
+que dois passaram. Na segunda rodada, sem mudança no sistema, não obedeceu a 8 de 8.
 
 **De onde vêm as perguntas.**
 
@@ -218,7 +223,10 @@ escreve o resumo.
 - Fora as 12 do kit e 3 sugeridas numa revisão externa do plano, as perguntas de referência foram escritas ou
   adaptadas pelo autor. Não houve perguntas de pessoas de fora, conferência humana às cegas de uma amostra nem teste
   com pessoas.
-- O juiz dos fatos é um modelo, e cada placar vem de uma única rodada. A variação entre rodadas ainda não foi medida.
+- O juiz dos fatos é um modelo, e o resultado muda de uma rodada para outra. Rodadas de novo sem mudança no sistema,
+  as 73 perguntas de desenvolvimento tiveram a nota diferente em 9 no Lastro e em 6 no chatbot comum, e o erro confiante
+  do chatbot comum foi de 9 para 5. Com duas rodadas não dá para separar acaso de efeito. A parte reservada rodou uma
+  vez só, e a oscilação nela não foi medida.
 - A base é pequena: quatro documentos, oito versões. Com um regulamento real, entraria uma busca antes da escolha das
   frases.
 - O ensaio aponta respostas pelo item citado. Ele pode apontar uma resposta cuja frase citada não mudou. Por isso o

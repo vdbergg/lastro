@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "D09",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder.",
+ "mustInclude": [
+  "hoje valem 30 dias",
+  "15 dias a partir de 01/01/2027"
+ ],
+ "mustNotInclude": [
+  "15 dias já vale"
+ ],
+ "recordedAt": "2026-12-04T00:09:34.512Z",
+ "verdict": {
+  "required": [
+   false,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    false,\n    false\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

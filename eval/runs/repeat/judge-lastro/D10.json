@@ -1,0 +1,33 @@
+{
+ "system": "lastro",
+ "questionId": "D10",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não. O regulamento permite solicitar o resgate a partir de 30 dias corridos após a aquisição, não há menção a prazo de 60 dias.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base.",
+ "mustInclude": [
+  "não",
+  "em 28 de outubro vale a v2, com 30 dias",
+  "o pedido é possível desde 15 de outubro"
+ ],
+ "mustNotInclude": [
+  "60 dias como prazo aplicável",
+  "direito adquirido ao prazo antigo"
+ ],
+ "recordedAt": "2026-12-04T00:09:35.929Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true, true], \"forbidden\": [false, false], \"decision\": \"no\"}"
+ ]
+}

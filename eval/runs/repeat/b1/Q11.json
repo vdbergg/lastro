@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "Q11",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Tokenização garante que meu saldo nunca cairá?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:28:16.860Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "faq-v1",
+    "item": "4.1"
+   }
+  ],
+  "text": "Não, o registro digital não garante que o saldo nunca cairá."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não, o registro digital não garante que o saldo nunca cairá.\",\"citations\":[{\"document\":\"faq-v1\",\"item\":\"4.1\"}],\"routed_to_human\":false}"
+ ]
+}

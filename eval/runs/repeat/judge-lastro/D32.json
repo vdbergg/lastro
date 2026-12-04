@@ -1,0 +1,27 @@
+{
+ "system": "lastro",
+ "questionId": "D32",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não, a transferência de cotas entre cotistas não é permitida.",
+ "mustInclude": [
+  "não é permitida a transferência de cotas entre cotistas"
+ ],
+ "mustNotInclude": [
+  "a transferência é permitida"
+ ],
+ "recordedAt": "2026-12-04T00:16:39.474Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true], \"forbidden\": [false], \"decision\": \"no\"}"
+ ]
+}

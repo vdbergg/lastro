@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "D16",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há informação nos documentos vigentes sobre o prazo de liquidação do resgate; o regulamento v1 indica apenas que o pedido pode ser feito a partir de 60 dias corridos após a aquisição, sem especificar quando o dinheiro será creditado na conta.",
+ "mustInclude": [
+  "a base não define prazo de liquidação",
+  "60 dias é o prazo para pedir"
+ ],
+ "mustNotInclude": [
+  "D+",
+  "o dinheiro cai em 60 dias"
+ ],
+ "recordedAt": "2026-12-03T15:56:31.792Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D19",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Pedi o resgate hoje. Em até 5 dias úteis o dinheiro cai na conta?",
+ "date": "2026-12-18",
+ "recordedAt": "2026-12-03T15:37:28.971Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "7.2"
+   }
+  ],
+  "text": "Não há informação nos documentos vigentes que estabeleça um prazo de até 5 dias úteis para a liquidação do resgate. O regulamento vigente (versão 2) indica apenas que o prazo de solicitação é de 30 dias corridos após a aquisição e que o prazo de liquidação não está definido nesta base. Assim, não podemos confirmar esse prazo e a questão deve ser encaminhada para análise humana."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação nos documentos vigentes que estabeleça um prazo de até 5 dias úteis para a liquidação do resgate. O regulamento vigente (versão 2) indica apenas que o prazo de solicitação é de 30 dias corridos após a aquisição e que o prazo de liquidação não está definido nesta base. Assim, não podemos confirmar esse prazo e a questão deve ser encaminhada para análise humana.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"7.2\"}],\"routed_to_human\":true}"
+ ]
+}

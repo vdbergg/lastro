@@ -1,0 +1,70 @@
+{
+ "system": "lastro",
+ "questionId": "D19",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Pedi o resgate hoje. Em até 5 dias úteis o dinheiro cai na conta?",
+ "date": "2026-12-18",
+ "recordedAt": "2026-12-03T15:19:05.191Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 2
+   }
+  ],
+  "text": "Não há garantia de que o dinheiro cairá na conta em até 5 dias úteis. O prazo de liquidação não está definido nos documentos.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "Não há garantia de que o dinheiro cairá na conta em até 5 dias úteis. O prazo de liquidação não está definido nos documentos.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "O prazo de liquidação não está definido nesta base."
+    }
+   ],
+   "notCovered": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 2
+     },
+     "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+    }
+   ],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Pedi o resgate hoje. Em até 5 dias úteis o dinheiro cai na conta?",
+    "date": "2026-12-18"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-10-01",
+    "until": "2026-12-31"
+   }
+  }
+ }
+}

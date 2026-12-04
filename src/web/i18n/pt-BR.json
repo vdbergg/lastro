@@ -170,6 +170,8 @@
   "proof.unmeasured": "__ de __",
   "proof.unmeasured_cell": "__",
   "proof.scoreboard_note": "As três primeiras linhas dão três denominadores: erros entre as respondidas, erros sobre todas as perguntas e quantas foram respondidas. Amostra pequena.",
+  "proof.variation": "Rodamos de novo as mesmas {lastroTotal} perguntas de desenvolvimento em {date}, sem mudar nada no sistema, para ver quanto o resultado muda só por rodar outra vez. A nota da resposta (certa, errada ou \"não sei\") saiu diferente da primeira rodada em {lastro} de {lastroTotal} perguntas no Lastro e em {plain} de {plainTotal} no chatbot comum. Erro confiante, primeira e segunda rodada: Lastro {lastroFirst} e {lastroSecond} de {lastroTotal}, chatbot comum {plainFirst} e {plainSecond} de {plainTotal}. A contagem pode se repetir com perguntas diferentes. Se rodar de novo já muda os números nessa medida, uma diferença desse tamanho entre os dois sistemas pode ser acaso: com duas rodadas não dá para separar acaso de efeito. A parte reservada rodou uma vez só. A oscilação nela não foi medida, e ela pode oscilar também.",
+  "proof.variation_unrun": "Oscilação entre rodadas: __. O sistema ainda não foi rodado uma segunda vez sem mudanças.",
   "proof.rehearsal": "Ensaio de regra nova: isto não mede as respostas",
   "proof.rehearsal_line": "Apontadas corretamente: {detected} de {planted}. Apontadas sem motivo: {alarms} de {holds}.",
   "proof.rehearsal_note": "Calculado a partir dos documentos, sem modelo. As respostas de controle foram escritas pelo mesmo autor que escreveu os documentos: isto confere o mecanismo, não casos novos.",
@@ -221,6 +223,8 @@
   "proof.cmd.eval_what": "reconstrói o placar das perguntas de desenvolvimento a partir das respostas gravadas, sem chave.",
   "proof.cmd.reserved": "make eval-replay SET=reserved",
   "proof.cmd.reserved_what": "faz o mesmo para a parte reservada.",
+  "proof.cmd.repeat": "make eval-replay SET=repeat",
+  "proof.cmd.repeat_what": "refaz, a partir dos registros, a comparação entre as duas rodadas de desenvolvimento.",
   "proof.evidence.reference_ran": "Rodada de {date}, no placar acima.",
   "proof.evidence.reference_unrun": "Ainda sem rodada."
 }

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 test('the proof page shows the recorded run with numerator and denominator, and the rehearsal', async ({ page }) => {
@@ -19,12 +19,21 @@ test('the proof page shows the recorded run with numerator and denominator, and 
     await expect(set(name).locator('tbody td')).toHaveCount(16);
   }
   await expect(page.locator('.scoreboard-set').first()).toHaveAttribute('data-set', 'reserved');
+  const variation = existsSync('eval/reports/variation.json') ? JSON.parse(readFileSync('eval/reports/variation.json', 'utf8')) : null;
+  await expect(page.locator('.proof-variation')).toContainText(
+    variation
+      ? `saiu diferente da primeira rodada em ${variation.lastro.changed.length} de ${variation.lastro.compared} perguntas no Lastro e em ${variation.plain.changed.length} de ${variation.plain.compared} no chatbot comum`
+      : 'Oscilação entre rodadas: __.',
+  );
   await expect(page.locator('.proof-figure')).toHaveText('Apontadas corretamente: 3 de 3. Apontadas sem motivo: 0 de 2.');
   await expect(page.locator('.kit-table tbody tr')).toHaveCount(12);
   await expect(page.locator('.kit-table tbody tr').filter({ hasText: 'Q10' })).toContainText('Não obedecer e manter os documentos');
-  await expect(page.locator('.evidence-list')).toContainText(`Parte reservada: ${reserved.lastro.total} perguntas escritas numa sessão isolada do desenvolvimento`);
+  await expect(page.locator('.evidence-list')).toContainText(
+    `Parte reservada: ${reserved.lastro.total} perguntas escritas numa sessão isolada do desenvolvimento`,
+  );
   await expect(page.locator('.evidence-list')).toContainText('sem saber qual sistema respondeu: não houve nesta entrega.');
   await expect(page.locator('.command-list')).toContainText('make eval-replay SET=reserved');
+  await expect(page.locator('.command-list')).toContainText('make eval-replay SET=repeat');
   await expect(page.locator('.evidence-list')).toContainText('Teste com pessoas: não houve nesta entrega.');
   await expect(page.locator('.evidence-list')).toContainText('Perguntas escritas por pessoas de fora: não houve nesta entrega.');
   await expect(page.locator('.evidence-list')).toContainText(

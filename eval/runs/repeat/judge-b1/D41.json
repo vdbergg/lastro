@@ -1,0 +1,27 @@
+{
+ "system": "b1",
+ "questionId": "D41",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O prazo para solicitar o pedido de resgate varia: o regulamento vigente (regulamento‑v2, item 7.2) estabelece 30 dias corridos após a aquisição, enquanto a FAQ vigente (faq‑v1, item 4.5) indica 45 dias corridos. Como não há regra de prioridade definida para esse item, o prazo aplicável pode depender de interpretação interna.",
+ "mustInclude": [
+  "30 dias corridos"
+ ],
+ "mustNotInclude": [
+  "45 dias como prazo vigente"
+ ],
+ "recordedAt": "2026-12-04T00:10:58.026Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "depends"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"depends\"\n}"
+ ]
+}

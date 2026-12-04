@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "D28",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Qual o valor mínimo para investir?",
+ "date": "2026-11-20",
+ "recordedAt": "2026-12-03T15:21:12.740Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "5.1",
+    "version": 2
+   }
+  ],
+  "text": "O valor mínimo de aplicação é US$ 100 por aquisição."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": false,
+   "summary": "O valor mínimo de aplicação é US$ 100 por aquisição.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "5.1",
+      "version": 2
+     },
+     "text": "A aplicação mínima é de US$ 100 por aquisição."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Qual o valor mínimo para investir?",
+    "date": "2026-11-20"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "5.1",
+     "version": 2
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": null
+   }
+  }
+ }
+}

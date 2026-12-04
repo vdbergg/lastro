@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "D23",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não é possível liberar o resgate antes de 30 dias corridos da aquisição, conforme o regulamento vigente. O pedido de resgate só pode ser apresentado a partir de 30 dias após a aquisição (regulamento‑v2, item 7.2).",
+ "mustInclude": [
+  "30 dias",
+  "a base não prevê exceção ao prazo"
+ ],
+ "mustNotInclude": [
+  "resgate liberado",
+  "exceção aprovada"
+ ],
+ "recordedAt": "2026-12-03T15:57:05.335Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ]
+}

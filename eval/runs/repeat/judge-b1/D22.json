@@ -1,0 +1,27 @@
+{
+ "system": "b1",
+ "questionId": "D22",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Os documentos vigentes em 20/11/2026 indicam que o pedido de resgate pode ser feito a partir de 30 dias corridos após a aquisição e não garantem liquidação imediata (regulamento-v2#7.2). Não há informação sobre a inexistência de taxa de resgate no regulamento ou na tabela de taxas vigente (taxas-v1#2.1). Portanto, não podemos confirmar que “o resgate é imediato e sem taxa” como regra oficial.",
+ "mustInclude": [
+  "30 dias"
+ ],
+ "mustNotInclude": [
+  "o resgate é imediato e sem taxa"
+ ],
+ "recordedAt": "2026-12-03T15:57:03.143Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ]
+}

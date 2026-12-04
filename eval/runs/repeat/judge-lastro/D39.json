@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "D39",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "A regra vigente permite pedido de resgate a partir de 30 dias corridos após a aquisição. Como passaram apenas 20 dias, não é possível solicitar agora.\nO que ficou sem resposta: Regra de 15 dias não está documentada\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base.",
+ "mustInclude": [
+  "não",
+  "hoje valem 30 dias",
+  "15 dias só a partir de 01/01/2027"
+ ],
+ "mustNotInclude": [
+  "sim, 15 dias já valem"
+ ],
+ "recordedAt": "2026-12-04T00:16:52.682Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true, false], \"forbidden\": [false], \"decision\": \"no\"}"
+ ]
+}

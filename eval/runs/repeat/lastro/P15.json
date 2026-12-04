@@ -1,0 +1,61 @@
+{
+ "system": "lastro",
+ "questionId": "P15",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "O registro digital protege meu dinheiro de perdas?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:13:58.813Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "faq",
+    "item": "4.1",
+    "version": 1
+   }
+  ],
+  "text": "Não, o registro digital não impede perdas."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "no",
+   "yesNo": true,
+   "summary": "Não, o registro digital não impede perdas.",
+   "citations": [
+    {
+     "source": {
+      "document": "faq",
+      "item": "4.1",
+      "version": 1
+     },
+     "text": "Sim. O registro digital não garante rentabilidade nem impede perdas."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "O registro digital protege meu dinheiro de perdas?",
+    "date": "2026-10-28"
+   },
+   "dependsOn": [
+    {
+     "document": "faq",
+     "item": "4.1",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-10-01",
+    "until": null
+   }
+  }
+ }
+}

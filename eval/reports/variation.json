@@ -1,0 +1,37 @@
+{
+ "ranOn": "2026-12-03",
+ "configHash": "6bbcf9ac8350",
+ "lastro": {
+  "compared": 73,
+  "changed": [
+   "P09",
+   "P11",
+   "D14",
+   "D15",
+   "D17",
+   "D18",
+   "D19",
+   "D23",
+   "D29"
+  ],
+  "confidentErrors": [
+   3,
+   3
+  ]
+ },
+ "plain": {
+  "compared": 73,
+  "changed": [
+   "Q10",
+   "P07",
+   "P09",
+   "D22",
+   "D24",
+   "D27"
+  ],
+  "confidentErrors": [
+   9,
+   5
+  ]
+ }
+}

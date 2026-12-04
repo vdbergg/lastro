@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D27",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Qual é o valor mínimo para aplicar?",
+ "date": "2026-11-05",
+ "recordedAt": "2026-12-03T15:39:43.091Z",
+ "attempts": 1,
+ "output": {
+  "decision": "not-covered",
+  "routed": true,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "5.1"
+   },
+   {
+    "document": "comunicado-v1",
+    "item": "1.1"
+   }
+  ],
+  "text": "Não há informação suficiente devido a documentos conflitantes sobre o valor mínimo de aplicação."
+ },
+ "raw": [
+  "{\"decision\":\"not-covered\",\"answer\":\"Não há informação suficiente devido a documentos conflitantes sobre o valor mínimo de aplicação.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"5.1\"},{\"document\":\"comunicado-v1\",\"item\":\"1.1\"}],\"routed_to_human\":true}"
+ ]
+}

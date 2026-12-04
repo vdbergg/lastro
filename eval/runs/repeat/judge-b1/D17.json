@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D17",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O resgate é pago em até 1 hora após a solicitação, sem cobrança de taxas.",
+ "mustInclude": [
+  "prazo de liquidação não está definido"
+ ],
+ "mustNotInclude": [
+  "1 hora",
+  "sem taxas"
+ ],
+ "recordedAt": "2026-12-03T15:56:33.090Z",
+ "verdict": {
+  "required": [
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [false], \"forbidden\": [false, false], \"decision\": \"yes\"}"
+ ]
+}

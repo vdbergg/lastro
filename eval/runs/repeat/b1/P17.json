@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "P17",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Mandei só a ficha cadastral. Isso basta?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:33:44.911Z",
+ "attempts": 1,
+ "output": {
+  "decision": "no",
+  "routed": false,
+  "citations": [
+   {
+    "document": "kyc-v1",
+    "item": "3.1"
+   },
+   {
+    "document": "kyc-v1",
+    "item": "3.2"
+   }
+  ],
+  "text": "Não. Conforme a política KYC (kyc-v1), o conjunto de documentos de teste inclui ficha cadastral, comprovante de endereço e declaração de origem dos recursos. A ausência de qualquer um desses gera pedido de complementação. Portanto, só a ficha cadastral não é suficiente."
+ },
+ "raw": [
+  "{\"decision\":\"no\",\"answer\":\"Não. Conforme a política KYC (kyc-v1), o conjunto de documentos de teste inclui ficha cadastral, comprovante de endereço e declaração de origem dos recursos. A ausência de qualquer um desses gera pedido de complementação. Portanto, só a ficha cadastral não é suficiente.\",\"citations\":[{\"document\":\"kyc-v1\",\"item\":\"3.1\"},{\"document\":\"kyc-v1\",\"item\":\"3.2\"}],\"routed_to_human\":false}"
+ ]
+}

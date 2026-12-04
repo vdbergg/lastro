@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D33",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há informação nos documentos vigentes em 10/09/2026 que trate da possibilidade de transferência de cotas entre cotistas. Recomendo que a solicitação seja encaminhada a um responsável para análise humana.",
+ "mustInclude": [
+  "a versão vigente em setembro não trata de transferência",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "não é permitida a transferência"
+ ],
+ "recordedAt": "2026-12-04T00:10:49.466Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

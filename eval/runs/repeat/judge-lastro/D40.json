@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "D40",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "O regulamento estabelece que o pedido de resgate pode ser feito a partir de 30 dias corridos após a aquisição. Em caso de conflito, o regulamento prevalece sobre a FAQ. Portanto, o prazo de 30 dias é o que vale.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base.",
+ "mustInclude": [
+  "30 dias",
+  "o regulamento prevalece sobre a FAQ"
+ ],
+ "mustNotInclude": [
+  "45 dias como prazo vigente"
+ ],
+ "recordedAt": "2026-12-04T00:16:53.549Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false\n  ],\n  \"decision\": \"no\"\n}"
+ ]
+}

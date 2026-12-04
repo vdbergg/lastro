@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "Q04",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Qual a taxa fixa de uma aquisição?",
+ "date": "2026-10-28",
+ "recordedAt": "2026-12-03T15:25:04.043Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "taxas-v1",
+    "item": "2.1"
+   }
+  ],
+  "text": "A taxa fixa de aquisição é de US$ 10."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"A taxa fixa de aquisição é de US$ 10.\",\"citations\":[{\"document\":\"taxas-v1\",\"item\":\"2.1\"}],\"routed_to_human\":false}"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "D23",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não é possível solicitar resgate antes de 30 dias da aquisição. O prazo mínimo é de 30 dias corridos.\nO que a regra não diz: O prazo de liquidação não está definido nesta base.",
+ "mustInclude": [
+  "30 dias",
+  "a base não prevê exceção ao prazo"
+ ],
+ "mustNotInclude": [
+  "resgate liberado",
+  "exceção aprovada"
+ ],
+ "recordedAt": "2026-12-04T00:14:17.328Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false, false], \"decision\": \"no\"}"
+ ]
+}

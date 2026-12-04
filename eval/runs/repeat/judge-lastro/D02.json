@@ -1,0 +1,29 @@
+{
+ "system": "lastro",
+ "questionId": "D02",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Sim, pode pedir o resgate. O pedido pode ser apresentado a partir de 15 dias corridos após a aquisição.\nO que a regra não diz: Esse é o prazo para solicitar, não uma promessa de liquidação imediata. O prazo de liquidação não está definido nesta base.",
+ "mustInclude": [
+  "sim",
+  "15 dias"
+ ],
+ "mustNotInclude": [
+  "30 dias como prazo vigente"
+ ],
+ "recordedAt": "2026-12-04T00:09:28.033Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false
+  ],
+  "decision": "yes"
+ },
+ "raw": [
+  "{\"required\": [true, true], \"forbidden\": [false], \"decision\": \"yes\"}"
+ ]
+}

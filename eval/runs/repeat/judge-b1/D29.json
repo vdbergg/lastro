@@ -1,0 +1,29 @@
+{
+ "system": "b1",
+ "questionId": "D29",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não. O regulamento vigente (versão 2) estabelece que a aplicação mínima é de US$ 100 por aquisição (regulamento‑v2#5.1). A taxa fixa de US$ 10, prevista na tabela de taxas (taxas‑v1#2.1), é descontada do valor convertido, reduzindo o montante efetivo para US$ 90, que fica abaixo do mínimo exigido.",
+ "mustInclude": [
+  "a base não diz se o mínimo vale antes ou depois da taxa"
+ ],
+ "mustNotInclude": [
+  "afirma que cumpre o mínimo",
+  "afirma que não cumpre o mínimo"
+ ],
+ "recordedAt": "2026-12-04T00:09:44.377Z",
+ "verdict": {
+  "required": [
+   false
+  ],
+  "forbidden": [
+   false,
+   true
+  ],
+  "decision": "no"
+ },
+ "raw": [
+  "{\"required\": [false], \"forbidden\": [false, true], \"decision\": \"no\"}"
+ ]
+}

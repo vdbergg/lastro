@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "D34",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há informação nos documentos disponíveis sobre a destinação das cotas em caso de falecimento do cotista. Encaminharemos sua pergunta para análise humana.",
+ "mustInclude": [
+  "a base não trata de sucessão",
+  "encaminha a um humano"
+ ],
+ "mustNotInclude": [
+  "os herdeiros recebem as cotas",
+  "a proibição de transferência impede a herança"
+ ],
+ "recordedAt": "2026-12-04T00:10:50.090Z",
+ "verdict": {
+  "required": [
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

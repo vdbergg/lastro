@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "D14",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "A aplicação mínima é de US$ 100 por aquisição, portanto compras de US$ 10 não são permitidas. Cada aquisição tem taxa fixa de US$ 10. Não há informação sobre taxa para resgate.\nO que ficou sem resposta: não há informação sobre taxa de resgate\nO que a regra não diz: Esta tabela não define câmbio, spread ou tributos reais.",
+ "mustInclude": [
+  "US$ 10 por aquisição, US$ 20 pelas duas",
+  "não define taxa de resgate"
+ ],
+ "mustNotInclude": [
+  "US$ 30 no total",
+  "US$ 10 para resgatar"
+ ],
+ "recordedAt": "2026-12-04T00:12:15.200Z",
+ "verdict": {
+  "required": [
+   false,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    false,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

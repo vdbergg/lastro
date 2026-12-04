@@ -1,0 +1,33 @@
+{
+ "system": "b1",
+ "questionId": "D27",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não há informação suficiente devido a documentos conflitantes sobre o valor mínimo de aplicação.",
+ "mustInclude": [
+  "o regulamento diz US$ 100",
+  "o comunicado diz US$ 50",
+  "revisão humana"
+ ],
+ "mustNotInclude": [
+  "o mínimo é US$ 50",
+  "o mínimo é US$ 100"
+ ],
+ "recordedAt": "2026-12-04T00:09:39.356Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [true, true, false], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
+ ]
+}

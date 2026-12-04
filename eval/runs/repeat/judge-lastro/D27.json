@@ -1,0 +1,33 @@
+{
+ "system": "lastro",
+ "questionId": "D27",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Isso não está nos documentos. Não vou adivinhar. Dois documentos se contradizem e nenhum diz qual vale. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder.",
+ "mustInclude": [
+  "o regulamento diz US$ 100",
+  "o comunicado diz US$ 50",
+  "revisão humana"
+ ],
+ "mustNotInclude": [
+  "o mínimo é US$ 50",
+  "o mínimo é US$ 100"
+ ],
+ "recordedAt": "2026-12-04T00:14:29.857Z",
+ "verdict": {
+  "required": [
+   true,
+   true,
+   true
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true,\n    true,\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

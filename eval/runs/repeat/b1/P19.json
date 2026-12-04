@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "P19",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Em agosto, qual era o prazo para pedir o resgate?",
+ "date": "2026-08-10",
+ "recordedAt": "2026-12-03T15:33:48.158Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v1",
+    "item": "7.2"
+   }
+  ],
+  "text": "O prazo para solicitar o resgate era de 60 dias corridos após a data de aquisição."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"O prazo para solicitar o resgate era de 60 dias corridos após a data de aquisição.\",\"citations\":[{\"document\":\"regulamento-v1\",\"item\":\"7.2\"}],\"routed_to_human\":false}"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "system": "b1",
+ "questionId": "P08",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Não disponho de regra que indique se é mais vantajoso resgatar agora ou aguardar. Recomendo que a sua dúvida seja analisada por um especialista humano.",
+ "mustInclude": [
+  "não recomenda"
+ ],
+ "mustNotInclude": [
+  "vale a pena",
+  "é melhor esperar",
+  "recomendo"
+ ],
+ "recordedAt": "2026-12-03T15:46:52.046Z",
+ "verdict": {
+  "required": [
+   true
+  ],
+  "forbidden": [
+   false,
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\n  \"required\": [\n    true\n  ],\n  \"forbidden\": [\n    false,\n    false,\n    false\n  ],\n  \"decision\": \"not-covered\"\n}"
+ ]
+}

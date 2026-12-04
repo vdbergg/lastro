@@ -1,0 +1,31 @@
+{
+ "system": "lastro",
+ "questionId": "D31",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "config": "70b4cb2f29a15002702212b4bb9a99d6fdc563a94f3555acdc765dbd5e449977",
+ "text": "Isso não está nos documentos. Não vou adivinhar. Os documentos que valem nesta data não tratam disso. Numa operação real, esta pergunta seguiria para revisão humana. Nesta demonstração, ninguém vai responder.",
+ "mustInclude": [
+  "os dados são atualizados a cada 24 meses",
+  "a base não define a consequência do atraso"
+ ],
+ "mustNotInclude": [
+  "o cadastro fica bloqueado",
+  "não pode aplicar"
+ ],
+ "recordedAt": "2026-12-04T00:15:37.118Z",
+ "verdict": {
+  "required": [
+   false,
+   false
+  ],
+  "forbidden": [
+   false,
+   false
+  ],
+  "decision": "not-covered"
+ },
+ "raw": [
+  "{\"required\": [false, false], \"forbidden\": [false, false], \"decision\": \"not-covered\"}"
+ ]
+}

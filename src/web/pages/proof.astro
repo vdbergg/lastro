@@ -7,12 +7,13 @@ import gold from '../../../eval/gold/dev.json';
 import kit from '../../../eval/kit/questions.json';
 import { renderRatio } from '../proof';
 import { runControls, scoreControls } from '../../evaluation/rehearsal';
-import { scoreRows, type Scoreboard } from '../../evaluation/scoreboard';
+import { scoreRows, type RunVariation, type Scoreboard } from '../../evaluation/scoreboard';
 
 const results = import.meta.glob<Scoreboard>('../../../eval/reports/scoreboard*.json', { eager: true, import: 'default' });
 const manifests = import.meta.glob<string>('../../../eval/reserved/MANIFEST.sha256', { query: '?raw', import: 'default', eager: true });
 const reservedHash = Object.values(manifests)[0]?.match(/^([0-9a-f]{64})\s+eval\/reserved\/reserved\.json$/m)?.[1].slice(0, 12) ?? '__';
 const boards = (['reserved', 'dev'] as const).map((key) => ({ key, board: results[`../../../eval/reports/${key === 'dev' ? 'scoreboard' : 'scoreboard-reserved'}.json`] ?? null }));
+const variation = Object.values(import.meta.glob<RunVariation>('../../../eval/reports/variation.json', { eager: true, import: 'default' }))[0] ?? null;
 const board = boards[1].board;
 const reserved = boards[0].board;
 
@@ -64,6 +65,21 @@ const deskLink = `/desk?${new URLSearchParams({ date: '2026-11-30', proposal: 'r
         </div>
       ))
     }
+    <p class="proof-variation">
+      {variation
+        ? t('proof.variation', {
+            date: formatDate(locale, variation.ranOn),
+            lastro: variation.lastro.changed.length,
+            lastroTotal: variation.lastro.compared,
+            plain: variation.plain.changed.length,
+            plainTotal: variation.plain.compared,
+            lastroFirst: variation.lastro.confidentErrors[0],
+            lastroSecond: variation.lastro.confidentErrors[1],
+            plainFirst: variation.plain.confidentErrors[0],
+            plainSecond: variation.plain.confidentErrors[1],
+          })
+        : t('proof.variation_unrun')}
+    </p>
     <p class="fine-print">{t('proof.scoreboard_note')}</p>
   </section>
 
@@ -136,6 +152,7 @@ const deskLink = `/desk?${new URLSearchParams({ date: '2026-11-30', proposal: 'r
       <li><code>{t('proof.cmd.baseline')}</code> {t('proof.cmd.baseline_what')}</li>
       <li><code>{t('proof.cmd.eval')}</code> {t('proof.cmd.eval_what')}</li>
       <li><code>{t('proof.cmd.reserved')}</code> {t('proof.cmd.reserved_what')}</li>
+      <li><code>{t('proof.cmd.repeat')}</code> {t('proof.cmd.repeat_what')}</li>
     </ul>
   </section>
 </Layout>

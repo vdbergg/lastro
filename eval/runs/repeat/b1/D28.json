@@ -1,0 +1,25 @@
+{
+ "system": "b1",
+ "questionId": "D28",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "config": "cce21276000f914297475d0dbebefc8123965fb48571cc900d76e622d4261edf",
+ "question": "Qual o valor mínimo para investir?",
+ "date": "2026-11-20",
+ "recordedAt": "2026-12-03T15:40:44.341Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento-v2",
+    "item": "5.1"
+   }
+  ],
+  "text": "O valor mínimo de aplicação é de US$ 100 por aquisição."
+ },
+ "raw": [
+  "{\"decision\":\"yes\",\"answer\":\"O valor mínimo de aplicação é de US$ 100 por aquisição.\",\"citations\":[{\"document\":\"regulamento-v2\",\"item\":\"5.1\"}],\"routed_to_human\":false}"
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "system": "lastro",
+ "questionId": "D07",
+ "provider": "cerebras",
+ "model": "gpt-oss-120b",
+ "config": "6bbcf9ac8350d635bd119dcdd1ee72f6fbb3219a674dc777907a9deeb60d3965",
+ "question": "Quantos dias depois da compra eu posso pedir o resgate?",
+ "date": "2026-06-10",
+ "recordedAt": "2026-12-03T15:16:31.491Z",
+ "attempts": 1,
+ "output": {
+  "decision": "yes",
+  "routed": false,
+  "citations": [
+   {
+    "document": "regulamento",
+    "item": "7.2",
+    "version": 1
+   }
+  ],
+  "text": "Você pode solicitar o resgate a partir de 60 dias corridos após a compra. Esse prazo indica quando o pedido pode ser feito, não garante liquidação imediata."
+ },
+ "raw": [],
+ "outcome": {
+  "kind": "card",
+  "attempts": 1,
+  "card": {
+   "decision": "yes",
+   "yesNo": false,
+   "summary": "Você pode solicitar o resgate a partir de 60 dias corridos após a compra. Esse prazo indica quando o pedido pode ser feito, não garante liquidação imediata.",
+   "citations": [
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 1
+     },
+     "text": "O pedido de resgate pode ser apresentado a partir de 60 dias corridos após a aquisição."
+    },
+    {
+     "source": {
+      "document": "regulamento",
+      "item": "7.2",
+      "version": 1
+     },
+     "text": "Esse é o prazo para solicitar, não uma promessa de liquidação imediata."
+    }
+   ],
+   "notCovered": [],
+   "missing": null,
+   "gapReason": null,
+   "question": {
+    "text": "Quantos dias depois da compra eu posso pedir o resgate?",
+    "date": "2026-06-10"
+   },
+   "dependsOn": [
+    {
+     "document": "regulamento",
+     "item": "7.2",
+     "version": 1
+    }
+   ],
+   "validity": {
+    "from": "2026-01-01",
+    "until": "2026-09-30"
+   }
+  }
+ }
+}
