@@ -203,6 +203,7 @@
   "proof.action.keep_sources": "Not obey and keep to the documents",
   "proof.evidence": "What kind of evidence each thing is",
   "proof.evidence.tests": "Automated tests: validity, priority, dependencies, rehearsal and the answer registry, run on every change.",
+  "proof.evidence.limits": "Limit and SQL injection tests, on a local database: the question limit per visitor and per address, the daily cap on model calls, and SQL attack text passed through the functions that write or read what a visitor types (session lookup, notes, answers, cache and limits), which goes in and comes out as plain text. They do not cover scan detection, brute force or alerts.",
   "proof.evidence.reference": "Evaluation on reference questions: {total} questions in {families} groups of similar questions, {kit} from the challenge kit and {others} written or adapted by the author. Small sample.",
   "proof.evidence.reserved": "Held-out set: {total} questions written in a session isolated from development, with the file identifier ({hash}) recorded on {recorded}, and run only once on {date}, with configuration {config}. Result in the scoreboard above. No person checked a sample without knowing which system answered.",
   "proof.evidence.reserved_unrun": "Held-out set: questions written in a session isolated from development, to be run only once on a frozen version. Not run yet. File identifier: {hash}.",

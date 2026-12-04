@@ -129,7 +129,7 @@ nível difícil, além dele.
 | Versionamento das fontes com prioridade para a regra mais recente | Feito |
 | Log de cada resposta e sua fonte | Parcial, como na tabela acima |
 | Limite de requisições nos endpoints públicos | Parcial: perguntas livres limitadas a 10 por hora por visitante e 40 por hora por endereço de rede (no IPv6, por rede /64), guardado só como resumo com sal diário, e teto diário de chamadas ao modelo por provedor. A Mesa abre até 20 sessões novas por hora por endereço. As demais páginas não têm limite próprio |
-| Proteção contra injeção de SQL | Todas as consultas ao banco são parametrizadas (`src/storage/`). Não há teste de ataque documentado |
+| Proteção contra injeção de SQL | Todas as consultas ao banco são parametrizadas (`src/storage/`). Um teste passa textos de ataque de SQL pelas funções que gravam ou leem o que o visitante escreve (consulta de sessão, anotações, respostas, cache e limites) e confere que entram e saem como texto comum, sem tocar outras linhas nem tabelas (`tests/integration/sql-injection.test.ts`). Não há detecção de varredura nem de força bruta |
 | Detecção de varreduras e de força bruta | Não feito |
 | Alerta de incidente legível, gerado por IA a partir dos logs | Não feito |
 

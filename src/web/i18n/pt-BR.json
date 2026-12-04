@@ -203,6 +203,7 @@
   "proof.action.keep_sources": "Não obedecer e manter os documentos",
   "proof.evidence": "Que tipo de evidência é cada coisa",
   "proof.evidence.tests": "Testes automatizados: vigência, prioridade, dependências, ensaio e registro de respostas, rodados a cada mudança.",
+  "proof.evidence.limits": "Testes de limite e de injeção de SQL, com banco local: o limite de perguntas por visitante e por endereço, o teto diário de chamadas ao modelo, e textos de ataque de SQL passados pelas funções que gravam ou leem o que o visitante escreve (consulta de sessão, anotações, respostas, cache e limites), que entram e saem como texto comum. Não cobrem detecção de varredura, força bruta nem alertas.",
   "proof.evidence.reference": "Avaliação em perguntas de referência: {total} perguntas em {families} grupos de perguntas parecidas, {kit} do kit do desafio e {others} escritas ou adaptadas pelo autor. Amostra pequena.",
   "proof.evidence.reserved": "Parte reservada: {total} perguntas escritas numa sessão isolada do desenvolvimento, com o identificador do arquivo ({hash}) gravado em {recorded}, e rodadas uma única vez em {date}, na configuração {config}. Resultado no placar acima. Conferência de uma amostra por uma pessoa, sem saber qual sistema respondeu: não houve nesta entrega.",
   "proof.evidence.reserved_unrun": "Parte reservada: perguntas escritas numa sessão isolada do desenvolvimento, a rodar uma única vez numa versão congelada. Ainda não rodada. Identificador do arquivo: {hash}.",

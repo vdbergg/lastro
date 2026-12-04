@@ -171,6 +171,7 @@ const deskLink = `/desk?${new URLSearchParams({ date: '2026-11-30', proposal: 'r
     <h2 id="evidence-title">{t('proof.evidence')}</h2>
     <ul class="evidence-list">
       <li>{t('proof.evidence.tests')}</li>
+      <li>{t('proof.evidence.limits')}</li>
       <li>
         {t('proof.evidence.reference', { total: gold.length, families, kit: fromKit, others: gold.length - fromKit })}{' '}
         {board ? t('proof.evidence.reference_ran', { date: formatDate(locale, board.ranOn) }) : t('proof.evidence.reference_unrun')}

@@ -46,6 +46,7 @@ test('the proof page shows the recorded run with numerator and denominator, and 
   await expect(page.locator('.command-list')).toContainText('make eval-replay SET=reserved');
   await expect(page.locator('.command-list')).toContainText('make eval-replay SET=repeat');
   await expect(page.locator('.evidence-list')).toContainText('Teste com pessoas: não houve nesta entrega.');
+  await expect(page.locator('.evidence-list')).toContainText('Testes de limite e de injeção de SQL, com banco local');
   await expect(page.locator('.evidence-list')).toContainText('Perguntas escritas por pessoas de fora: não houve nesta entrega.');
   await expect(page.locator('.evidence-list')).toContainText(
     '73 perguntas em 32 grupos de perguntas parecidas, 12 do kit do desafio e 61 escritas ou adaptadas pelo autor. Amostra pequena. Rodada de',
