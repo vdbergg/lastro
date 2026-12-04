@@ -13,7 +13,7 @@ mesmas perguntas toda semana, recebe só o que o Lastro não sabe responder e de
 30 dias corridos depois da compra." De onde veio: regulamento, versão 2, item 7.2, que vale de 01/10/2026 a
 31/12/2026. Na versão anterior o prazo era de 60 dias, e a régua do tempo da tela mostra as duas.
 
-**Demo:** https://lastro.lastro-demo.workers.dev, sem conta e sem login · **Vídeo:** `__` · **Repositório:** `__`
+**Demo:** https://lastro.lastro-demo.workers.dev, sem conta e sem login · **Vídeo:** https://youtu.be/P-i2VT6jqEI · **Repositório:** https://github.com/vdbergg/lastro
 
 Entrega para o desafio 7 do Hacklab Glina 2026, "Compliance que fala português".
 
@@ -312,8 +312,8 @@ mudança revisada.
 |---|---|
 | 1. Nome do projeto | Lastro |
 | 2. Resumo | O primeiro parágrafo deste arquivo |
-| 3. Vídeo pitch, até 3 minutos | `__` |
-| 4. Repositório público | `__` |
+| 3. Vídeo pitch, até 3 minutos | https://youtu.be/P-i2VT6jqEI |
+| 4. Repositório público | https://github.com/vdbergg/lastro |
 | 5. Demo | https://lastro.lastro-demo.workers.dev, sem conta e sem login |
 | 6. Detalhes do projeto | [O que faz](#o-que-o-desafio-pede-e-onde-está), [como testar](#como-testar), [tecnologias](#tecnologias-e-componentes-de-terceiros), [testes realizados](#testes-realizados), [limitações](#limitações), [dados fictícios](#dados-fictícios), [componentes de terceiros com licença](#tecnologias-e-componentes-de-terceiros) |
 | 7. Declaração de uso de IA | [Uso de IA](#uso-de-ia) |
