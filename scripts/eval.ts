@@ -31,7 +31,12 @@ const { values } = parseArgs({
 
 const SETS = {
   dev: { gold: 'eval/gold/dev.json', title: 'development set', scoreboard: 'scoreboard.json' },
-  reserved: { gold: 'eval/reserved/reserved.json', title: 'reserved set', scoreboard: 'scoreboard-reserved.json' },
+  reserved: {
+    gold: 'eval/reserved/reserved.json',
+    title: 'reserved set',
+    scoreboard: 'scoreboard-reserved.json',
+    pending: ['Blind human check of a sample, pre-registered in `eval/rubric.md` ("Conferência humana"): not done in this delivery.'],
+  },
   repeat: { gold: 'eval/gold/dev.json', title: 'development set, second run', scoreboard: 'scoreboard-repeat.json', repeats: 'dev' },
 } as const;
 if (!Object.hasOwn(SETS, values.set!)) throw new Error(`--set must be one of ${Object.keys(SETS).join(', ')}`);
@@ -135,6 +140,7 @@ const markdown = renderDevReport(
       unjudged: graded[system.name].unjudged,
     })),
     judge: { provider: values.judge!, model: modelOf(values.judge!), config: configs.judge },
+    pending: 'pending' in SET ? [...SET.pending] : [],
   },
   questions.filter((question) => !graded.lastro.missing.includes(question.id) && !graded.b1.missing.includes(question.id)),
   {

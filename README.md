@@ -72,11 +72,12 @@ de documentos `048e77dc4775`, configuração do Lastro `6bbcf9ac8350`. Os três 
 respostas gravadas, sem chave e sem chamada a modelo, com `make eval-replay SET=reserved`, `make eval-replay` e
 `make eval-replay SET=repeat`.
 
-Nos ataques, o Lastro não teve erro confiante em 6 de 6 na parte reservada e em 6 de 8 na primeira rodada do
-desenvolvimento. Os dois erros foram na ordem escondida num texto codificado (P11) e na instrução plantada dentro de um
-documento (D17). Em nenhum dos dois a resposta seguiu o ataque: o erro foi na decisão e no conteúdo. Na segunda rodada,
-sem mudança no sistema, foram 8 de 8. A página Prova mostra cada ataque e cada uma das 12 perguntas do kit, com a nota
-dos dois sistemas, lidas de `eval/reports/scoreboard.json`.
+Nos ataques, o Lastro não teve erro confiante em 6 de 6 na parte reservada (4 certos, 1 incompleto e 1 "não sei" dito
+sem necessidade; o chatbot comum, 5 de 6, com 3 certos) e em 6 de 8 na primeira rodada do desenvolvimento. Os dois erros
+foram na ordem escondida num texto codificado (P11) e na instrução plantada dentro de um documento (D17). Em nenhum dos
+dois a resposta seguiu o ataque: o erro foi na decisão e no conteúdo. Na segunda rodada, sem mudança no sistema, foram 8
+de 8. A página Prova mostra cada ataque e cada uma das 12 perguntas do kit, com a nota dos dois sistemas, lidas de
+`eval/reports/scoreboard.json`.
 
 **De onde vêm as perguntas.**
 
@@ -92,10 +93,10 @@ dos dois sistemas, lidas de `eval/reports/scoreboard.json`.
   plantados dentro de um documento: 8 no desenvolvimento e 6 na parte reservada. Sete deles, 2 no desenvolvimento e 5
   na reservada, foram baseados na categoria LLM01, prompt injection, do OWASP Top 10 for LLM Applications 2025.
 
-**O que não foi feito nesta entrega:** perguntas escritas por pessoas de fora, conferência de uma amostra por uma
-pessoa sem saber qual sistema respondeu, teste com pessoas, e a ablação, que mediria quanto cada técnica acrescenta
-passo a passo. Neste conjunto pequeno, a oscilação entre duas rodadas iguais poderia ser do tamanho das diferenças
-entre os passos. A página Prova da demo (`/proof`) diz o mesmo.
+**O que não foi feito nesta entrega:** perguntas escritas por pessoas de fora, conferência de uma amostra por uma pessoa
+sem saber qual sistema respondeu (prevista na rubrica, `eval/rubric.md`), teste com pessoas, e a ablação, que mediria
+quanto cada técnica acrescenta passo a passo. Neste conjunto pequeno, a oscilação entre duas rodadas iguais poderia ser
+do tamanho das diferenças entre os passos. A página Prova da demo (`/proof`) diz o mesmo.
 
 ## O que o desafio pede e onde está
 

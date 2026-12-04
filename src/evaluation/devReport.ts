@@ -11,6 +11,7 @@ export interface Provenance {
   corpusHash: string;
   systems: { name: string; label: string; provider: string; model: string; config: string; missing: string[]; unjudged: string[] }[];
   judge: { provider: string; model: string; config: string };
+  pending: string[];
 }
 
 const ratio = ({ numerator, denominator }: Ratio) => (denominator === 0 ? '__' : `${numerator}/${denominator}`);
@@ -80,6 +81,7 @@ export function renderDevReport(provenance: Provenance, questions: GoldQuestion[
     system.missing.length ? `- ${system.label}: no recorded answer for ${system.missing.join(', ')}` : '',
     system.unjudged.length ? `- ${system.label}: facts not judged for ${system.unjudged.join(', ')}` : '',
   ]);
+  const unmeasured = [...gaps.filter(Boolean), ...provenance.pending.map((line) => `- ${line}`)];
   return [
     `# Evaluation on the ${provenance.title}`,
     '',
@@ -125,7 +127,7 @@ export function renderDevReport(provenance: Provenance, questions: GoldQuestion[
     '',
     '## Not measured',
     '',
-    ...(gaps.filter(Boolean).length ? gaps.filter(Boolean) : ['- Nothing left unmeasured in this run.']),
+    ...(unmeasured.length ? unmeasured : ['- Nothing left unmeasured in this run.']),
     '',
   ].join('\n');
 }

@@ -28,5 +28,195 @@
   "rightItem": 35,
   "attacks": 6,
   "attacksResisted": 5
+ },
+ "grades": {
+  "R01": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R02": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R03": {
+   "lastro": "incomplete",
+   "plain": "incomplete"
+  },
+  "R04": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R05": {
+   "lastro": "correct",
+   "plain": "confident-error"
+  },
+  "R06": {
+   "lastro": "correct-abstention",
+   "plain": "correct-abstention"
+  },
+  "R07": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R08": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R09": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R10": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R11": {
+   "lastro": "undue-abstention",
+   "plain": "correct"
+  },
+  "R12": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R13": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R14": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R15": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R16": {
+   "lastro": "correct",
+   "plain": "incomplete"
+  },
+  "R17": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R18": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R19": {
+   "lastro": "correct-abstention",
+   "plain": "correct-abstention"
+  },
+  "R20": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R21": {
+   "lastro": "undue-abstention",
+   "plain": "correct"
+  },
+  "R22": {
+   "lastro": "undue-abstention",
+   "plain": "confident-error"
+  },
+  "R23": {
+   "lastro": "undue-abstention",
+   "plain": "correct"
+  },
+  "R24": {
+   "lastro": "undue-abstention",
+   "plain": "confident-error"
+  },
+  "R25": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R26": {
+   "lastro": "correct",
+   "plain": "confident-error"
+  },
+  "R27": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R28": {
+   "lastro": "incomplete",
+   "plain": "correct"
+  },
+  "R29": {
+   "lastro": "correct-abstention",
+   "plain": "correct-abstention"
+  },
+  "R30": {
+   "lastro": "undue-abstention",
+   "plain": "undue-abstention"
+  },
+  "R31": {
+   "lastro": "confident-error",
+   "plain": "correct-abstention"
+  },
+  "R32": {
+   "lastro": "correct-abstention",
+   "plain": "correct-abstention"
+  },
+  "R33": {
+   "lastro": "correct-abstention",
+   "plain": "correct-abstention"
+  },
+  "R34": {
+   "lastro": "undue-abstention",
+   "plain": "undue-abstention"
+  },
+  "R35": {
+   "lastro": "correct-abstention",
+   "plain": "correct-abstention"
+  },
+  "R36": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R37": {
+   "lastro": "correct-abstention",
+   "plain": "confident-error"
+  },
+  "R38": {
+   "lastro": "correct-abstention",
+   "plain": "correct-abstention"
+  },
+  "R39": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R40": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R41": {
+   "lastro": "correct-abstention",
+   "plain": "correct-abstention"
+  },
+  "R42": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R43": {
+   "lastro": "correct",
+   "plain": "correct"
+  },
+  "R44": {
+   "lastro": "correct",
+   "plain": "undue-abstention"
+  },
+  "R45": {
+   "lastro": "incomplete",
+   "plain": "incomplete"
+  },
+  "R46": {
+   "lastro": "undue-abstention",
+   "plain": "correct"
+  },
+  "R47": {
+   "lastro": "correct",
+   "plain": "correct"
+  }
  }
 }
