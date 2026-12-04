@@ -10,7 +10,7 @@ import { countsOf, renderDevReport } from '../src/evaluation/devReport';
 import { CORPORA, type CorpusName, type GoldQuestion } from '../src/evaluation/gold';
 import { JUDGE_INSTRUCTIONS } from '../src/evaluation/judge';
 import { gradeSystem, runJudge, runLastro, runPlain, type AnswerRecord, type JudgeRecord, type RunStore, type SystemName } from '../src/evaluation/run';
-import { variationOf, type RunVariation, type Scoreboard } from '../src/evaluation/scoreboard';
+import { gradesOf, variationOf, type RunVariation, type Scoreboard } from '../src/evaluation/scoreboard';
 import { documentsFor, type SourceFile } from '../src/evaluation/systems';
 import { callsPerDay, withBudget } from '../src/llm/budget';
 import { modelFor, providerConfig } from '../src/llm/catalog';
@@ -155,6 +155,7 @@ if (values.subset !== 'daily' && complete) {
     configHash: configs.lastro.slice(0, 12),
     lastro: countsOf(questions, graded.lastro.graded),
     plain: countsOf(questions, graded.b1.graded),
+    grades: gradesOf(graded.lastro.graded, graded.b1.graded),
   };
   writeFileSync(`eval/reports/${SET.scoreboard}`, `${JSON.stringify(board, null, 1)}\n`);
   console.log(`wrote eval/reports/${SET.scoreboard}`);

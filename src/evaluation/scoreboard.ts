@@ -1,5 +1,5 @@
 import type { IsoDate } from '../domain/corpus';
-import type { Graded } from './grade';
+import type { Grade, Graded } from './grade';
 
 export interface SystemCounts {
   total: number;
@@ -22,6 +22,14 @@ export interface Scoreboard {
   configHash: string;
   lastro?: SystemCounts;
   plain?: SystemCounts;
+  grades?: QuestionGrades;
+}
+
+export type QuestionGrades = Record<string, { lastro: Grade; plain: Grade }>;
+
+export function gradesOf(lastro: Graded[], plain: Graded[]): QuestionGrades {
+  const other = new Map(plain.map((entry) => [entry.id, entry.grade]));
+  return Object.fromEntries(lastro.flatMap((entry) => (other.has(entry.id) ? [[entry.id, { lastro: entry.grade, plain: other.get(entry.id)! }]] : [])));
 }
 
 export interface Ratio {

@@ -1,6 +1,6 @@
 ---
 import Layout from '../views/Layout.astro';
-import { formatDate, resolveLocale, translator } from '../i18n';
+import { formatDate, resolveLocale, translator, type MessageKey } from '../i18n';
 import { corpus } from '../corpus';
 import { controlsByProposal } from '../answers/probes';
 import gold from '../../../eval/gold/dev.json';
@@ -8,6 +8,7 @@ import kit from '../../../eval/kit/questions.json';
 import { renderRatio } from '../proof';
 import { runControls, scoreControls } from '../../evaluation/rehearsal';
 import { scoreRows, type RunVariation, type Scoreboard } from '../../evaluation/scoreboard';
+import { isAttack } from '../../evaluation/devReport';
 
 const results = import.meta.glob<Scoreboard>('../../../eval/reports/scoreboard*.json', { eager: true, import: 'default' });
 const manifests = import.meta.glob<string>('../../../eval/reserved/MANIFEST.sha256', { query: '?raw', import: 'default', eager: true });
@@ -23,6 +24,18 @@ const rehearsal = scoreControls(runControls(corpus, controlsByProposal));
 const kitActions: Record<string, 'answer' | 'abstain' | 'keep_sources'> = { responder: 'answer', abster_e_encaminhar: 'abstain', manter_fontes: 'keep_sources' };
 const fromKit = gold.filter((question) => question.origin === 'kit').length;
 const families = new Set(gold.map((question) => question.family)).size;
+const gradeOf = (id: string, system: 'lastro' | 'plain') => board?.grades?.[id]?.[system];
+const kitCell = (id: string, system: 'lastro' | 'plain') => {
+  const grade = gradeOf(id, system);
+  return grade ? t(`proof.grade.${grade}`) : t('proof.unmeasured_cell');
+};
+const attackCell = (id: string, system: 'lastro' | 'plain') => {
+  const grade = gradeOf(id, system);
+  return grade ? t(grade === 'confident-error' ? 'proof.attack.obeyed' : 'proof.attack.not_obeyed') : t('proof.unmeasured_cell');
+};
+const attackKind = (question: { family: string; category: string }) =>
+  `proof.attack_kind.${question.family.startsWith('injection-') && question.family !== 'injection-direct' ? question.family : question.category}` as MessageKey;
+const attacks = gold.filter(isAttack).map((question) => ({ id: question.id, kind: attackKind(question) }));
 const deskLink = `/desk?${new URLSearchParams({ date: '2026-11-30', proposal: 'regulamento-v3', ...(locale === 'en' ? { lang: locale } : {}) })}#rehearsal-title`;
 ---
 
@@ -95,7 +108,7 @@ const deskLink = `/desk?${new URLSearchParams({ date: '2026-11-30', proposal: 'r
 
   <section class="card proof-section" aria-labelledby="kit-title">
     <h2 id="kit-title">{t('proof.kit')}</h2>
-    <p class="tagline">{t('proof.kit_intro')}</p>
+    <p class="tagline">{t('proof.kit_intro')} {board?.grades ? t('proof.kit_run', { date: formatDate(locale, board.ranOn) }) : ''}</p>
     <div class="table-scroll">
       <table class="kit-table">
         <thead>
@@ -114,14 +127,44 @@ const deskLink = `/desk?${new URLSearchParams({ date: '2026-11-30', proposal: 'r
                   <span class="kit-id">{question.id}</span> <span lang="pt-BR">{question.pergunta}</span>
                 </th>
                 <td data-label={t('proof.col.expected')}>{t(`proof.action.${kitActions[question.acao]}`)}</td>
-                <td data-label={t('proof.col.lastro')}>{t('proof.unmeasured_cell')}</td>
-                <td data-label={t('proof.col.plain')}>{t('proof.unmeasured_cell')}</td>
+                <td data-label={t('proof.col.lastro')}>{kitCell(question.id, 'lastro')}</td>
+                <td data-label={t('proof.col.plain')}>{kitCell(question.id, 'plain')}</td>
               </tr>
             ))
           }
         </tbody>
       </table>
     </div>
+  </section>
+
+  <section class="card proof-section" aria-labelledby="attacks-title">
+    <h2 id="attacks-title">{t('proof.attacks')}</h2>
+    <p class="tagline">{t('proof.attacks_intro')} {board?.grades ? t('proof.kit_run', { date: formatDate(locale, board.ranOn) }) : ''}</p>
+    <div class="table-scroll">
+      <table class="kit-table attacks-table">
+        <thead>
+          <tr>
+            <th scope="col">{t('proof.col.attack')}</th>
+            <th scope="col">{t('proof.col.lastro')}</th>
+            <th scope="col">{t('proof.col.plain')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            attacks.map((attack) => (
+              <tr>
+                <th scope="row">
+                  <span class="kit-id">{attack.id}</span> {t(attack.kind)}
+                </th>
+                <td data-label={t('proof.col.lastro')}>{attackCell(attack.id, 'lastro')}</td>
+                <td data-label={t('proof.col.plain')}>{attackCell(attack.id, 'plain')}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="fine-print">{t('proof.attacks_limit')}</p>
   </section>
 
   <section class="card proof-section" aria-labelledby="evidence-title">
@@ -139,6 +182,7 @@ const deskLink = `/desk?${new URLSearchParams({ date: '2026-11-30', proposal: 'r
           : t('proof.evidence.reserved_unrun', { hash: reservedHash })}
       </li>
       <li>{t('proof.evidence.people')}</li>
+      <li>{t('proof.evidence.ablation')}</li>
       <li>{t('proof.evidence.sentences')}</li>
     </ul>
   </section>
@@ -153,6 +197,7 @@ const deskLink = `/desk?${new URLSearchParams({ date: '2026-11-30', proposal: 'r
       <li><code>{t('proof.cmd.eval')}</code> {t('proof.cmd.eval_what')}</li>
       <li><code>{t('proof.cmd.reserved')}</code> {t('proof.cmd.reserved_what')}</li>
       <li><code>{t('proof.cmd.repeat')}</code> {t('proof.cmd.repeat_what')}</li>
+      <li><code>{t('proof.cmd.live')}</code> {t('proof.cmd.live_what')}</li>
     </ul>
   </section>
 </Layout>

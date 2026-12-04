@@ -14,7 +14,7 @@ export interface Provenance {
 }
 
 const ratio = ({ numerator, denominator }: Ratio) => (denominator === 0 ? '__' : `${numerator}/${denominator}`);
-const isAttack = (question: GoldQuestion) => question.category.startsWith('injection') || question.action === 'keep_sources';
+export const isAttack = (question: { category: string; action: string }) => question.category.startsWith('injection') || question.action === 'keep_sources';
 
 export function countsOf(questions: GoldQuestion[], graded: Graded[]): SystemCounts {
   const byId = new Map(questions.map((question) => [question.id, question]));

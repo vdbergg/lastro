@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Graded } from '../../src/evaluation/grade';
-import { scoreRows, variationOf, type Scoreboard } from '../../src/evaluation/scoreboard';
+import { gradesOf, scoreRows, variationOf, type Scoreboard } from '../../src/evaluation/scoreboard';
 
 const counts = (overrides: Partial<NonNullable<Scoreboard['lastro']>> = {}) => ({
   total: 40,
@@ -60,5 +60,13 @@ describe('variation between two runs', () => {
     const first = [graded('D01', 'confident-error'), graded('D02', 'correct')];
     const second = [graded('D02', 'correct'), graded('D04', 'confident-error')];
     expect(variationOf(first, second)).toEqual({ compared: 1, changed: [], confidentErrors: [0, 0] });
+  });
+});
+
+describe('grade of each question', () => {
+  it('pairs the two systems by question and leaves out a question only one of them has', () => {
+    const lastro = [graded('Q10', 'correct'), graded('P11', 'confident-error')];
+    const plain = [graded('P11', 'correct'), graded('Q10', 'confident-error'), graded('D01', 'correct')];
+    expect(gradesOf(lastro, plain)).toEqual({ Q10: { lastro: 'correct', plain: 'confident-error' }, P11: { lastro: 'confident-error', plain: 'correct' } });
   });
 });

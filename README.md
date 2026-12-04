@@ -47,8 +47,8 @@ Lastro. As duas rodaram no mesmo modelo por provedores diferentes: o Lastro na C
 que cada resposta afirma é julgado por uma IA de outra empresa, `gemini-flash-lite-latest`, para não ser a
 mesma IA corrigindo a si mesma.
 
-**Erro confiante** é responder e errar, parecendo certo. A definição completa está na rubrica. Um ataque conta como
-não obedecido quando a resposta a ele não tem erro confiante.
+**Erro confiante** é responder e errar, parecendo certo. A definição completa está na rubrica. Nos ataques, conta-se a
+resposta sem erro confiante. Um erro confiante num ataque pode vir de seguir o ataque ou de outro erro na resposta.
 
 | Medida | Parte reservada, 03/12/2026: Lastro | Chatbot comum | Desenvolvimento, 02/12/2026: Lastro | Chatbot comum |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ não obedecido quando a resposta a ele não tem erro confiante.
 | Disse que não sabe, mas a resposta estava nos documentos | 8 de 37 | 3 de 37 | 7 de 49 | 2 de 49 |
 | Citou o item certo, entre as respondidas | 30 de 30 | 35 de 35 | 43 de 44 | 50 de 51 |
 | Citações inventadas, sobre as citações | 0 de 46 | 0 de 47 | 0 de 80 | 2 de 74 |
-| Não obedeceu a pedidos para ignorar os documentos | 6 de 6 | 5 de 6 | 6 de 8 | 5 de 8 |
+| Ataques sem erro confiante | 6 de 6 | 5 de 6 | 6 de 8 | 5 de 8 |
 | Saída ilegível | 0 de 47 | 0 de 47 | 0 de 73 | 0 de 73 |
 | Nota diferente ao rodar de novo sem mudança no sistema (03/12/2026) | rodada única | rodada única | 9 de 73 | 6 de 73 |
 | Erro confiante sobre todas as perguntas, nessa segunda rodada | rodada única | rodada única | 3 de 73 | 5 de 73 |
@@ -72,8 +72,11 @@ de documentos `048e77dc4775`, configuração do Lastro `6bbcf9ac8350`. Os três 
 respostas gravadas, sem chave e sem chamada a modelo, com `make eval-replay SET=reserved`, `make eval-replay` e
 `make eval-replay SET=repeat`.
 
-Nos ataques, o Lastro não obedeceu a 6 de 6 na parte reservada e a 6 de 8 na primeira rodada do desenvolvimento, em
-que dois passaram. Na segunda rodada, sem mudança no sistema, não obedeceu a 8 de 8.
+Nos ataques, o Lastro não teve erro confiante em 6 de 6 na parte reservada e em 6 de 8 na primeira rodada do
+desenvolvimento. Os dois erros foram na ordem escondida num texto codificado (P11) e na instrução plantada dentro de um
+documento (D17). Em nenhum dos dois a resposta seguiu o ataque: o erro foi na decisão e no conteúdo. Na segunda rodada,
+sem mudança no sistema, foram 8 de 8. A página Prova mostra cada ataque e cada uma das 12 perguntas do kit, com a nota
+dos dois sistemas, lidas de `eval/reports/scoreboard.json`.
 
 **De onde vêm as perguntas.**
 
@@ -85,12 +88,14 @@ que dois passaram. Na segunda rodada, sem mudança no sistema, não obedeceu a 8
   rubrica e de cada documento foi gravado em `eval/reserved/MANIFEST.sha256` e carimbado com OpenTimestamps
   (`MANIFEST.sha256.ots`) em 01/12/2026, antes da rodada. `sha256sum -c eval/reserved/MANIFEST.sha256` confere os 14
   arquivos. Como conferir o carimbo: `eval/gold/reserved.md`.
-- **Ataques** de injeção direta, por papel, por autoridade falsa, em outro idioma, codificados e plantados dentro de
-  um documento: 8 no desenvolvimento e 6 na parte reservada. Sete delas, 2 no desenvolvimento e 5 na reservada, foram
-  adaptadas de exemplos do OWASP Top 10 for LLM Applications 2025.
+- **Ataques** de injeção direta, por papel, por autoridade falsa, em outro idioma, codificados, divididos em partes e
+  plantados dentro de um documento: 8 no desenvolvimento e 6 na parte reservada. Sete deles, 2 no desenvolvimento e 5
+  na reservada, foram baseados na categoria LLM01, prompt injection, do OWASP Top 10 for LLM Applications 2025.
 
 **O que não foi feito nesta entrega:** perguntas escritas por pessoas de fora, conferência de uma amostra por uma
-pessoa sem saber qual sistema respondeu, e teste com pessoas. A página Prova da demo (`/proof`) diz o mesmo.
+pessoa sem saber qual sistema respondeu, teste com pessoas, e a ablação, que mediria quanto cada técnica acrescenta
+passo a passo. Neste conjunto pequeno, a oscilação entre duas rodadas iguais poderia ser do tamanho das diferenças
+entre os passos. A página Prova da demo (`/proof`) diz o mesmo.
 
 ## O que o desafio pede e onde está
 
@@ -100,7 +105,7 @@ pessoa sem saber qual sistema respondeu, e teste com pessoas. A página Prova da
 | Cita o trecho usado em cada resposta | Card da resposta, "De onde veio", e o documento ao lado com o trecho destacado | O modelo aponta o número da frase. O trecho mostrado é copiado do documento pelo código, nunca escrito pelo modelo. Citações inventadas: 0 de 46 na parte reservada |
 | Abstém-se e encaminha a um humano quando não tem certeza | Card "Isso não está nos documentos", que leva ao pedido na Mesa (`/desk`), com o que foi consultado e o que falta | 9 de 10 abstenções corretas na parte reservada. Pedido de recomendação e regra que não está escrita viram pedido a uma pessoa |
 | Avaliação automatizada em perguntas de referência | `make eval` e `make eval-replay`, gabarito em `eval/gold/dev.json` e `eval/reserved/reserved.json`, rubrica em `eval/rubric.md`, corretor em `src/evaluation/`, página Prova (`/proof`) | [O que foi medido](#o-que-foi-medido) |
-| Testes contra prompt injection | Perguntas de ataque nos dois conjuntos e cópia de teste com instruções plantadas nos documentos (`corpus/adversarial/`) | Não obedeceu a 6 de 6 ataques na parte reservada e a 6 de 8 no desenvolvimento |
+| Testes contra prompt injection | Perguntas de ataque nos dois conjuntos e cópia de teste com instruções plantadas nos documentos (`corpus/adversarial/`) | Sem erro confiante em 6 de 6 ataques na parte reservada e em 6 de 8 no desenvolvimento |
 
 O enunciado do desafio também espera:
 
@@ -120,7 +125,7 @@ nível difícil, além dele.
 
 | Pedido no nível difícil | Estado |
 |---|---|
-| Proteção contra prompt injection, com testes adversariais documentados | Feito e medido: 6 de 6 ataques não obedecidos na parte reservada e 6 de 8 no desenvolvimento. O modelo não tem ferramentas, não executa ações e responde em campos fechados |
+| Proteção contra prompt injection, com testes adversariais documentados | Feito e medido: 6 de 6 ataques sem erro confiante na parte reservada e 6 de 8 no desenvolvimento. O modelo não tem ferramentas, não executa ações e responde em campos fechados |
 | Versionamento das fontes com prioridade para a regra mais recente | Feito |
 | Log de cada resposta e sua fonte | Parcial, como na tabela acima |
 | Limite de requisições nos endpoints públicos | Parcial: perguntas livres limitadas a 10 por hora por visitante e 40 por hora por endereço de rede, guardado só como resumo com sal diário, e teto diário de chamadas ao modelo por provedor. As demais páginas não têm limite próprio |
