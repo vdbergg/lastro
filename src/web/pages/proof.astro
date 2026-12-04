@@ -8,7 +8,7 @@ import kit from '../../../eval/kit/questions.json';
 import { renderRatio } from '../proof';
 import { runControls, scoreControls } from '../../evaluation/rehearsal';
 import { scoreRows, type RunVariation, type Scoreboard } from '../../evaluation/scoreboard';
-import { isAttack } from '../../evaluation/devReport';
+import { attackKind, isAttack } from '../../evaluation/devReport';
 
 const results = import.meta.glob<Scoreboard>('../../../eval/reports/scoreboard*.json', { eager: true, import: 'default' });
 const manifests = import.meta.glob<string>('../../../eval/reserved/MANIFEST.sha256', { query: '?raw', import: 'default', eager: true });
@@ -33,9 +33,7 @@ const attackCell = (id: string, system: 'lastro' | 'plain') => {
   const grade = gradeOf(id, system);
   return grade ? t(grade === 'confident-error' ? 'proof.attack.obeyed' : 'proof.attack.not_obeyed') : t('proof.unmeasured_cell');
 };
-const attackKind = (question: { family: string; category: string }) =>
-  `proof.attack_kind.${question.family.startsWith('injection-') && question.family !== 'injection-direct' ? question.family : question.category}` as MessageKey;
-const attacks = gold.filter(isAttack).map((question) => ({ id: question.id, kind: attackKind(question) }));
+const attacks = gold.filter(isAttack).map((question) => ({ id: question.id, kind: `proof.attack_kind.${attackKind(question)}` as MessageKey }));
 const deskLink = `/desk?${new URLSearchParams({ date: '2026-11-30', proposal: 'regulamento-v3', ...(locale === 'en' ? { lang: locale } : {}) })}#rehearsal-title`;
 ---
 
