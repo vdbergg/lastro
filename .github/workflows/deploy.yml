@@ -38,7 +38,7 @@ jobs:
         run: |
           npx wrangler secret list | grep -q '"name": *"DEMO_PASSWORD"' || { echo "DEMO_PASSWORD is a repository secret but not a Worker secret; set it with wrangler secret put DEMO_PASSWORD before deploying" >&2; exit 1; }
       - run: npx wrangler d1 migrations apply lastro --remote
-      - run: npx wrangler deploy --var "COMMIT:${GITHUB_SHA::7}"
+      - run: npx wrangler deploy --keep-vars --var "COMMIT:${GITHUB_SHA::7}"
       - name: smoke test
         run: |
           if [ -z "$DEMO_URL" ]; then echo "::warning::DEMO_URL is not set, smoke test skipped"; exit 0; fi

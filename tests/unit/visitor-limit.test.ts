@@ -5,7 +5,7 @@ import { withBudget } from '../../src/llm/budget';
 import { chain } from '../../src/llm/chain';
 import { simulated } from '../../src/llm/simulated';
 import { storedLedger } from '../../src/storage/calls';
-import { addressKey, admit, gate, nextHour } from '../../src/storage/quota';
+import { addressKey, admit, gate, networkOf, nextHour } from '../../src/storage/quota';
 import { aiOff, askOnce, askProvider, held, questionsPerHour } from '../../src/web/live';
 import { migratedDatabase } from '../support/database';
 
@@ -91,6 +91,19 @@ describe('questions per visitor', () => {
     expect(key).not.toContain('203.0.113.7');
     expect(await addressKey(db, '203.0.113.7', now)).toBe(key);
     expect(await addressKey(db, '203.0.113.8', now)).not.toBe(key);
+  });
+
+  it('counts an IPv6 address by its /64 network, so rotating inside it gives no new allowance', async () => {
+    expect(networkOf('2001:db8:0:12:aaaa::1')).toBe('2001:db8:0:12::/64');
+    expect(networkOf('2001:0DB8:0000:0012:ffff:1:2:3')).toBe('2001:db8:0:12::/64');
+    expect(networkOf('2001:db8::')).toBe('2001:db8:0:0::/64');
+    expect(networkOf('::1')).toBe('0:0:0:0::/64');
+    expect(networkOf('::ffff:203.0.113.7')).toBe('203.0.113.7');
+    expect(networkOf('::FFFF:198.51.100.9')).toBe('198.51.100.9');
+    const db = migratedDatabase();
+    const key = await addressKey(db, '2001:db8:0:12:aaaa::1', now);
+    expect(await addressKey(db, '2001:db8:0:12:bbbb::9', now)).toBe(key);
+    expect(await addressKey(db, '2001:db8:0:13::1', now)).not.toBe(key);
   });
 
   it('answers a repeated question from the cache without a call, even past the limit', async () => {

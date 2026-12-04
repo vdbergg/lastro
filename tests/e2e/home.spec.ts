@@ -13,3 +13,9 @@ test('health reads the schema from the local database', async ({ request }) => {
   expect(response.ok()).toBe(true);
   expect(await response.json()).toEqual({ schema: '5' });
 });
+
+test('pages refuse to be framed and keep answer links out of the referrer', async ({ request }) => {
+  const response = await request.get('/');
+  expect(response.headers()['x-frame-options']).toBe('DENY');
+  expect(response.headers()['referrer-policy']).toBe('same-origin');
+});

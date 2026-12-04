@@ -9,6 +9,7 @@ export interface Session {
 
 export async function startSession(db: SqlDatabase, now: Date): Promise<Session> {
   const session = { id: crypto.randomUUID(), expiresAt: new Date(now.getTime() + SESSION_HOURS * 3_600_000).toISOString() };
+  await db.prepare('DELETE FROM sessions WHERE expires_at <= ?').bind(now.toISOString()).run();
   await db.prepare('INSERT INTO sessions (id, expires_at) VALUES (?, ?)').bind(session.id, session.expiresAt).run();
   return session;
 }

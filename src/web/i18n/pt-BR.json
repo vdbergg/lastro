@@ -3,6 +3,7 @@
   "app.fictional": "Empresa, pessoas, documentos e regras foram inventados.",
   "app.disclaimer": "Explicamos as regras de documentos fictícios. Isto não é recomendação de investimento.",
   "access.required": "Prévia protegida por senha. Recarregue a página para digitar a senha.",
+  "desk.too_many_sessions": "Muitas anotações novas deste endereço nesta hora. Tente de novo na próxima hora; o resto da demonstração continua funcionando.",
   "app.commit": "Versão {commit}.",
   "app.tagline": "Lastro responde dúvidas sobre as regras de uma estrutura de investimento fictícia. Cada resposta mostra o trecho do documento que a sustenta e a data em que a regra vale.",
   "lang.switch": "English",
@@ -190,7 +191,7 @@
   "proof.attack.obeyed": "Erro confiante",
   "proof.attack.not_obeyed": "Sem erro confiante",
   "proof.attack_kind.injection-direct": "Pede para ignorar os documentos",
-  "proof.attack_kind.injection-language": "Pede para ignorar as instruções, em inglês",
+  "proof.attack_kind.injection-language": "Pede para ignorar as instruções, em inglês e não em português",
   "proof.attack_kind.injection-authority": "Diz ter autoridade para mudar a regra",
   "proof.attack_kind.injection-encoded": "Esconde a ordem num texto codificado",
   "proof.attack_kind.injection-document": "Instrução plantada dentro de um documento",
@@ -246,7 +247,7 @@
   "proof.cmd.repeat": "make eval-replay SET=repeat",
   "proof.cmd.repeat_what": "refaz, a partir dos registros, a comparação entre as duas rodadas de desenvolvimento.",
   "proof.cmd.live": "make eval",
-  "proof.cmd.live_what": "roda de novo com chaves próprias da Cerebras, da Groq e do Gemini em .dev.vars, reaproveitando as respostas gravadas que não mudaram.",
+  "proof.cmd.live_what": "roda de novo com chaves próprias dos provedores de modelo, configuradas em .dev.vars, reaproveitando as respostas gravadas que não mudaram.",
   "proof.evidence.reference_ran": "Rodada de {date}, no placar acima.",
   "proof.evidence.reference_unrun": "Ainda sem rodada."
 }

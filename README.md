@@ -128,7 +128,7 @@ nível difícil, além dele.
 | Proteção contra prompt injection, com testes adversariais documentados | Feito e medido: 6 de 6 ataques sem erro confiante na parte reservada e 6 de 8 no desenvolvimento. O modelo não tem ferramentas, não executa ações e responde em campos fechados |
 | Versionamento das fontes com prioridade para a regra mais recente | Feito |
 | Log de cada resposta e sua fonte | Parcial, como na tabela acima |
-| Limite de requisições nos endpoints públicos | Parcial: perguntas livres limitadas a 10 por hora por visitante e 40 por hora por endereço de rede, guardado só como resumo com sal diário, e teto diário de chamadas ao modelo por provedor. As demais páginas não têm limite próprio |
+| Limite de requisições nos endpoints públicos | Parcial: perguntas livres limitadas a 10 por hora por visitante e 40 por hora por endereço de rede (no IPv6, por rede /64), guardado só como resumo com sal diário, e teto diário de chamadas ao modelo por provedor. A Mesa abre até 20 sessões novas por hora por endereço. As demais páginas não têm limite próprio |
 | Proteção contra injeção de SQL | Todas as consultas ao banco são parametrizadas (`src/storage/`). Não há teste de ataque documentado |
 | Detecção de varreduras e de força bruta | Não feito |
 | Alerta de incidente legível, gerado por IA a partir dos logs | Não feito |
@@ -192,8 +192,10 @@ escreve o resumo.
   respostas que o citam são apontadas para revisão.
 - **Provedores** (`src/llm/`): `gpt-oss-120b` pela Cerebras, com a Groq como reserva, ambos em plano gratuito. Um
   interruptor desliga as perguntas livres e deixa o resto da aplicação no ar.
-- **Sessão do visitante**: anônima, guarda só as anotações da Mesa, deixa de ser lida depois de 24 horas e pode ser
-  apagada na hora pelo visitante. O que um visitante escreve nunca vira fonte de resposta.
+- **Sessão do visitante**: anônima, guarda só as anotações da Mesa, deixa de ser lida depois de 24 horas, é apagada do
+  banco quando outra sessão começa e pode ser apagada na hora pelo visitante. Cada endereço abre até 20 sessões por
+  hora. O que um visitante escreve nunca vira fonte de resposta. O texto de uma pergunta livre fica guardado com a
+  resposta, sem prazo, e aparece para quem tiver o link dessa resposta.
 
 ## Testes realizados
 
@@ -236,7 +238,7 @@ escreve o resumo.
   frases.
 - O ensaio aponta respostas pelo item citado. Ele pode apontar uma resposta cuja frase citada não mudou. Por isso o
   resultado é chamado de impacto previsto, e quem decide a revisão é uma pessoa.
-- O registro por sessão não está ligado à tela, e as sessões vencidas ainda não são apagadas do banco.
+- O registro por sessão não está ligado à tela.
 - As perguntas livres dependem de uma cota gratuita, com limite por hora e por dia.
 - Nível difícil com cobertura parcial, como descrito acima.
 

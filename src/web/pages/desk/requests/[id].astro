@@ -10,7 +10,9 @@ import type { ItemRef } from '../../../../domain/corpus';
 import { documentsOn, stateOn } from '../../../../desk/requests';
 import { draftFor, saveDraft } from '../../../../storage/drafts';
 import { endSession, startSession } from '../../../../storage/sessions';
+import { addressKey, admit } from '../../../../storage/quota';
 
+const SESSIONS_PER_HOUR_PER_ADDRESS = 20;
 const request = deskRequests.find((candidate) => candidate.id === Astro.params.id);
 const params = Astro.url.searchParams;
 const locale = resolveLocale(params.get('lang'));
@@ -32,6 +34,10 @@ if (request && Astro.request.method === 'POST') {
     dropSession(Astro.cookies);
     params.delete('saved');
   } else if (session || notes.trim()) {
+    const address = Astro.request.headers.get('cf-connecting-ip');
+    if (!session && address && !(await admit(env.DB, [{ key: `sessions:${await addressKey(env.DB, address, now)}`, perHour: SESSIONS_PER_HOUR_PER_ADDRESS }], now))) {
+      return new Response(`${t('desk.too_many_sessions')}\n`, { status: 429, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    }
     const active = session ?? (await startSession(env.DB, now));
     keepSession(Astro.cookies, active, Astro.url.protocol === 'https:');
     await saveDraft(env.DB, active, request.id, notes, now);

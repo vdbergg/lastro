@@ -56,11 +56,25 @@ export async function admit(db: SqlDatabase, allowances: Allowance[], now: Date)
   return true;
 }
 
+export function networkOf(address: string): string {
+  const mapped = address.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/i);
+  if (mapped) return mapped[1];
+  if (!address.includes(':')) return address;
+  const [head, tail] = address.toLowerCase().split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const groups = tail === undefined ? left : [...left, ...Array<string>(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right];
+  return `${groups
+    .slice(0, 4)
+    .map((group) => group.replace(/^0+(?=.)/, ''))
+    .join(':')}::/64`;
+}
+
 export async function addressKey(db: SqlDatabase, address: string, now: Date): Promise<string> {
   const day = now.toISOString().slice(0, 10);
   await db.prepare('DELETE FROM address_salt WHERE day < ?').bind(day).run();
   await db.prepare('INSERT INTO address_salt (day, value) VALUES (?, ?) ON CONFLICT (day) DO NOTHING').bind(day, crypto.randomUUID()).run();
   const salt = await db.prepare('SELECT value FROM address_salt WHERE day = ?').bind(day).first<{ value: string }>();
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${salt!.value}|${address}`));
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${salt!.value}|${networkOf(address)}`));
   return `address:${[...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('')}`;
 }

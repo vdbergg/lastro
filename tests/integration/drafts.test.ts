@@ -31,4 +31,14 @@ describe('analyst notes', () => {
     await saveDraft(db, session, 'L-014', 'x'.repeat(DRAFT_MAX_LENGTH + 50), NOW);
     expect((await draftFor(db, session, 'L-014'))?.length).toBe(DRAFT_MAX_LENGTH);
   });
+
+  it('are deleted with expired sessions when a new session starts', async () => {
+    const db = migratedDatabase();
+    const old = await startSession(db, NOW);
+    await saveDraft(db, old, 'L-014', 'antiga', NOW);
+    const later = new Date(NOW.getTime() + 25 * 3_600_000);
+    const fresh = await startSession(db, later);
+    expect(await db.prepare('SELECT id FROM sessions').all()).toEqual({ results: [{ id: fresh.id }] });
+    expect(await db.prepare('SELECT count(*) AS n FROM drafts').first()).toEqual({ n: 0 });
+  });
 });

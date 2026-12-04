@@ -3,6 +3,7 @@
   "app.fictional": "Company, people, documents and rules are made up.",
   "app.disclaimer": "We explain the rules of fictional documents. This is not investment advice.",
   "access.required": "Password-protected preview. Reload the page to enter the password.",
+  "desk.too_many_sessions": "Too many new notes from this address this hour. Try again next hour; the rest of the demo keeps working.",
   "app.commit": "Version {commit}.",
   "app.tagline": "Lastro answers questions about the rules of a fictional investment structure. Each answer shows the passage of the document that supports it and the date on which the rule holds.",
   "lang.switch": "Português",
@@ -246,7 +247,7 @@
   "proof.cmd.repeat": "make eval-replay SET=repeat",
   "proof.cmd.repeat_what": "redoes, from the records, the comparison between the two development runs.",
   "proof.cmd.live": "make eval",
-  "proof.cmd.live_what": "runs again with your own Cerebras, Groq and Gemini keys in .dev.vars, reusing the recorded answers that did not change.",
+  "proof.cmd.live_what": "runs again with your own model-provider keys set in .dev.vars, reusing the recorded answers that did not change.",
   "proof.evidence.reference_ran": "Run of {date}, in the scoreboard above.",
   "proof.evidence.reference_unrun": "Not run yet."
 }
